@@ -54,7 +54,7 @@
     "@tessera-ui/project-detector": "^0.1.0",
     "@tessera-ui/registry": "^0.1.0",
     "@tessera-ui/registry-schema": "^0.1.0",
-    "esbuild": "^0.25.0"
+    "esbuild": "^0.28.2"
   },
   "devDependencies": {
     "@types/node": "^22.14.0"
