@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "form-field",
+  "name": "FormField",
+  "description": "Accessible field layout binding aria-describedby/aria-invalid plus React Hook Form and Zod adapter helpers.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "validation",
+    "rhf",
+    "zod"
+  ],
+  "exports": [
+    "FormField",
+    "FormSection",
+    "FormActions",
+    "RhfFormField",
+    "createZodResolver"
+  ],
+  "files": [
+    {
+      "path": "components/form-field/form-field.tsx",
+      "target": "components/ui/form-field.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useMemo, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { useId } from '@tessera-ui/hooks';\nimport { cx } from '@tessera-ui/utils';\nimport { FormFieldContext, type FormFieldContextValue } from './context.ts';\nimport { Label } from './Label.tsx';\n\nexport interface FormFieldProps extends HTMLAttributes<HTMLDivElement> {\n  id?: string;\n  label?: ReactNode;\n  description?: ReactNode;\n  error?: ReactNode;\n  required?: boolean;\n  optional?: boolean;\n  disabled?: boolean;\n  size?: 'sm' | 'md' | 'lg';\n  orientation?: 'vertical' | 'horizontal';\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function FormField({\n  id,\n  label,\n  description,\n  error,\n  required = false,\n  optional = false,\n  disabled = false,\n  size = 'md',\n  orientation = 'vertical',\n  className,\n  children,\n  ref,\n  ...rest\n}: FormFieldProps) {\n  const generatedId = useId();\n  const controlId = id ?? generatedId;\n  const labelId = `${controlId}-label`;\n  const descriptionId = `${controlId}-desc`;\n  const errorId = `${controlId}-error`;\n  const hasError = Boolean(error);\n  const hasDescription = Boolean(description);\n\n  const ctx = useMemo<FormFieldContextValue>(\n    () => ({\n      id: controlId,\n      labelId,\n      descriptionId,\n      errorId,\n      invalid: hasError,\n      required,\n      disabled,\n      hasDescription,\n      hasError,\n    }),\n    [controlId, labelId, descriptionId, errorId, hasError, required, disabled, hasDescription],\n  );\n\n  return (\n    <FormFieldContext.Provider value={ctx}>\n      <div\n        ref={ref}\n        data-invalid={hasError ? 'true' : undefined}\n        data-disabled={disabled ? '' : undefined}\n        className={cx(\n          'ts-form-field',\n          `ts-form-field--${orientation}`,\n          `ts-form-field--${size}`,\n          className,\n        )}\n        {...rest}\n      >\n        {label && (\n          <Label size={size} required={required} optional={optional} disabled={disabled}>\n            {label}\n          </Label>\n        )}\n        <div className=\"ts-form-field-control\">{children}</div>\n        {description && !hasError && (\n          <p id={descriptionId} className=\"ts-form-field-desc\">\n            {description}\n          </p>\n        )}\n        {hasError && (\n          <p id={errorId} role=\"alert\" className=\"ts-form-field-error\">\n            {error}\n          </p>\n        )}\n      </div>\n    </FormFieldContext.Provider>\n  );\n}\n\nexport function FormSection({\n  title,\n  description,\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLFieldSetElement> & {\n  title?: string;\n  description?: string;\n  ref?: Ref<HTMLFieldSetElement>;\n}) {\n  return (\n    <fieldset ref={ref} className={cx('ts-form-section', className)} {...rest}>\n      {(title || description) && (\n        <div className=\"ts-form-section-head\">\n          {title && <legend className=\"ts-form-section-title\">{title}</legend>}\n          {description && <p className=\"ts-form-section-desc\">{description}</p>}\n        </div>\n      )}\n      <div className=\"ts-form-section-fields\">{children}</div>\n    </fieldset>\n  );\n}\n\nexport function FormActions({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div ref={ref} className={cx('ts-form-actions', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n",
+      "sha256": "21ad4cf4cad5ea252b8135229f7b4e4bb3ec00686d913b95c83d8f1d84ee35fa",
+      "size": 3365,
+      "executable": false
+    },
+    {
+      "path": "components/form-field/rhf.tsx",
+      "target": "components/ui/rhf.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type ReactElement, type ReactNode } from 'react';\nimport {\n  Controller,\n  type Control,\n  type ControllerFieldState,\n  type ControllerRenderProps,\n  type FieldPath,\n  type FieldValues,\n  type Resolver,\n} from 'react-hook-form';\nimport { FormField, type FormFieldProps } from './FormField.tsx';\nimport {\n  createZodResolver as createBaseZodResolver,\n  type ZodSafeParseLike,\n} from './zod-resolver.ts';\n\nexport type { ZodSafeParseLike };\n\n/**\n * Lightweight, zero-dependency React Hook Form resolver for Zod v3/v4 schemas.\n */\nexport function createZodResolver<TFieldValues extends FieldValues>(\n  schema: ZodSafeParseLike<TFieldValues>,\n): Resolver<TFieldValues> {\n  return createBaseZodResolver(schema) as unknown as Resolver<TFieldValues>;\n}\n\nexport type RhfRenderFn<\n  TFieldValues extends FieldValues,\n  TName extends FieldPath<TFieldValues>,\n> = (params: {\n  field: ControllerRenderProps<TFieldValues, TName>;\n  fieldState: ControllerFieldState;\n}) => ReactElement;\n\nexport interface RhfFormFieldProps<\n  TFieldValues extends FieldValues = FieldValues,\n  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,\n> extends Omit<FormFieldProps, 'children' | 'error'> {\n  control: Control<TFieldValues>;\n  name: TName;\n  render?: RhfRenderFn<TFieldValues, TName>;\n  children?: RhfRenderFn<TFieldValues, TName>;\n}\n\nexport function RhfFormField<\n  TFieldValues extends FieldValues = FieldValues,\n  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,\n>({\n  control,\n  name,\n  render,\n  children,\n  ...fieldProps\n}: RhfFormFieldProps<TFieldValues, TName>): ReactNode {\n  const renderFn = render ?? children;\n  return (\n    <Controller\n      control={control}\n      name={name}\n      render={({ field, fieldState }) => (\n        <FormField error={fieldState.error?.message} {...fieldProps}>\n          {renderFn ? renderFn({ field, fieldState }) : null}\n        </FormField>\n      )}\n    />\n  );\n}\n",
+      "sha256": "4855a738e80d8455d7b605b6c9e8a07391d22058e0f1a2b9fb9a2fa8c713e216",
+      "size": 1940,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "label",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {
+    "react-hook-form": "^7.93.0",
+    "zod": "^4.6.7"
+  },
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add form-field",
+    "Import from '@/components/ui/form-field'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "9720ec4ae843b87e64c6278917fb8c9fc5207b97cb9fbc90f54c492abe3cfd11"
+}

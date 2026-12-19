@@ -1,0 +1,41 @@
+{
+  "validatedAt": "2026-12-19T07:32:21.883Z",
+  "dockerfile": {
+    "usesDigestPinning": true,
+    "digestCount": 3,
+    "usesNonRootUnprivilegedImage": true,
+    "explicitUser101": true,
+    "usesFrozenLockfile": true,
+    "exposes8080": true,
+    "hasHealthcheck": true,
+    "missingCopySources": []
+  },
+  "nginxConf": {
+    "balancedBraces": true,
+    "openBraces": 7,
+    "closeBraces": 7,
+    "listens8080": true,
+    "serverTokensOff": true,
+    "blocksDotfiles": true,
+    "blocksUnderscoreHeaders": true,
+    "hasHealthJson": true,
+    "hasImmutableAssets": true,
+    "hasSpaFallback": true,
+    "hasUnsafeEval": false,
+    "hasWildcardCsp": false,
+    "locationCount": 6,
+    "cspHeaderCount": 4,
+    "hstsHeaderCount": 4,
+    "nosniffHeaderCount": 4,
+    "referrerHeaderCount": 4,
+    "permissionsHeaderCount": 4
+  },
+  "dockerignore": {
+    "excludesGit": true,
+    "excludesNodeModules": true,
+    "excludesEnv": true,
+    "excludesReports": true,
+    "excludesTests": true,
+    "preservesEnvExample": true
+  }
+}

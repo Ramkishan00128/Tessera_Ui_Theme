@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "container",
+  "name": "Container",
+  "description": "Centered responsive max-width page wrapper.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout"
+  ],
+  "exports": [
+    "Container",
+    "ContainerProps"
+  ],
+  "files": [
+    {
+      "path": "components/container/container.tsx",
+      "target": "components/ui/container.tsx",
+      "type": "component",
+      "content": "import { type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface ContainerProps extends HTMLAttributes<HTMLDivElement> {\n  size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';\n  padding?: 'none' | 'sm' | 'md' | 'lg';\n  centered?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children?: ReactNode;\n}\n\nexport function Container({\n  size = 'xl',\n  padding = 'md',\n  centered = true,\n  className,\n  children,\n  ref,\n  ...rest\n}: ContainerProps) {\n  return (\n    <div\n      ref={ref}\n      className={cx(\n        'ts-container',\n        `ts-container--${size}`,\n        `ts-container--pad-${padding}`,\n        centered && 'ts-container--centered',\n        className,\n      )}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n",
+      "sha256": "ecc7674fa641680f76d58a8c699b0ee954a15a4316cde72a5cda45d8285c7f60",
+      "size": 785,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add container",
+    "Import from '@/components/ui/container'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "63ae29a995e2cc74121bdf090646d89cff1523891b40cb932eadb98e5f91903e"
+}

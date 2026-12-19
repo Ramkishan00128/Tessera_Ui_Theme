@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "breadcrumb",
+  "name": "Breadcrumb",
+  "description": "Hierarchical path trail with custom separator and ellipsis overflow indicator.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "trail"
+  ],
+  "exports": [
+    "Breadcrumb",
+    "BreadcrumbList",
+    "BreadcrumbItem",
+    "BreadcrumbLink",
+    "BreadcrumbPage",
+    "BreadcrumbSeparator",
+    "BreadcrumbEllipsis"
+  ],
+  "files": [
+    {
+      "path": "components/breadcrumb/breadcrumb.tsx",
+      "target": "components/ui/breadcrumb.tsx",
+      "type": "component",
+      "content": "import {\n  type AnchorHTMLAttributes,\n  type HTMLAttributes,\n  type LiHTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { ChevronRightIcon, MoreHorizontalIcon } from '@tessera-ui/icons';\nimport { Slot } from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {\n  separator?: ReactNode;\n  ref?: Ref<HTMLElement>;\n}\n\nexport function Breadcrumb({\n  className,\n  'aria-label': ariaLabel = 'Breadcrumb',\n  ref,\n  ...rest\n}: BreadcrumbProps) {\n  return (\n    <nav ref={ref} aria-label={ariaLabel} className={cx('ts-breadcrumb', className)} {...rest} />\n  );\n}\n\nexport function BreadcrumbList({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLOListElement> & { ref?: Ref<HTMLOListElement> }) {\n  return <ol ref={ref} className={cx('ts-breadcrumb-list', className)} {...rest} />;\n}\n\nexport function BreadcrumbItem({\n  className,\n  ref,\n  ...rest\n}: LiHTMLAttributes<HTMLLIElement> & { ref?: Ref<HTMLLIElement> }) {\n  return <li ref={ref} className={cx('ts-breadcrumb-item', className)} {...rest} />;\n}\n\nexport interface BreadcrumbLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {\n  asChild?: boolean;\n  ref?: Ref<HTMLAnchorElement>;\n}\n\nexport function BreadcrumbLink({ asChild = false, className, ref, ...rest }: BreadcrumbLinkProps) {\n  const classes = cx('ts-breadcrumb-link', className);\n  if (asChild) {\n    return <Slot ref={ref as Ref<HTMLElement>} className={classes} {...rest} />;\n  }\n  return <a ref={ref} className={classes} {...rest} />;\n}\n\nexport function BreadcrumbPage({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLSpanElement> & { ref?: Ref<HTMLSpanElement> }) {\n  return (\n    <span\n      ref={ref}\n      role=\"link\"\n      aria-disabled=\"true\"\n      aria-current=\"page\"\n      className={cx('ts-breadcrumb-page', className)}\n      {...rest}\n    />\n  );\n}\n\nexport function BreadcrumbSeparator({\n  children,\n  className,\n  ref,\n  ...rest\n}: LiHTMLAttributes<HTMLLIElement> & { ref?: Ref<HTMLLIElement> }) {\n  return (\n    <li\n      ref={ref}\n      role=\"presentation\"\n      aria-hidden=\"true\"\n      className={cx('ts-breadcrumb-separator', className)}\n      {...rest}\n    >\n      {children ?? <ChevronRightIcon size={14} />}\n    </li>\n  );\n}\n\nexport function BreadcrumbEllipsis({\n  className,\n  label = 'More pages',\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLSpanElement> & { label?: string; ref?: Ref<HTMLSpanElement> }) {\n  return (\n    <span\n      ref={ref}\n      role=\"presentation\"\n      aria-label={label}\n      className={cx('ts-breadcrumb-ellipsis', className)}\n      {...rest}\n    >\n      <MoreHorizontalIcon size={14} />\n    </span>\n  );\n}\n",
+      "sha256": "e7ca4bdc4dc35a370a9fed380609e6063206932f48ec3c04eef2c9d4f9fc3e5a",
+      "size": 2678,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add breadcrumb",
+    "Import from '@/components/ui/breadcrumb'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "de25342079495375399a165ada9f33260b037f6bb0079fd24c0c4e011f360bdc"
+}

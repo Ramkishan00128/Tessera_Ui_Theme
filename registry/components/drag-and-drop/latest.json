@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "drag-and-drop",
+  "name": "DragAndDrop",
+  "description": "Pointer and keyboard-accessible drag-and-drop primitives with screen-reader announcements.",
+  "category": "advanced-interactions",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "dnd",
+    "sortable"
+  ],
+  "exports": [
+    "DndProvider",
+    "Draggable",
+    "Droppable",
+    "SortableList"
+  ],
+  "files": [
+    {
+      "path": "components/drag-and-drop/drag-and-drop.tsx",
+      "target": "components/ui/drag-and-drop.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useMemo,\n  useState,\n  type DragEvent,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { GripVerticalIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface DndDropEvent {\n  activeId: string;\n  overId: string;\n  sourceContainerId?: string;\n  targetContainerId: string;\n}\n\ninterface DndContextValue {\n  activeId: string | null;\n  activeContainerId: string | null;\n  overId: string | null;\n  announcement: string;\n  announce: (message: string) => void;\n  startDrag: (id: string, containerId?: string) => void;\n  setOver: (id: string | null) => void;\n  endDrag: () => void;\n  notifyDrop: (targetContainerId: string, overItemId?: string) => void;\n}\n\nconst DndContext = createContext<DndContextValue | null>(null);\n\nexport function useDndContext() {\n  return useContext(DndContext);\n}\n\nexport interface DndProviderProps {\n  onDragEnd?: (event: DndDropEvent) => void;\n  children: ReactNode;\n}\n\nexport function DndProvider({ onDragEnd, children }: DndProviderProps) {\n  const [activeId, setActiveId] = useState<string | null>(null);\n  const [activeContainerId, setActiveContainerId] = useState<string | null>(null);\n  const [overId, setOverId] = useState<string | null>(null);\n  const [announcement, setAnnouncement] = useState('');\n\n  const announce = useCallback((message: string) => {\n    setAnnouncement(message);\n  }, []);\n\n  const startDrag = useCallback((id: string, containerId?: string) => {\n    setActiveId(id);\n    setActiveContainerId(containerId ?? null);\n    setAnnouncement(`Picked up item ${id}.`);\n  }, []);\n\n  const endDrag = useCallback(() => {\n    setActiveId(null);\n    setActiveContainerId(null);\n    setOverId(null);\n  }, []);\n\n  const notifyDrop = useCallback(\n    (targetContainerId: string, overItemId?: string) => {\n      if (!activeId) return;\n      onDragEnd?.({\n        activeId,\n        overId: overItemId ?? targetContainerId,\n        sourceContainerId: activeContainerId ?? undefined,\n        targetContainerId,\n      });\n      setAnnouncement(`Dropped item ${activeId} into ${targetContainerId}.`);\n      endDrag();\n    },\n    [activeContainerId, activeId, endDrag, onDragEnd],\n  );\n\n  const value = useMemo<DndContextValue>(\n    () => ({\n      activeId,\n      activeContainerId,\n      overId,\n      announcement,\n      announce,\n      startDrag,\n      setOver: setOverId,\n      endDrag,\n      notifyDrop,\n    }),\n    [activeContainerId, activeId, announce, announcement, endDrag, notifyDrop, overId, startDrag],\n  );\n\n  return (\n    <DndContext.Provider value={value}>\n      {children}\n      <div className=\"ts-sr-only\" aria-live=\"assertive\" aria-atomic=\"true\">\n        {announcement}\n      </div>\n    </DndContext.Provider>\n  );\n}\n\nexport interface DraggableProps extends HTMLAttributes<HTMLDivElement> {\n  id: string;\n  containerId?: string;\n  disabled?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function Draggable({\n  id,\n  containerId,\n  disabled = false,\n  className,\n  children,\n  onDragStart,\n  onDragEnd,\n  ref,\n  ...rest\n}: DraggableProps) {\n  const ctx = useDndContext();\n  const isDragging = ctx?.activeId === id;\n\n  const handleDragStart = (event: DragEvent<HTMLDivElement>) => {\n    onDragStart?.(event);\n    if (disabled) return;\n    event.dataTransfer?.setData('text/plain', id);\n    ctx?.startDrag(id, containerId);\n  };\n\n  const handleDragEnd = (event: DragEvent<HTMLDivElement>) => {\n    onDragEnd?.(event);\n    ctx?.endDrag();\n  };\n\n  return (\n    <div\n      ref={ref}\n      draggable={!disabled}\n      data-dnd-id={id}\n      data-dragging={isDragging ? 'true' : undefined}\n      aria-grabbed={isDragging || undefined}\n      className={cx('ts-draggable', isDragging && 'ts-draggable--dragging', className)}\n      onDragStart={handleDragStart}\n      onDragEnd={handleDragEnd}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport interface DroppableProps extends HTMLAttributes<HTMLDivElement> {\n  id: string;\n  onDropItem?: (activeId: string) => void;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function Droppable({\n  id,\n  onDropItem,\n  className,\n  children,\n  onDragOver,\n  onDragLeave,\n  onDrop,\n  ref,\n  ...rest\n}: DroppableProps) {\n  const ctx = useDndContext();\n  const [localOver, setLocalOver] = useState(false);\n  const isOver = localOver || ctx?.overId === id;\n\n  return (\n    <div\n      ref={ref}\n      data-droppable-id={id}\n      data-over={isOver ? 'true' : undefined}\n      className={cx('ts-droppable', isOver && 'ts-droppable--over', className)}\n      onDragOver={(e) => {\n        onDragOver?.(e);\n        e.preventDefault();\n        if (!localOver) setLocalOver(true);\n        ctx?.setOver(id);\n      }}\n      onDragLeave={(e) => {\n        onDragLeave?.(e);\n        setLocalOver(false);\n        if (ctx?.overId === id) ctx.setOver(null);\n      }}\n      onDrop={(e) => {\n        onDrop?.(e);\n        e.preventDefault();\n        setLocalOver(false);\n        const transferred = e.dataTransfer?.getData('text/plain') || ctx?.activeId || '';\n        if (transferred) {\n          onDropItem?.(transferred);\n        }\n        ctx?.notifyDrop(id);\n      }}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport interface SortableListItem {\n  id: string;\n}\n\nexport interface SortableListProps<T extends SortableListItem> extends Omit<\n  HTMLAttributes<HTMLUListElement>,\n  'children'\n> {\n  items: readonly T[];\n  onReorder: (nextItems: T[]) => void;\n  renderItem: (item: T, index: number, meta: { grabbed: boolean }) => ReactNode;\n  ariaLabel?: string;\n  ref?: Ref<HTMLUListElement>;\n}\n\nexport function SortableList<T extends SortableListItem>({\n  items,\n  onReorder,\n  renderItem,\n  ariaLabel = 'Sortable list',\n  className,\n  ref,\n  ...rest\n}: SortableListProps<T>) {\n  const [draggingId, setDraggingId] = useState<string | null>(null);\n  const [grabbedId, setGrabbedId] = useState<string | null>(null);\n  const [announcement, setAnnouncement] = useState('');\n\n  const moveItem = useCallback(\n    (fromIndex: number, toIndex: number) => {\n      if (toIndex < 0 || toIndex >= items.length || fromIndex === toIndex) return;\n      const copy = [...items];\n      const [moved] = copy.splice(fromIndex, 1);\n      if (!moved) return;\n      copy.splice(toIndex, 0, moved);\n      onReorder(copy);\n      setAnnouncement(`Moved item ${moved.id} to position ${toIndex + 1} of ${items.length}.`);\n    },\n    [items, onReorder],\n  );\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, item: T, index: number) => {\n    const isGrabbed = grabbedId === item.id;\n    if (event.key === ' ' || event.key === 'Enter') {\n      event.preventDefault();\n      if (isGrabbed) {\n        setGrabbedId(null);\n        setAnnouncement(`Dropped item ${item.id} at position ${index + 1}.`);\n      } else {\n        setGrabbedId(item.id);\n        setAnnouncement(\n          `Grabbed item ${item.id} at position ${index + 1}. Use ArrowUp or ArrowDown to reorder.`,\n        );\n      }\n    } else if (isGrabbed && event.key === 'ArrowUp') {\n      event.preventDefault();\n      moveItem(index, index - 1);\n    } else if (isGrabbed && event.key === 'ArrowDown') {\n      event.preventDefault();\n      moveItem(index, index + 1);\n    } else if (isGrabbed && event.key === 'Escape') {\n      event.preventDefault();\n      setGrabbedId(null);\n      setAnnouncement(`Cancelled reordering item ${item.id}.`);\n    }\n  };\n\n  return (\n    <>\n      <ul ref={ref} aria-label={ariaLabel} className={cx('ts-sortable-list', className)} {...rest}>\n        {items.map((item, idx) => {\n          const isGrabbed = grabbedId === item.id;\n          const isDragging = draggingId === item.id;\n          return (\n            <li\n              key={item.id}\n              draggable\n              data-sortable-id={item.id}\n              data-grabbed={isGrabbed ? 'true' : undefined}\n              className={cx(\n                'ts-sortable-item',\n                isGrabbed && 'ts-sortable-item--grabbed',\n                isDragging && 'ts-sortable-item--dragging',\n              )}\n              onDragStart={(e) => {\n                setDraggingId(item.id);\n                e.dataTransfer?.setData('text/plain', item.id);\n              }}\n              onDragOver={(e) => e.preventDefault()}\n              onDrop={(e) => {\n                e.preventDefault();\n                const sourceId = e.dataTransfer?.getData('text/plain') || draggingId;\n                const fromIndex = items.findIndex((i) => i.id === sourceId);\n                if (fromIndex !== -1) moveItem(fromIndex, idx);\n                setDraggingId(null);\n              }}\n              onDragEnd={() => setDraggingId(null)}\n            >\n              <button\n                type=\"button\"\n                aria-label={`Reorder item ${item.id}`}\n                aria-pressed={isGrabbed}\n                className=\"ts-sortable-handle\"\n                onKeyDown={(e) => handleKeyDown(e, item, idx)}\n              >\n                <GripVerticalIcon size={15} />\n              </button>\n              <div className=\"ts-sortable-item-body\">\n                {renderItem(item, idx, { grabbed: isGrabbed })}\n              </div>\n            </li>\n          );\n        })}\n      </ul>\n      <div className=\"ts-sr-only\" aria-live=\"assertive\" aria-atomic=\"true\">\n        {announcement}\n      </div>\n    </>\n  );\n}\n",
+      "sha256": "c2eb7859f20a6fcbe23ff55a358d06eb8b8c7742e3a791ec37521bf8ba71e5d5",
+      "size": 9415,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add drag-and-drop",
+    "Import from '@/components/ui/drag-and-drop'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "28be2dee7ad4c243e9f4dbc55f42944e89c2d30677721b9c73315df66fd7bcb5"
+}

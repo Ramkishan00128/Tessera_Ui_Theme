@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "typography",
+  "name": "Typography",
+  "description": "Role-driven type hierarchy including Text, Heading, Code, tabular Numeric, Kbd, and Blockquote.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "text",
+    "heading",
+    "type"
+  ],
+  "exports": [
+    "Text",
+    "Heading",
+    "Code",
+    "Numeric",
+    "Kbd",
+    "Blockquote"
+  ],
+  "files": [
+    {
+      "path": "components/typography/typography.tsx",
+      "target": "components/ui/typography.tsx",
+      "type": "component",
+      "content": "import { type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport type TextRole = 'display' | 'heading' | 'body' | 'label' | 'caption' | 'code' | 'numeric';\nexport type TextSize = '2xl' | 'xl' | 'lg' | 'md' | 'sm' | 'xs';\nexport type TextTone =\n  | 'primary'\n  | 'secondary'\n  | 'muted'\n  | 'accent'\n  | 'danger'\n  | 'success'\n  | 'warning'\n  | 'info'\n  | 'on-accent';\n\nexport type TextElement =\n  | 'p'\n  | 'span'\n  | 'div'\n  | 'label'\n  | 'strong'\n  | 'em'\n  | 'code'\n  | 'h1'\n  | 'h2'\n  | 'h3'\n  | 'h4'\n  | 'h5'\n  | 'h6';\n\nexport interface TextProps extends HTMLAttributes<HTMLElement> {\n  as?: TextElement;\n  role?: TextRole;\n  size?: TextSize;\n  tone?: TextTone;\n  weight?: 'regular' | 'medium' | 'semibold' | 'bold';\n  balance?: boolean;\n  ref?: Ref<HTMLElement>;\n  children?: ReactNode;\n}\n\nconst DEFAULT_ELEMENT: Record<TextRole, TextElement> = {\n  display: 'h1',\n  heading: 'h2',\n  body: 'p',\n  label: 'span',\n  caption: 'span',\n  code: 'code',\n  numeric: 'span',\n};\n\nconst DEFAULT_SIZE: Record<TextRole, TextSize> = {\n  display: 'xl',\n  heading: 'lg',\n  body: 'md',\n  label: 'md',\n  caption: 'sm',\n  code: 'sm',\n  numeric: 'md',\n};\n\nexport function Text({\n  as,\n  role = 'body',\n  size,\n  tone,\n  weight,\n  balance,\n  className,\n  children,\n  ref,\n  ...rest\n}: TextProps) {\n  const Tag = as ?? DEFAULT_ELEMENT[role];\n  const resolvedSize = size ?? DEFAULT_SIZE[role];\n  const shouldBalance = balance ?? (role === 'display' || role === 'heading');\n\n  return (\n    <Tag\n      ref={ref as never}\n      className={cx(\n        'ts-text',\n        `ts-text--${role}`,\n        `ts-text--${role}-${resolvedSize}`,\n        tone && `ts-tone--${tone}`,\n        weight && `ts-weight--${weight}`,\n        shouldBalance && 'ts-text--balance',\n        className,\n      )}\n      {...rest}\n    >\n      {children}\n    </Tag>\n  );\n}\n\nexport interface HeadingProps extends Omit<TextProps, 'role' | 'as'> {\n  level?: 1 | 2 | 3 | 4 | 5 | 6;\n  display?: boolean;\n}\n\nconst HEADING_SIZE_BY_LEVEL: Record<1 | 2 | 3 | 4 | 5 | 6, TextSize> = {\n  1: 'xl',\n  2: 'lg',\n  3: 'md',\n  4: 'sm',\n  5: 'sm',\n  6: 'xs',\n};\n\nexport function Heading({ level = 2, display = false, size, children, ...rest }: HeadingProps) {\n  const tag = `h${level}` as TextElement;\n  return (\n    <Text\n      as={tag}\n      role={display ? 'display' : 'heading'}\n      size={size ?? HEADING_SIZE_BY_LEVEL[level]}\n      {...rest}\n    >\n      {children}\n    </Text>\n  );\n}\n\nexport interface CodeProps extends Omit<TextProps, 'role'> {\n  block?: boolean;\n}\n\nexport function Code({ block = false, className, children, ...rest }: CodeProps) {\n  return (\n    <Text\n      as={block ? 'div' : 'code'}\n      role=\"code\"\n      className={cx(block && 'ts-text--code-block', className)}\n      {...rest}\n    >\n      {children}\n    </Text>\n  );\n}\n\nexport type NumericProps = Omit<TextProps, 'role'>;\n\nexport function Numeric({ size = 'md', children, ...rest }: NumericProps) {\n  return (\n    <Text as=\"span\" role=\"numeric\" size={size} {...rest}>\n      {children}\n    </Text>\n  );\n}\n\nexport interface KbdProps extends HTMLAttributes<HTMLElement> {\n  ref?: Ref<HTMLElement>;\n  children: ReactNode;\n}\n\nexport function Kbd({ className, children, ref, ...rest }: KbdProps) {\n  return (\n    <kbd ref={ref} className={cx('ts-kbd', className)} {...rest}>\n      {children}\n    </kbd>\n  );\n}\n\nexport interface BlockquoteProps extends HTMLAttributes<HTMLQuoteElement> {\n  cite?: string;\n  author?: string;\n  ref?: Ref<HTMLQuoteElement>;\n  children: ReactNode;\n}\n\nexport function Blockquote({ author, className, children, ref, ...rest }: BlockquoteProps) {\n  return (\n    <blockquote ref={ref} className={cx('ts-blockquote', className)} {...rest}>\n      <p className=\"ts-blockquote-text\">{children}</p>\n      {author && <footer className=\"ts-blockquote-author\">— {author}</footer>}\n    </blockquote>\n  );\n}\n",
+      "sha256": "1c50a95d02225f6a4dfc7296c4687a562a804491006e675ecf7b60682347fcb4",
+      "size": 3887,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add typography",
+    "Import from '@/components/ui/typography'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "57e684d492c40cd376a15d19b9ba592bfb15e34660d41ee6b278a8611c3a9da4"
+}

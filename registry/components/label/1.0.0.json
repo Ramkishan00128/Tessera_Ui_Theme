@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "label",
+  "name": "Label",
+  "description": "Accessible form label with required asterisk, optional marker, and disabled styling.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "a11y"
+  ],
+  "exports": [
+    "Label",
+    "LabelProps"
+  ],
+  "files": [
+    {
+      "path": "components/label/label.tsx",
+      "target": "components/ui/label.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type LabelHTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\nimport { useFormFieldContext } from './context.ts';\n\nexport interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {\n  size?: 'sm' | 'md' | 'lg';\n  required?: boolean;\n  optional?: boolean;\n  disabled?: boolean;\n  ref?: Ref<HTMLLabelElement>;\n  children: ReactNode;\n}\n\nexport function Label({\n  size = 'md',\n  required,\n  optional = false,\n  disabled,\n  htmlFor,\n  id,\n  className,\n  children,\n  ref,\n  ...rest\n}: LabelProps) {\n  const field = useFormFieldContext();\n  const isRequired = required ?? field?.required ?? false;\n  const isDisabled = disabled ?? field?.disabled ?? false;\n\n  return (\n    <label\n      ref={ref}\n      id={id ?? field?.labelId}\n      htmlFor={htmlFor ?? field?.id}\n      data-disabled={isDisabled ? '' : undefined}\n      className={cx('ts-label', `ts-label--${size}`, isDisabled && 'ts-label--disabled', className)}\n      {...rest}\n    >\n      <span>{children}</span>\n      {isRequired && (\n        <span className=\"ts-label-required\" aria-hidden=\"true\">\n          *\n        </span>\n      )}\n      {!isRequired && optional && <span className=\"ts-label-optional\">(Optional)</span>}\n    </label>\n  );\n}\n",
+      "sha256": "cf61e39f4424a002aa4607c2d87636574f4d255420fda4377c8889820f0d5e66",
+      "size": 1272,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add label",
+    "Import from '@/components/ui/label'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "48f1111d3456003c74023a5d809b89225dd8f941ca893395200faaa7810315bf"
+}

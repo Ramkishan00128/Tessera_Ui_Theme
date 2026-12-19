@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tessera UI Registry Item Manifest v2.0.0",
+  "schemaVersion": "2.0.0",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "category",
+    "type",
+    "version",
+    "files"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "grid",
+  "name": "Grid",
+  "description": "Responsive CSS Grid with breakpoint column configs and GridItem spanning.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "grid"
+  ],
+  "exports": [
+    "Grid",
+    "GridItem"
+  ],
+  "files": [
+    {
+      "path": "components/grid/grid.tsx",
+      "target": "components/ui/grid.tsx",
+      "type": "component",
+      "content": "import { type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface ResponsiveColumns {\n  base?: number;\n  sm?: number;\n  md?: number;\n  lg?: number;\n}\n\nexport interface GridProps extends HTMLAttributes<HTMLDivElement> {\n  columns?: number | ResponsiveColumns;\n  minChildWidth?: string;\n  gap?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';\n  align?: 'start' | 'center' | 'end' | 'stretch';\n  ref?: Ref<HTMLDivElement>;\n  children?: ReactNode;\n}\n\nconst GAP_MAP = {\n  none: '0px',\n  xs: '0.25rem',\n  sm: '0.5rem',\n  md: '1rem',\n  lg: '1.5rem',\n  xl: '2rem',\n} as const;\n\nexport function Grid({\n  columns = 3,\n  minChildWidth,\n  gap = 'md',\n  align = 'stretch',\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: GridProps) {\n  const responsiveVars: CSSProperties = minChildWidth\n    ? ({\n        '--ts-grid-template': `repeat(auto-fit, minmax(min(${minChildWidth}, 100%), 1fr))`,\n        '--ts-grid-gap': GAP_MAP[gap],\n      } as CSSProperties)\n    : typeof columns === 'number'\n      ? ({\n          '--ts-grid-cols-base': String(columns),\n          '--ts-grid-cols-sm': String(columns),\n          '--ts-grid-cols-md': String(columns),\n          '--ts-grid-cols-lg': String(columns),\n          '--ts-grid-gap': GAP_MAP[gap],\n        } as CSSProperties)\n      : ({\n          '--ts-grid-cols-base': String(columns.base ?? 1),\n          '--ts-grid-cols-sm': String(columns.sm ?? columns.base ?? 1),\n          '--ts-grid-cols-md': String(columns.md ?? columns.sm ?? columns.base ?? 2),\n          '--ts-grid-cols-lg': String(columns.lg ?? columns.md ?? columns.sm ?? columns.base ?? 3),\n          '--ts-grid-gap': GAP_MAP[gap],\n        } as CSSProperties);\n\n  return (\n    <div\n      ref={ref}\n      className={cx(\n        'ts-grid',\n        minChildWidth ? 'ts-grid--auto' : 'ts-grid--responsive',\n        `ts-align--${align}`,\n        className,\n      )}\n      style={{ ...responsiveVars, ...style }}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport interface GridItemProps extends HTMLAttributes<HTMLDivElement> {\n  colSpan?: number | 'full';\n  rowSpan?: number;\n  ref?: Ref<HTMLDivElement>;\n  children?: ReactNode;\n}\n\nexport function GridItem({\n  colSpan,\n  rowSpan,\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: GridItemProps) {\n  const itemStyle: CSSProperties = {\n    ...(colSpan === 'full'\n      ? { gridColumn: '1 / -1' }\n      : typeof colSpan === 'number'\n        ? { gridColumn: `span ${colSpan} / span ${colSpan}` }\n        : undefined),\n    ...(typeof rowSpan === 'number' ? { gridRow: `span ${rowSpan} / span ${rowSpan}` } : undefined),\n    ...style,\n  };\n\n  return (\n    <div ref={ref} className={cx('ts-grid-item', className)} style={itemStyle} {...rest}>\n      {children}\n    </div>\n  );\n}\n",
+      "sha256": "0c77a75d5da3b8b0d6677fbc572eeeec1753372714f04c25aec424b46c6e7047",
+      "size": 2807,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add grid",
+    "Import from '@/components/ui/grid'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "877078bbcf3224ab5cb293a9b3e27b8b7b7f907e2b7ee6afed34bf2193efb5a4"
+}

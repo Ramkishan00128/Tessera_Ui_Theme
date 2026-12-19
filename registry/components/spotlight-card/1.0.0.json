@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "spotlight-card",
+  "name": "SpotlightCard",
+  "description": "Cursor-reactive radial spotlight surface using rAF CSS custom property updates and reduced-motion fallback.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "animated-card"
+  ],
+  "tags": [
+    "animation",
+    "spotlight",
+    "card"
+  ],
+  "exports": [
+    "SpotlightCard",
+    "SpotlightCardProps"
+  ],
+  "files": [
+    {
+      "path": "components/spotlight-card/spotlight-card.tsx",
+      "target": "components/ui/spotlight-card.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useRef,\n  type CSSProperties,\n  type HTMLAttributes,\n  type PointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useMotionConfig, useSafeAnimationFrame } from '@tessera-ui/motion';\nimport { composeRefs, cx } from '@tessera-ui/utils';\n\nexport interface SpotlightCardProps extends HTMLAttributes<HTMLDivElement> {\n  radius?: number;\n  intensity?: 'subtle' | 'medium' | 'strong';\n  surface?: 'default' | 'elevated' | 'muted';\n  disableMotion?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function SpotlightCard({\n  radius = 280,\n  intensity = 'medium',\n  surface = 'default',\n  disableMotion = false,\n  className,\n  style,\n  onPointerMove,\n  onPointerLeave,\n  children,\n  ref,\n  ...rest\n}: SpotlightCardProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const motionSuppressed = disableMotion || reducedMotion || !enabled;\n  const cardRef = useRef<HTMLDivElement | null>(null);\n  const { schedule, cancel } = useSafeAnimationFrame();\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerMove?.(event);\n      if (motionSuppressed || !cardRef.current) return;\n      const rect = cardRef.current.getBoundingClientRect();\n      const x = event.clientX - rect.left;\n      const y = event.clientY - rect.top;\n      schedule(() => {\n        const el = cardRef.current;\n        if (!el) return;\n        el.style.setProperty('--ts-spotlight-x', `${x.toFixed(1)}px`);\n        el.style.setProperty('--ts-spotlight-y', `${y.toFixed(1)}px`);\n        el.style.setProperty('--ts-spotlight-opacity', '1');\n      });\n    },\n    [motionSuppressed, onPointerMove, schedule],\n  );\n\n  const handlePointerLeave = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerLeave?.(event);\n      cancel();\n      if (cardRef.current) {\n        cardRef.current.style.setProperty('--ts-spotlight-opacity', '0');\n      }\n    },\n    [cancel, onPointerLeave],\n  );\n\n  const mergedStyle: CSSProperties = {\n    '--ts-spotlight-radius': `${radius}px`,\n    ...style,\n  } as CSSProperties;\n\n  return (\n    <div\n      ref={composeRefs(ref, cardRef)}\n      data-intensity={intensity}\n      data-motion-reduced={motionSuppressed ? 'true' : undefined}\n      className={cx(\n        'ts-spotlight-card',\n        `ts-spotlight-card--${surface}`,\n        `ts-spotlight-card--${intensity}`,\n        className,\n      )}\n      style={mergedStyle}\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      {...rest}\n    >\n      {!motionSuppressed && <div className=\"ts-spotlight-card-glow\" aria-hidden=\"true\" />}\n      <div className=\"ts-spotlight-card-inner\">{children}</div>\n    </div>\n  );\n}\n",
+      "sha256": "3e638c0edbd24dc7118f7630c3d6e996d2ac28194b20a6f6f9f0dd26efffd200",
+      "size": 2742,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "smooth"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "smooth",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add spotlight-card",
+    "Import from '@/components/ui/spotlight-card'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "ce2603ab1824e1baf0b75d751ea2dddfcebb10ae020a80aa40983d7a55829940"
+}

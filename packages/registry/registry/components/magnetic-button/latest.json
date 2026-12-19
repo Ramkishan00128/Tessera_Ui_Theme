@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "magnetic-button",
+  "name": "MagneticButton",
+  "description": "Tactile action trigger with pointer magnetic pull and spring release.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "animated-button"
+  ],
+  "tags": [
+    "animation",
+    "magnetic",
+    "button"
+  ],
+  "exports": [
+    "MagneticButton",
+    "MagneticButtonProps"
+  ],
+  "files": [
+    {
+      "path": "components/magnetic-button/magnetic-button.tsx",
+      "target": "components/ui/magnetic-button.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useRef,\n  type ButtonHTMLAttributes,\n  type PointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useMotionConfig, useSafeAnimationFrame } from '@tessera-ui/motion';\nimport { composeRefs, cx } from '@tessera-ui/utils';\n\nexport interface MagneticButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';\n  size?: 'sm' | 'md' | 'lg';\n  strength?: number;\n  maxOffsetPx?: number;\n  disableMotion?: boolean;\n  ref?: Ref<HTMLButtonElement>;\n  children: ReactNode;\n}\n\nexport function MagneticButton({\n  variant = 'primary',\n  size = 'md',\n  strength = 0.28,\n  maxOffsetPx = 10,\n  disableMotion = false,\n  className,\n  type = 'button',\n  onPointerMove,\n  onPointerLeave,\n  children,\n  ref,\n  ...rest\n}: MagneticButtonProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const motionSuppressed = disableMotion || reducedMotion || !enabled;\n  const btnRef = useRef<HTMLButtonElement | null>(null);\n  const { schedule, cancel } = useSafeAnimationFrame();\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLButtonElement>) => {\n      onPointerMove?.(event);\n      if (motionSuppressed || rest.disabled || !btnRef.current) return;\n      const rect = btnRef.current.getBoundingClientRect();\n      const dx = (event.clientX - (rect.left + rect.width / 2)) * strength;\n      const dy = (event.clientY - (rect.top + rect.height / 2)) * strength;\n      const clampedX = Math.max(-maxOffsetPx, Math.min(maxOffsetPx, dx));\n      const clampedY = Math.max(-maxOffsetPx, Math.min(maxOffsetPx, dy));\n      schedule(() => {\n        const el = btnRef.current;\n        if (!el) return;\n        el.style.setProperty('--ts-mag-x', `${clampedX.toFixed(2)}px`);\n        el.style.setProperty('--ts-mag-y', `${clampedY.toFixed(2)}px`);\n      });\n    },\n    [maxOffsetPx, motionSuppressed, onPointerMove, rest.disabled, schedule, strength],\n  );\n\n  const handlePointerLeave = useCallback(\n    (event: PointerEvent<HTMLButtonElement>) => {\n      onPointerLeave?.(event);\n      cancel();\n      if (btnRef.current) {\n        btnRef.current.style.setProperty('--ts-mag-x', '0px');\n        btnRef.current.style.setProperty('--ts-mag-y', '0px');\n      }\n    },\n    [cancel, onPointerLeave],\n  );\n\n  return (\n    <button\n      ref={composeRefs(ref, btnRef)}\n      type={type}\n      data-magnetic={!motionSuppressed ? 'true' : undefined}\n      className={cx(\n        'ts-button',\n        `ts-button--${variant}`,\n        `ts-button--${size}`,\n        'ts-magnetic-button',\n        className,\n      )}\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      {...rest}\n    >\n      <span className=\"ts-magnetic-button-label\">{children}</span>\n    </button>\n  );\n}\n",
+      "sha256": "a9131c544ca064486a757491efb608b1e739411e8bb7f00400e410276ef826ec",
+      "size": 2806,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "spring"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "spring",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add magnetic-button",
+    "Import from '@/components/ui/magnetic-button'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "1b6e0def5f6457f8f6e5ca73d70b6905d538f252b3579d84fa9067ba79ebe07a"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "npm-audit",
+    "exitCode": 1,
+    "durationMs": 1660
+  },
+  {
+    "name": "bun-audit",
+    "exitCode": null,
+    "durationMs": 4
+  },
+  {
+    "name": "playwright-no-url",
+    "exitCode": 1,
+    "durationMs": 16314
+  },
+  {
+    "name": "playwright-dev-url",
+    "exitCode": 1,
+    "durationMs": 16211
+  },
+  {
+    "name": "lighthouse-no-url",
+    "exitCode": 1,
+    "durationMs": 274
+  },
+  {
+    "name": "lighthouse-dev-url",
+    "exitCode": 1,
+    "durationMs": 289
+  }
+]

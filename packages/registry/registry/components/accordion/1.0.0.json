@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "accordion",
+  "name": "Accordion",
+  "description": "Single or multi-item keyboard-navigable disclosure list.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "disclosure"
+  ],
+  "exports": [
+    "Accordion",
+    "AccordionItem",
+    "AccordionHeader",
+    "AccordionTrigger",
+    "AccordionContent"
+  ],
+  "files": [
+    {
+      "path": "components/accordion/accordion.tsx",
+      "target": "components/ui/accordion.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { ChevronDownIcon } from '@tessera-ui/icons';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport {\n  Accordion as PrimitiveAccordion,\n  AccordionContent as PrimitiveAccordionContent,\n  AccordionHeader as PrimitiveAccordionHeader,\n  AccordionItem as PrimitiveAccordionItem,\n  AccordionTrigger as PrimitiveAccordionTrigger,\n  type AccordionContentProps,\n  type AccordionHeaderProps,\n  type AccordionItemProps,\n  type AccordionProps,\n  type AccordionTriggerProps,\n} from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\n\nexport type StyledAccordionProps = AccordionProps & {\n  variant?: 'bordered' | 'separated' | 'flush';\n  size?: 'sm' | 'md' | 'lg';\n};\n\nexport function Accordion({\n  variant = 'bordered',\n  size = 'md',\n  className,\n  ...rest\n}: StyledAccordionProps) {\n  return (\n    <PrimitiveAccordion\n      className={cx('ts-accordion', `ts-accordion--${variant}`, `ts-accordion--${size}`, className)}\n      {...rest}\n    />\n  );\n}\n\nexport function AccordionItem({ className, ...rest }: AccordionItemProps) {\n  return <PrimitiveAccordionItem className={cx('ts-accordion-item', className)} {...rest} />;\n}\n\nexport function AccordionHeader({ className, ...rest }: AccordionHeaderProps) {\n  return <PrimitiveAccordionHeader className={cx('ts-accordion-header', className)} {...rest} />;\n}\n\nexport function AccordionTrigger({ className, children, ...rest }: AccordionTriggerProps) {\n  return (\n    <PrimitiveAccordionTrigger className={cx('ts-accordion-trigger', className)} {...rest}>\n      <span className=\"ts-accordion-trigger-text\">{children}</span>\n      <ChevronDownIcon size={16} className=\"ts-accordion-chevron\" aria-hidden=\"true\" />\n    </PrimitiveAccordionTrigger>\n  );\n}\n\nexport function AccordionContent({ className, style, children, ...rest }: AccordionContentProps) {\n  const motionCtx = useMotionConfig();\n  const resolved = motionCtx.resolvePreset('accordionExpand');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  return (\n    <PrimitiveAccordionContent\n      data-motion-preset={isStatic ? undefined : 'accordionExpand'}\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx('ts-accordion-content', className)}\n      style={{\n        ...(isStatic ? undefined : toMotionCssVars(resolved)),\n        ...style,\n      }}\n      {...rest}\n    >\n      <div className=\"ts-accordion-content-inner\">{children}</div>\n    </PrimitiveAccordionContent>\n  );\n}\n\nexport type {\n  AccordionProps,\n  AccordionItemProps,\n  AccordionHeaderProps,\n  AccordionTriggerProps,\n  AccordionContentProps,\n};\n",
+      "sha256": "c643cd617626450140247527ba978bab3c7538dbfe37a51ef50981c191c715b0",
+      "size": 2605,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "accordionExpand"
+  ],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "tier-1-css",
+  "motionPreset": "accordionExpand",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add accordion",
+    "Import from '@/components/ui/accordion'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "748181b03edefc41d5c9a18e1cb67e89aeeb49d24fb539d2ad6eec730289cc39"
+}

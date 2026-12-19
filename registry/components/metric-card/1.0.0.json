@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "metric-card",
+  "name": "MetricCard",
+  "description": "KPI summary tile pairing tabular figures, directional trend delta, and inline sparkline.",
+  "category": "dashboard-components",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "dashboard",
+    "metric",
+    "kpi"
+  ],
+  "exports": [
+    "MetricCard",
+    "MetricCardProps"
+  ],
+  "files": [
+    {
+      "path": "components/metric-card/metric-card.tsx",
+      "target": "components/ui/metric-card.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport type { HTMLAttributes, ReactNode, Ref } from 'react';\nimport { TrendingDownIcon, TrendingUpIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\nimport { Skeleton } from '../display/Skeleton.tsx';\nimport { Sparkline } from './Sparkline.tsx';\n\nexport interface MetricCardProps extends HTMLAttributes<HTMLDivElement> {\n  label: ReactNode;\n  value: ReactNode;\n  delta?: string;\n  deltaTone?: 'positive' | 'negative' | 'neutral';\n  deltaPeriod?: string;\n  sparkline?: readonly number[];\n  sparklineTone?: 'accent' | 'success' | 'warning' | 'danger' | 'info';\n  icon?: ReactNode;\n  loading?: boolean;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function MetricCard({\n  label,\n  value,\n  delta,\n  deltaTone = 'neutral',\n  deltaPeriod,\n  sparkline,\n  sparklineTone,\n  icon,\n  loading = false,\n  className,\n  ref,\n  ...rest\n}: MetricCardProps) {\n  const resolvedSparkTone =\n    sparklineTone ??\n    (deltaTone === 'positive' ? 'success' : deltaTone === 'negative' ? 'danger' : 'accent');\n\n  return (\n    <article ref={ref} className={cx('ts-metric-card', className)} {...rest}>\n      <div className=\"ts-metric-card-head\">\n        <span className=\"ts-metric-card-label\">{label}</span>\n        {icon && (\n          <span className=\"ts-metric-card-icon\" aria-hidden=\"true\">\n            {icon}\n          </span>\n        )}\n      </div>\n\n      {loading ? (\n        <div className=\"ts-metric-card-skeleton\">\n          <Skeleton height={28} width=\"60%\" />\n          <Skeleton height={14} width=\"45%\" />\n        </div>\n      ) : (\n        <>\n          <div className=\"ts-metric-card-body\">\n            <div className=\"ts-metric-card-value ts-numeric\">{value}</div>\n            {sparkline && sparkline.length > 1 && (\n              <Sparkline\n                data={sparkline}\n                tone={resolvedSparkTone}\n                width={96}\n                height={32}\n                ariaLabel={`${typeof label === 'string' ? label : 'Metric'} trend`}\n              />\n            )}\n          </div>\n\n          {(delta || deltaPeriod) && (\n            <div className=\"ts-metric-card-footer\">\n              {delta && (\n                <span className={cx('ts-metric-delta', `ts-metric-delta--${deltaTone}`)}>\n                  {deltaTone === 'positive' && <TrendingUpIcon size={13} />}\n                  {deltaTone === 'negative' && <TrendingDownIcon size={13} />}\n                  <span className=\"ts-numeric\">{delta}</span>\n                </span>\n              )}\n              {deltaPeriod && <span className=\"ts-metric-period\">{deltaPeriod}</span>}\n            </div>\n          )}\n        </>\n      )}\n    </article>\n  );\n}\n",
+      "sha256": "e5541feb5939b2bcb4c75f9ec71bc19890b5a6263cd0280999741f163122f745",
+      "size": 2653,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "skeleton",
+    "sparkline",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add metric-card",
+    "Import from '@/components/ui/metric-card'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "a0722a5a89195c81acc9839d1d94cc7d204b47ab80ef6e5dcab6bc4ace027aff"
+}

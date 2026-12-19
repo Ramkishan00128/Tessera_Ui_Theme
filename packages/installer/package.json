@@ -1,0 +1,62 @@
+{
+  "name": "@tessera-ui/installer",
+  "version": "0.1.0",
+  "description": "Transactional 18-step component, theme, and animation installation engine with TS/JS transformation, CSS wiring, conflict handling, lockfile verification, and rollback.",
+  "license": "Apache-2.0",
+  "author": "Tessera UI Contributors",
+  "homepage": "https://tessera-ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tessera-ui/tessera-ui.git",
+    "directory": "packages/installer"
+  },
+  "bugs": {
+    "url": "https://github.com/tessera-ui/tessera-ui/issues"
+  },
+  "keywords": [
+    "tessera-ui",
+    "installer",
+    "cli",
+    "codemod",
+    "esbuild"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "publint": "publint",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@tessera-ui/dependency-resolver": "^0.1.0",
+    "@tessera-ui/project-detector": "^0.1.0",
+    "@tessera-ui/registry": "^0.1.0",
+    "@tessera-ui/registry-schema": "^0.1.0",
+    "esbuild": "^0.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0"
+  }
+}

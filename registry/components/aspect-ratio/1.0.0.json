@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "aspect-ratio",
+  "name": "AspectRatio",
+  "description": "Media and canvas frame preserving exact aspect ratios.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "media"
+  ],
+  "exports": [
+    "AspectRatio",
+    "AspectRatioProps"
+  ],
+  "files": [
+    {
+      "path": "components/aspect-ratio/aspect-ratio.tsx",
+      "target": "components/ui/aspect-ratio.tsx",
+      "type": "component",
+      "content": "import { type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface AspectRatioProps extends HTMLAttributes<HTMLDivElement> {\n  ratio?: number;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function AspectRatio({\n  ratio = 16 / 9,\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: AspectRatioProps) {\n  const aspectStyle: CSSProperties = {\n    aspectRatio: String(ratio),\n    ...style,\n  };\n\n  return (\n    <div ref={ref} className={cx('ts-aspect-ratio', className)} style={aspectStyle} {...rest}>\n      <div className=\"ts-aspect-ratio-inner\">{children}</div>\n    </div>\n  );\n}\n",
+      "sha256": "f24f5cec0e9d906fbb6b9da73c810384718be8aab6e2d78cb2973c80cee05c25",
+      "size": 679,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add aspect-ratio",
+    "Import from '@/components/ui/aspect-ratio'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "305324c042ed086d3f3fc8861a49c6343d63ea0d7a3fedb42af59d6b22b064e6"
+}

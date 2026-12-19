@@ -1,0 +1,30 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": {
+      "@/*": ["./*"],
+      "@tessera-ui/utils": ["./packages/utils/src/index.ts"],
+      "@tessera-ui/tokens": ["./packages/tokens/src/index.ts"],
+      "@tessera-ui/core": ["./packages/core/src/index.tsx"],
+      "@tessera-ui/hooks": ["./packages/hooks/src/index.ts"],
+      "@tessera-ui/themes": ["./packages/themes/src/index.ts"],
+      "@tessera-ui/icons": ["./packages/icons/src/index.tsx"],
+      "@tessera-ui/primitives": ["./packages/primitives/src/index.ts"],
+      "@tessera-ui/motion/framer": ["./packages/motion/src/framer.tsx"],
+      "@tessera-ui/motion/gsap": ["./packages/motion/src/gsap.tsx"],
+      "@tessera-ui/motion": ["./packages/motion/src/index.tsx"],
+      "@tessera-ui/components/rhf": ["./packages/components/src/forms/rhf.tsx"],
+      "@tessera-ui/components": ["./packages/components/src/index.ts"],
+      "@tessera-ui/registry-schema": ["./packages/registry-schema/src/index.ts"],
+      "@tessera-ui/dependency-resolver": ["./packages/dependency-resolver/src/index.ts"],
+      "@tessera-ui/project-detector": ["./packages/project-detector/src/index.ts"],
+      "@tessera-ui/registry": ["./packages/registry/src/index.ts"],
+      "@tessera-ui/installer": ["./packages/installer/src/index.ts"],
+      "@tessera-ui/cli": ["./packages/cli/src/index.ts"]
+    }
+  },
+  "include": ["tests/**/*.ts", "tests/**/*.tsx"],
+  "exclude": ["node_modules", "dist", "packages/*/dist"]
+}

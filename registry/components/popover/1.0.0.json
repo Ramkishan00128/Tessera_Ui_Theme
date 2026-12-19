@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "popover",
+  "name": "Popover",
+  "description": "Origin-aware floating surface anchored to any interactive trigger.",
+  "category": "feedback",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "overlay",
+    "floating"
+  ],
+  "exports": [
+    "Popover",
+    "PopoverTrigger",
+    "PopoverAnchor",
+    "PopoverContent",
+    "PopoverClose"
+  ],
+  "files": [
+    {
+      "path": "components/popover/popover.tsx",
+      "target": "components/ui/popover.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport {\n  Popover as PrimitivePopover,\n  PopoverAnchor as PrimitivePopoverAnchor,\n  PopoverClose as PrimitivePopoverClose,\n  PopoverContent as PrimitivePopoverContent,\n  PopoverPortal as PrimitivePopoverPortal,\n  PopoverTrigger as PrimitivePopoverTrigger,\n  type PopoverCloseProps,\n  type PopoverContentProps,\n  type PopoverProps,\n  type PopoverTriggerProps,\n} from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\n\nexport function Popover(props: PopoverProps) {\n  return <PrimitivePopover {...props} />;\n}\n\nexport const PopoverAnchor = PrimitivePopoverAnchor;\n\nexport function PopoverTrigger(props: PopoverTriggerProps) {\n  return <PrimitivePopoverTrigger {...props} />;\n}\n\nexport function PopoverClose(props: PopoverCloseProps) {\n  return <PrimitivePopoverClose {...props} />;\n}\n\nexport function PopoverContent({ className, style, ...rest }: PopoverContentProps) {\n  const ctx = useMotionConfig();\n  const resolved = ctx.resolvePreset('popoverOrigin');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  return (\n    <PrimitivePopoverPortal>\n      <PrimitivePopoverContent\n        data-motion-preset={isStatic ? undefined : 'popoverOrigin'}\n        className={cx('ts-popover-content', className)}\n        style={{\n          ...(isStatic ? undefined : toMotionCssVars(resolved)),\n          ...style,\n        }}\n        {...rest}\n      />\n    </PrimitivePopoverPortal>\n  );\n}\n",
+      "sha256": "a79c26ff593ad76ec01aab700c7e7535fac4430d8a8cd82c58c9349ce6bab10f",
+      "size": 1496,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "popoverOrigin"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-1-css",
+  "motionPreset": "popoverOrigin",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add popover",
+    "Import from '@/components/ui/popover'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "d1f0ae9078ba24dbae52ab8e4f2ea21476a700f3159befde0b5016b98c165a80"
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "utils",
+  "name": "Tessera Utilities",
+  "description": "Class variance helper (tv), className joiner (cx), composeRefs, mergeProps, and environment checks.",
+  "category": "core",
+  "type": "utility",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "utility",
+    "cn",
+    "tv"
+  ],
+  "exports": [
+    "cx",
+    "tv",
+    "composeRefs",
+    "mergeProps",
+    "isBrowser",
+    "isServer"
+  ],
+  "files": [
+    {
+      "path": "utilities/utils.ts",
+      "target": "lib/utils.ts",
+      "type": "utility",
+      "content": "import type { Ref, RefCallback } from 'react';\n\nexport type ClassValue =\n  | string\n  | number\n  | boolean\n  | null\n  | undefined\n  | ClassValue[]\n  | Record<string, boolean | null | undefined>;\n\nexport function cx(...inputs: ClassValue[]): string {\n  const classes: string[] = [];\n\n  for (const input of inputs) {\n    if (!input) continue;\n\n    if (typeof input === 'string' || typeof input === 'number') {\n      classes.push(String(input));\n    } else if (Array.isArray(input)) {\n      const nested = cx(...input);\n      if (nested) classes.push(nested);\n    } else if (typeof input === 'object') {\n      for (const [key, active] of Object.entries(input)) {\n        if (active) classes.push(key);\n      }\n    }\n  }\n\n  return classes.join(' ');\n}\n\ntype VariantSchema = Record<string, Record<string, ClassValue>>;\n\ntype VariantSelection<V extends VariantSchema> = {\n  [K in keyof V]?: keyof V[K];\n};\n\nexport interface TvConfig<V extends VariantSchema> {\n  base?: ClassValue;\n  variants?: V;\n  compoundVariants?: Array<\n    Partial<{ [K in keyof V]: keyof V[K] | Array<keyof V[K]> }> & {\n      class?: ClassValue;\n      className?: ClassValue;\n    }\n  >;\n  defaultVariants?: VariantSelection<V>;\n}\n\nexport type VariantProps<T extends (props?: never) => string> = Omit<\n  NonNullable<Parameters<T>[0]>,\n  'className'\n>;\n\nexport function tv<V extends VariantSchema>(config: TvConfig<V>) {\n  return (props?: VariantSelection<V> & { className?: ClassValue }): string => {\n    const resolved: Record<string, unknown> = {\n      ...(config.defaultVariants ?? {}),\n    };\n\n    if (props) {\n      for (const [key, val] of Object.entries(props)) {\n        if (key !== 'className' && val !== undefined) {\n          resolved[key] = val;\n        }\n      }\n    }\n\n    const variantClasses: ClassValue[] = [];\n\n    if (config.variants) {\n      for (const [variantName, variantMap] of Object.entries(config.variants)) {\n        const selected = resolved[variantName];\n        if (selected !== undefined && selected !== null) {\n          const match = variantMap[String(selected)];\n          if (match) variantClasses.push(match);\n        }\n      }\n    }\n\n    if (config.compoundVariants) {\n      for (const compound of config.compoundVariants) {\n        let matchesAll = true;\n        for (const [key, expected] of Object.entries(compound)) {\n          if (key === 'class' || key === 'className') continue;\n          const actual = resolved[key];\n          if (Array.isArray(expected)) {\n            if (!(expected as unknown[]).includes(actual)) {\n              matchesAll = false;\n              break;\n            }\n          } else if (actual !== expected) {\n            matchesAll = false;\n            break;\n          }\n        }\n        if (matchesAll) {\n          variantClasses.push(compound.class, compound.className);\n        }\n      }\n    }\n\n    return cx(config.base, ...variantClasses, props?.className);\n  };\n}\n\nexport type PossibleRef<T> = Ref<T> | undefined;\n\nexport function assignRef<T>(ref: PossibleRef<T>, value: T): (() => void) | void {\n  if (typeof ref === 'function') {\n    return ref(value);\n  }\n  if (ref != null && typeof ref === 'object') {\n    (ref as { current: T }).current = value;\n  }\n}\n\nexport function composeRefs<T>(...refs: Array<PossibleRef<T>>): RefCallback<T> {\n  return (node: T | null) => {\n    const cleanups: Array<() => void> = [];\n    for (const ref of refs) {\n      if (!ref) continue;\n      const cleanup = assignRef(ref, node as T);\n      if (typeof cleanup === 'function') {\n        cleanups.push(cleanup);\n      }\n    }\n    if (cleanups.length > 0) {\n      return () => {\n        for (const cleanup of cleanups) {\n          cleanup();\n        }\n      };\n    }\n  };\n}\n\ntype AnyProps = Record<string, unknown>;\n\nexport function mergeProps<T extends AnyProps[]>(...propsList: T): AnyProps {\n  const result: AnyProps = {};\n\n  for (const props of propsList) {\n    if (!props) continue;\n\n    for (const key of Object.keys(props)) {\n      const prev = result[key];\n      const next = props[key];\n\n      if (key === 'className') {\n        result[key] = cx(prev as ClassValue, next as ClassValue);\n      } else if (key === 'style' && isPlainObject(prev) && isPlainObject(next)) {\n        result[key] = { ...prev, ...next };\n      } else if (\n        key.startsWith('on') &&\n        key.length > 2 &&\n        typeof prev === 'function' &&\n        typeof next === 'function'\n      ) {\n        result[key] = (...args: unknown[]) => {\n          (prev as (...a: unknown[]) => void)(...args);\n          (next as (...a: unknown[]) => void)(...args);\n        };\n      } else if (next !== undefined) {\n        result[key] = next;\n      }\n    }\n  }\n\n  return result;\n}\n\nfunction isPlainObject(value: unknown): value is Record<string, unknown> {\n  return typeof value === 'object' && value !== null && !Array.isArray(value);\n}\n\nexport function clamp(value: number, min: number, max: number): number {\n  if (min > max) {\n    throw new RangeError(`clamp: min (${min}) cannot exceed max (${max})`);\n  }\n  return Math.min(Math.max(value, min), max);\n}\n\nexport function invariant(condition: unknown, message: string): asserts condition {\n  if (!condition) {\n    throw new Error(`[Tessera UI] ${message}`);\n  }\n}\n\nexport const isBrowser: boolean = typeof window !== 'undefined' && typeof document !== 'undefined';\n\nexport function noop(): void {}\n\nexport const KEYS = {\n  Enter: 'Enter',\n  Space: ' ',\n  Escape: 'Escape',\n  ArrowUp: 'ArrowUp',\n  ArrowDown: 'ArrowDown',\n  ArrowLeft: 'ArrowLeft',\n  ArrowRight: 'ArrowRight',\n  Home: 'Home',\n  End: 'End',\n  Tab: 'Tab',\n  Backspace: 'Backspace',\n} as const;\n\nexport function isActivationKey(key: string): boolean {\n  return key === KEYS.Enter || key === KEYS.Space;\n}\n\nexport type NavigationOrientation = 'horizontal' | 'vertical' | 'both';\n\nexport function getOrientationArrowStep(\n  key: string,\n  options: { orientation?: NavigationOrientation; dir?: 'ltr' | 'rtl' } = {},\n): -1 | 1 | 'home' | 'end' | null {\n  const { orientation = 'horizontal', dir = 'ltr' } = options;\n  if (key === KEYS.Home) return 'home';\n  if (key === KEYS.End) return 'end';\n\n  const horizontalActive = orientation === 'horizontal' || orientation === 'both';\n  const verticalActive = orientation === 'vertical' || orientation === 'both';\n\n  if (horizontalActive && key === KEYS.ArrowRight) {\n    return dir === 'rtl' ? -1 : 1;\n  }\n  if (horizontalActive && key === KEYS.ArrowLeft) {\n    return dir === 'rtl' ? 1 : -1;\n  }\n  if (verticalActive && key === KEYS.ArrowDown) {\n    return 1;\n  }\n  if (verticalActive && key === KEYS.ArrowUp) {\n    return -1;\n  }\n  return null;\n}\n\nexport function wrapIndex(index: number, length: number, loop = true): number {\n  if (length <= 0) return -1;\n  if (loop) {\n    return ((index % length) + length) % length;\n  }\n  return clamp(index, 0, length - 1);\n}\n\nexport function findTypeaheadMatch<T>(\n  items: readonly T[],\n  query: string,\n  getText: (item: T) => string,\n  currentIndex = -1,\n): number {\n  const normalized = query.trim().toLowerCase();\n  if (!normalized || items.length === 0) return -1;\n\n  const isRepeatedSingleChar =\n    normalized.length > 1 && normalized.split('').every((ch) => ch === normalized[0]);\n  const effectiveQuery = isRepeatedSingleChar ? normalized[0]! : normalized;\n  const start = currentIndex >= 0 ? (currentIndex + 1) % items.length : 0;\n\n  for (let offset = 0; offset < items.length; offset++) {\n    const idx = (start + offset) % items.length;\n    const text = getText(items[idx]!).trim().toLowerCase();\n    if (text.startsWith(effectiveQuery)) {\n      return idx;\n    }\n  }\n  return -1;\n}\n\nexport const FOCUSABLE_ELEMENT_SELECTOR = [\n  'a[href]',\n  'button:not([disabled])',\n  'input:not([disabled]):not([type=\"hidden\"])',\n  'select:not([disabled])',\n  'textarea:not([disabled])',\n  '[tabindex]:not([tabindex=\"-1\"])',\n  '[contenteditable=\"true\"]',\n].join(',');\n\nexport function isElementFocusable(el: HTMLElement): boolean {\n  if (el.hasAttribute('disabled') || el.getAttribute('aria-disabled') === 'true') {\n    return false;\n  }\n  if (el.getAttribute('aria-hidden') === 'true' || el.hasAttribute('inert')) {\n    return false;\n  }\n  return true;\n}\n\nexport function getFocusableElements(container: HTMLElement): HTMLElement[] {\n  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_ELEMENT_SELECTOR)).filter(\n    isElementFocusable,\n  );\n}\n\nexport const BREAKPOINT_ORDER = ['base', 'xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;\nexport type BreakpointKey = (typeof BREAKPOINT_ORDER)[number];\n\nexport const BREAKPOINT_QUERIES: Record<Exclude<BreakpointKey, 'base'>, string> = {\n  xs: '(min-width: 480px)',\n  sm: '(min-width: 640px)',\n  md: '(min-width: 768px)',\n  lg: '(min-width: 1024px)',\n  xl: '(min-width: 1280px)',\n  '2xl': '(min-width: 1440px)',\n};\n\nexport type ResponsiveValue<T> = T | Partial<Record<BreakpointKey, T>>;\n\nexport function resolveResponsiveValue<T>(\n  value: ResponsiveValue<T>,\n  breakpoint: BreakpointKey,\n): T | undefined {\n  if (!isPlainObject(value)) {\n    return value;\n  }\n  const map = value as Partial<Record<BreakpointKey, T>>;\n  const maxIndex = BREAKPOINT_ORDER.indexOf(breakpoint);\n  for (let i = maxIndex; i >= 0; i--) {\n    const key = BREAKPOINT_ORDER[i]!;\n    if (key in map && map[key] !== undefined) {\n      return map[key];\n    }\n  }\n  return undefined;\n}\n",
+      "sha256": "e708ca38d1cabdca0b1134153ad3e3b6c3b4ee9d0da86a71cfd0347c5f1e67e9",
+      "size": 9321,
+      "executable": false
+    }
+  ],
+  "dependencies": [],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx",
+    "tv"
+  ],
+  "requiredCss": [],
+  "requiredTokens": [],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [],
+  "accessibilityNotes": [],
+  "license": "Apache-2.0",
+  "checksum": "72f7381bd0ee7177295d1be1f3f39225b925a9fa0c177acaf65d3d1feb79a9ef"
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "command-center",
+  "name": "CommandCenter",
+  "description": "Scoped command palette and preview workspace with Cmd/Ctrl+K modal dialog.",
+  "category": "advanced-interactions",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "command",
+    "workspace"
+  ],
+  "exports": [
+    "CommandCenter",
+    "CommandCenterDialog"
+  ],
+  "files": [
+    {
+      "path": "components/command-center/command-center.tsx",
+      "target": "components/ui/command-center.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useEffect,\n  useMemo,\n  useState,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { CommandIcon, SearchIcon, CloseIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\nimport { Dialog, DialogContent, DialogTitle } from '../overlays/Dialog.tsx';\n\nexport interface CommandCenterScope {\n  id: string;\n  label: string;\n}\n\nexport interface CommandCenterAction {\n  id: string;\n  title: string;\n  subtitle?: string;\n  scope: string;\n  category?: string;\n  shortcut?: string[];\n  keywords?: string[];\n  pinned?: boolean;\n  recent?: boolean;\n  disabled?: boolean;\n  icon?: ReactNode;\n  preview?: ReactNode;\n  onSelect?: () => void;\n}\n\nexport interface CommandCenterProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  actions: readonly CommandCenterAction[];\n  scopes?: readonly CommandCenterScope[];\n  activeScope?: string;\n  defaultScope?: string;\n  onScopeChange?: (scope: string) => void;\n  query?: string;\n  onQueryChange?: (query: string) => void;\n  onActionSelect?: (action: CommandCenterAction) => void;\n  placeholder?: string;\n  showPreview?: boolean;\n  emptyText?: string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function CommandCenter({\n  actions,\n  scopes = [{ id: 'all', label: 'All' }],\n  activeScope: controlledScope,\n  defaultScope = 'all',\n  onScopeChange,\n  query: controlledQuery,\n  onQueryChange,\n  onActionSelect,\n  placeholder = 'Search commands, files, or navigation...',\n  showPreview = true,\n  emptyText = 'No commands matched your query.',\n  className,\n  ref,\n  ...rest\n}: CommandCenterProps) {\n  const [uncontrolledScope, setUncontrolledScope] = useState(defaultScope);\n  const [uncontrolledQuery, setUncontrolledQuery] = useState('');\n  const [activeIndex, setActiveIndex] = useState(0);\n\n  const scope = controlledScope ?? uncontrolledScope;\n  const query = controlledQuery ?? uncontrolledQuery;\n\n  const setScope = useCallback(\n    (next: string) => {\n      if (controlledScope === undefined) setUncontrolledScope(next);\n      onScopeChange?.(next);\n      setActiveIndex(0);\n    },\n    [controlledScope, onScopeChange],\n  );\n\n  const setQuery = useCallback(\n    (next: string) => {\n      if (controlledQuery === undefined) setUncontrolledQuery(next);\n      onQueryChange?.(next);\n      setActiveIndex(0);\n    },\n    [controlledQuery, onQueryChange],\n  );\n\n  const filteredActions = useMemo(() => {\n    const q = query.trim().toLowerCase();\n    return actions.filter((action) => {\n      if (scope !== 'all' && action.scope !== scope) return false;\n      if (!q) return true;\n      const haystack = [\n        action.title,\n        action.subtitle ?? '',\n        action.category ?? '',\n        ...(action.keywords ?? []),\n      ]\n        .join(' ')\n        .toLowerCase();\n      return haystack.includes(q);\n    });\n  }, [actions, query, scope]);\n\n  const clampedIndex =\n    filteredActions.length === 0 ? -1 : Math.min(activeIndex, filteredActions.length - 1);\n  const activeAction = clampedIndex >= 0 ? filteredActions[clampedIndex] : undefined;\n\n  const triggerAction = useCallback(\n    (action: CommandCenterAction) => {\n      if (action.disabled) return;\n      action.onSelect?.();\n      onActionSelect?.(action);\n    },\n    [onActionSelect],\n  );\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {\n    if (event.key === 'ArrowDown') {\n      event.preventDefault();\n      if (filteredActions.length > 0) {\n        setActiveIndex((prev) => (prev + 1) % filteredActions.length);\n      }\n    } else if (event.key === 'ArrowUp') {\n      event.preventDefault();\n      if (filteredActions.length > 0) {\n        setActiveIndex((prev) => (prev - 1 + filteredActions.length) % filteredActions.length);\n      }\n    } else if (event.key === 'Enter' && activeAction) {\n      event.preventDefault();\n      triggerAction(activeAction);\n    } else if (event.key === 'Backspace' && !query && scope !== 'all') {\n      event.preventDefault();\n      setScope('all');\n    }\n  };\n\n  return (\n    <div ref={ref} className={cx('ts-command-center', className)} {...rest}>\n      <div className=\"ts-command-center-top\">\n        <div className=\"ts-command-center-scopes\" role=\"tablist\" aria-label=\"Command scopes\">\n          {scopes.map((s) => (\n            <button\n              key={s.id}\n              type=\"button\"\n              role=\"tab\"\n              aria-selected={scope === s.id}\n              className={cx(\n                'ts-command-center-scope',\n                scope === s.id && 'ts-command-center-scope--active',\n              )}\n              onClick={() => setScope(s.id)}\n            >\n              {s.label}\n            </button>\n          ))}\n        </div>\n\n        <div className=\"ts-command-center-input-row\">\n          <SearchIcon size={16} className=\"ts-command-input-icon\" />\n          {scope !== 'all' && (\n            <span className=\"ts-command-center-scope-chip\">\n              <span>{scopes.find((s) => s.id === scope)?.label ?? scope}</span>\n              <button\n                type=\"button\"\n                aria-label=\"Clear scope filter\"\n                className=\"ts-command-center-scope-clear\"\n                onClick={() => setScope('all')}\n              >\n                <CloseIcon size={11} />\n              </button>\n            </span>\n          )}\n          <input\n            type=\"text\"\n            role=\"combobox\"\n            aria-expanded=\"true\"\n            aria-controls=\"ts-command-center-listbox\"\n            aria-activedescendant={activeAction ? `cmd-center-${activeAction.id}` : undefined}\n            value={query}\n            onChange={(e) => setQuery(e.target.value)}\n            onKeyDown={handleKeyDown}\n            placeholder={placeholder}\n            className=\"ts-command-center-input\"\n          />\n          <kbd className=\"ts-kbd ts-kbd--sm\">\n            <CommandIcon size={11} />K\n          </kbd>\n        </div>\n      </div>\n\n      <div className=\"ts-command-center-body\">\n        <div\n          id=\"ts-command-center-listbox\"\n          role=\"listbox\"\n          aria-label=\"Matching commands\"\n          className=\"ts-command-center-list\"\n        >\n          {filteredActions.length === 0 ? (\n            <div className=\"ts-command-empty\">{emptyText}</div>\n          ) : (\n            filteredActions.map((action, idx) => {\n              const isActive = idx === clampedIndex;\n              return (\n                <button\n                  key={action.id}\n                  id={`cmd-center-${action.id}`}\n                  type=\"button\"\n                  role=\"option\"\n                  aria-selected={isActive}\n                  disabled={action.disabled}\n                  className={cx(\n                    'ts-command-center-item',\n                    isActive && 'ts-command-center-item--active',\n                  )}\n                  onMouseEnter={() => setActiveIndex(idx)}\n                  onClick={() => triggerAction(action)}\n                >\n                  {action.icon && (\n                    <span className=\"ts-command-center-item-icon\">{action.icon}</span>\n                  )}\n                  <span className=\"ts-command-center-item-copy\">\n                    <span className=\"ts-command-center-item-title\">\n                      {action.title}\n                      {action.pinned && <span className=\"ts-command-center-tag\">Pinned</span>}\n                      {!action.pinned && action.recent && (\n                        <span className=\"ts-command-center-tag\">Recent</span>\n                      )}\n                    </span>\n                    {action.subtitle && (\n                      <span className=\"ts-command-center-item-sub\">{action.subtitle}</span>\n                    )}\n                  </span>\n                  {action.shortcut && (\n                    <span className=\"ts-command-center-shortcut\">\n                      {action.shortcut.map((key) => (\n                        <kbd key={key} className=\"ts-kbd ts-kbd--sm\">\n                          {key}\n                        </kbd>\n                      ))}\n                    </span>\n                  )}\n                </button>\n              );\n            })\n          )}\n        </div>\n\n        {showPreview && (\n          <aside className=\"ts-command-center-preview\" aria-label=\"Command preview\">\n            {activeAction ? (\n              (activeAction.preview ?? (\n                <div className=\"ts-command-center-preview-default\">\n                  <div className=\"ts-command-center-preview-kicker\">\n                    {activeAction.category ?? activeAction.scope}\n                  </div>\n                  <h4 className=\"ts-command-center-preview-title\">{activeAction.title}</h4>\n                  {activeAction.subtitle && (\n                    <p className=\"ts-command-center-preview-desc\">{activeAction.subtitle}</p>\n                  )}\n                </div>\n              ))\n            ) : (\n              <div className=\"ts-command-center-preview-empty\">\n                Select a command to inspect details and keyboard shortcuts.\n              </div>\n            )}\n          </aside>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport interface CommandCenterDialogProps extends Omit<CommandCenterProps, 'onActionSelect'> {\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n  enableGlobalShortcut?: boolean;\n  onActionSelect?: (action: CommandCenterAction) => void;\n}\n\nexport function CommandCenterDialog({\n  open,\n  onOpenChange,\n  enableGlobalShortcut = false,\n  onActionSelect,\n  ...rest\n}: CommandCenterDialogProps) {\n  useEffect(() => {\n    if (!enableGlobalShortcut) return;\n    const handleGlobal = (event: globalThis.KeyboardEvent) => {\n      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {\n        event.preventDefault();\n        onOpenChange(!open);\n      }\n    };\n    window.addEventListener('keydown', handleGlobal);\n    return () => window.removeEventListener('keydown', handleGlobal);\n  }, [enableGlobalShortcut, onOpenChange, open]);\n\n  return (\n    <Dialog open={open} onOpenChange={onOpenChange}>\n      <DialogContent className=\"ts-command-center-dialog\">\n        <DialogTitle className=\"ts-sr-only\">Command Center</DialogTitle>\n        <CommandCenter\n          {...rest}\n          onActionSelect={(action) => {\n            onActionSelect?.(action);\n            onOpenChange(false);\n          }}\n        />\n      </DialogContent>\n    </Dialog>\n  );\n}\n",
+      "sha256": "3cba94e71735f16b51eb049a96b2e3bcca873892e4fad888229076eab1045c72",
+      "size": 10437,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "dialog",
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add command-center",
+    "Import from '@/components/ui/command-center'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "190ac3e787caa9300e4ac554d2241b1af93ce4b75ac85f838c5dfa0c2f342920"
+}

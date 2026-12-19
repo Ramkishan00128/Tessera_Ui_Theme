@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "virtualized-list",
+  "name": "VirtualizedList",
+  "description": "Windowed list renderer paired with keyboard-accessible InfiniteScroll.",
+  "category": "data-display",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "list",
+    "virtualized",
+    "infinite-scroll"
+  ],
+  "exports": [
+    "VirtualizedList",
+    "InfiniteScroll"
+  ],
+  "files": [
+    {
+      "path": "components/virtualized-list/virtualized-list.tsx",
+      "target": "components/ui/virtualized-list.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type CSSProperties,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type ReactNode,\n  type Ref,\n  type UIEvent,\n} from 'react';\nimport { cx } from '@tessera-ui/utils';\nimport { EmptyState, ErrorState, LoadingState } from '../feedback/StateViews.tsx';\nimport { Spinner } from '../feedback/Spinner.tsx';\n\nexport interface VirtualizedListProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  items: readonly T[];\n  renderItem: (item: T, index: number, meta: { active: boolean }) => ReactNode;\n  getItemKey?: (item: T, index: number) => string | number;\n  estimateSize?: number;\n  height?: number | string;\n  overscan?: number;\n  gap?: number;\n  loading?: boolean;\n  error?: string | ReactNode;\n  onRetry?: () => void;\n  emptyState?: ReactNode;\n  onEndReached?: () => void;\n  endReachedThreshold?: number;\n  keyboardNavigation?: boolean;\n  onActiveIndexChange?: (index: number) => void;\n  onItemSelect?: (item: T, index: number) => void;\n  role?: 'list' | 'listbox';\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function VirtualizedList<T>({\n  items,\n  renderItem,\n  getItemKey,\n  estimateSize = 52,\n  height = 360,\n  overscan = 5,\n  gap = 0,\n  loading = false,\n  error,\n  onRetry,\n  emptyState,\n  onEndReached,\n  endReachedThreshold = 120,\n  keyboardNavigation = true,\n  onActiveIndexChange,\n  onItemSelect,\n  role = 'list',\n  className,\n  style,\n  onScroll,\n  onKeyDown,\n  ref,\n  ...rest\n}: VirtualizedListProps<T>) {\n  const containerRef = useRef<HTMLDivElement | null>(null);\n  const [scrollTop, setScrollTop] = useState(0);\n  const [viewportHeight, setViewportHeight] = useState<number>(() =>\n    typeof height === 'number' ? height : 360,\n  );\n  const [activeIndex, setActiveIndex] = useState<number>(0);\n  const endTriggeredForLengthRef = useRef<number>(-1);\n\n  const rowStride = Math.max(16, estimateSize + gap);\n\n  useEffect(() => {\n    const el = containerRef.current;\n    if (!el) return;\n\n    const measure = () => {\n      if (el.clientHeight > 0) {\n        setViewportHeight(el.clientHeight);\n      }\n    };\n    measure();\n\n    if (typeof ResizeObserver === 'undefined') return;\n    const observer = new ResizeObserver(measure);\n    observer.observe(el);\n    return () => observer.disconnect();\n  }, [height]);\n\n  const totalHeight = items.length > 0 ? items.length * rowStride - gap : 0;\n\n  const { startIndex, endIndex, visibleItems } = useMemo(() => {\n    if (items.length === 0) {\n      return { startIndex: 0, endIndex: -1, visibleItems: [] as Array<{ item: T; index: number }> };\n    }\n    const rawStart = Math.floor(scrollTop / rowStride);\n    const visibleCount = Math.ceil(viewportHeight / rowStride);\n    const start = Math.max(0, rawStart - overscan);\n    const end = Math.min(items.length - 1, rawStart + visibleCount + overscan);\n    const slice: Array<{ item: T; index: number }> = [];\n    for (let i = start; i <= end; i += 1) {\n      const item = items[i];\n      if (item !== undefined) {\n        slice.push({ item, index: i });\n      }\n    }\n    return { startIndex: start, endIndex: end, visibleItems: slice };\n  }, [items, overscan, rowStride, scrollTop, viewportHeight]);\n\n  const handleScroll = useCallback(\n    (event: UIEvent<HTMLDivElement>) => {\n      onScroll?.(event);\n      const target = event.currentTarget;\n      const nextScrollTop = target.scrollTop;\n      setScrollTop(nextScrollTop);\n\n      if (onEndReached && items.length > 0) {\n        const remaining = target.scrollHeight - (nextScrollTop + target.clientHeight);\n        if (remaining <= endReachedThreshold && endTriggeredForLengthRef.current !== items.length) {\n          endTriggeredForLengthRef.current = items.length;\n          onEndReached();\n        }\n      }\n    },\n    [endReachedThreshold, items.length, onEndReached, onScroll],\n  );\n\n  const scrollToIndex = useCallback(\n    (index: number) => {\n      const clamped = Math.max(0, Math.min(items.length - 1, index));\n      setActiveIndex(clamped);\n      onActiveIndexChange?.(clamped);\n\n      const el = containerRef.current;\n      if (!el) return;\n      const top = clamped * rowStride;\n      const bottom = top + estimateSize;\n      if (top < el.scrollTop) {\n        el.scrollTop = top;\n        setScrollTop(top);\n      } else if (bottom > el.scrollTop + viewportHeight) {\n        const nextTop = Math.max(0, bottom - viewportHeight);\n        el.scrollTop = nextTop;\n        setScrollTop(nextTop);\n      }\n    },\n    [estimateSize, items.length, onActiveIndexChange, rowStride, viewportHeight],\n  );\n\n  const handleKeyDown = useCallback(\n    (event: KeyboardEvent<HTMLDivElement>) => {\n      onKeyDown?.(event);\n      if (!keyboardNavigation || items.length === 0) return;\n\n      const pageStep = Math.max(1, Math.floor(viewportHeight / rowStride));\n      if (event.key === 'ArrowDown') {\n        event.preventDefault();\n        scrollToIndex(activeIndex + 1);\n      } else if (event.key === 'ArrowUp') {\n        event.preventDefault();\n        scrollToIndex(activeIndex - 1);\n      } else if (event.key === 'PageDown') {\n        event.preventDefault();\n        scrollToIndex(activeIndex + pageStep);\n      } else if (event.key === 'PageUp') {\n        event.preventDefault();\n        scrollToIndex(activeIndex - pageStep);\n      } else if (event.key === 'Home') {\n        event.preventDefault();\n        scrollToIndex(0);\n      } else if (event.key === 'End') {\n        event.preventDefault();\n        scrollToIndex(items.length - 1);\n      } else if (event.key === 'Enter' && onItemSelect) {\n        const current = items[activeIndex];\n        if (current !== undefined) {\n          event.preventDefault();\n          onItemSelect(current, activeIndex);\n        }\n      }\n    },\n    [\n      activeIndex,\n      items,\n      keyboardNavigation,\n      onItemSelect,\n      onKeyDown,\n      rowStride,\n      scrollToIndex,\n      viewportHeight,\n    ],\n  );\n\n  if (error) {\n    return (\n      <ErrorState\n        title=\"Unable to render list\"\n        description={\n          typeof error === 'string' ? error : 'The virtualized dataset encountered an error.'\n        }\n        onRetry={onRetry}\n      />\n    );\n  }\n\n  if (loading && items.length === 0) {\n    return <LoadingState mode=\"skeleton\" title=\"Loading entries...\" />;\n  }\n\n  if (!loading && items.length === 0) {\n    return (\n      emptyState ?? (\n        <EmptyState\n          title=\"No items to display\"\n          description=\"Adjust your filters or add records to populate this list.\"\n        />\n      )\n    );\n  }\n\n  const containerStyle: CSSProperties = {\n    height: typeof height === 'number' ? `${height}px` : height,\n    ...style,\n  };\n\n  return (\n    <div\n      ref={(node) => {\n        containerRef.current = node;\n        if (typeof ref === 'function') ref(node);\n        else if (ref && typeof ref === 'object') {\n          (ref as { current: HTMLDivElement | null }).current = node;\n        }\n      }}\n      role={role}\n      tabIndex={keyboardNavigation ? 0 : undefined}\n      data-virtual-start={startIndex}\n      data-virtual-end={endIndex}\n      data-total-count={items.length}\n      className={cx('ts-virtual-list', className)}\n      style={containerStyle}\n      onScroll={handleScroll}\n      onKeyDown={handleKeyDown}\n      {...rest}\n    >\n      <div className=\"ts-virtual-list-spacer\" style={{ height: `${totalHeight}px` }}>\n        {visibleItems.map(({ item, index }) => {\n          const isActive = keyboardNavigation && index === activeIndex;\n          const key = getItemKey ? getItemKey(item, index) : index;\n          return (\n            <div\n              key={key}\n              role={role === 'listbox' ? 'option' : 'listitem'}\n              aria-selected={role === 'listbox' ? isActive : undefined}\n              data-index={index}\n              data-active={isActive ? 'true' : undefined}\n              className={cx('ts-virtual-list-row', isActive && 'ts-virtual-list-row--active')}\n              style={{\n                height: `${estimateSize}px`,\n                transform: `translate3d(0, ${index * rowStride}px, 0)`,\n              }}\n              onClick={() => {\n                setActiveIndex(index);\n                onActiveIndexChange?.(index);\n                onItemSelect?.(item, index);\n              }}\n            >\n              {renderItem(item, index, { active: isActive })}\n            </div>\n          );\n        })}\n      </div>\n    </div>\n  );\n}\n\nexport interface InfiniteScrollProps extends HTMLAttributes<HTMLDivElement> {\n  hasMore: boolean;\n  loading?: boolean;\n  error?: string | null;\n  onLoadMore: () => void;\n  onRetry?: () => void;\n  threshold?: number;\n  useObserver?: boolean;\n  loadMoreLabel?: string;\n  loader?: ReactNode;\n  endMessage?: ReactNode;\n  children: ReactNode;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function InfiniteScroll({\n  hasMore,\n  loading = false,\n  error = null,\n  onLoadMore,\n  onRetry,\n  threshold = 120,\n  useObserver = true,\n  loadMoreLabel = 'Load more items',\n  loader,\n  endMessage,\n  className,\n  children,\n  ref,\n  ...rest\n}: InfiniteScrollProps) {\n  const sentinelRef = useRef<HTMLDivElement | null>(null);\n  const loadingRef = useRef(loading);\n  const hasMoreRef = useRef(hasMore);\n\n  useEffect(() => {\n    loadingRef.current = loading;\n    hasMoreRef.current = hasMore;\n  }, [hasMore, loading]);\n\n  useEffect(() => {\n    const sentinel = sentinelRef.current;\n    if (\n      !useObserver ||\n      !sentinel ||\n      !hasMore ||\n      error ||\n      typeof IntersectionObserver === 'undefined'\n    ) {\n      return;\n    }\n\n    const observer = new IntersectionObserver(\n      (entries) => {\n        const first = entries[0];\n        if (first?.isIntersecting && hasMoreRef.current && !loadingRef.current) {\n          onLoadMore();\n        }\n      },\n      { rootMargin: `0px 0px ${threshold}px 0px` },\n    );\n\n    observer.observe(sentinel);\n    return () => observer.disconnect();\n  }, [error, hasMore, onLoadMore, threshold, useObserver]);\n\n  return (\n    <div ref={ref} className={cx('ts-infinite-scroll', className)} {...rest}>\n      {children}\n\n      <div ref={sentinelRef} className=\"ts-infinite-sentinel\" aria-hidden=\"true\" />\n\n      <div className=\"ts-infinite-footer\" aria-live=\"polite\">\n        {loading && (\n          <div className=\"ts-infinite-loading\">\n            {loader ?? (\n              <>\n                <Spinner size=\"sm\" />\n                <span>Loading more records...</span>\n              </>\n            )}\n          </div>\n        )}\n\n        {error && !loading && (\n          <div className=\"ts-infinite-error\" role=\"alert\">\n            <span>{error}</span>\n            <button\n              type=\"button\"\n              className=\"ts-button ts-button--outline ts-button--sm\"\n              onClick={onRetry ?? onLoadMore}\n            >\n              Retry\n            </button>\n          </div>\n        )}\n\n        {!loading && !error && hasMore && (\n          <button\n            type=\"button\"\n            className=\"ts-button ts-button--outline ts-button--sm\"\n            onClick={onLoadMore}\n          >\n            {loadMoreLabel}\n          </button>\n        )}\n\n        {!loading && !error && !hasMore && endMessage && (\n          <div className=\"ts-infinite-end\">{endMessage}</div>\n        )}\n      </div>\n    </div>\n  );\n}\n",
+      "sha256": "b30a9a051808970df96f26e2f7920f76ce5e9d007ce02b072eaa7920cdd73b82",
+      "size": 11268,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "spinner",
+    "state-views",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add virtualized-list",
+    "Import from '@/components/ui/virtualized-list'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "58e6eb866f25e8682e9f562f231b4491d3195176a08e31660c8877ac2ea0571a"
+}

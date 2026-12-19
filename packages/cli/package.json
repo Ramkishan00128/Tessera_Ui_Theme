@@ -1,0 +1,69 @@
+{
+  "name": "@tessera-ui/cli",
+  "version": "1.0.0",
+  "description": "Tessera UI intelligent Commander.js CLI for project initialization, dependency resolution, component/theme/animation installation, validation, and updates.",
+  "license": "Apache-2.0",
+  "author": "Tessera UI Contributors",
+  "homepage": "https://tessera-ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tessera-ui/tessera-ui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/tessera-ui/tessera-ui/issues"
+  },
+  "keywords": [
+    "tessera-ui",
+    "cli",
+    "design-system",
+    "components",
+    "registry"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "bin": {
+    "tessera-ui": "./dist/bin.mjs",
+    "tessera": "./dist/bin.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "publint": "publint",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@tessera-ui/dependency-resolver": "^0.1.0",
+    "@tessera-ui/installer": "^0.1.0",
+    "@tessera-ui/project-detector": "^0.1.0",
+    "@tessera-ui/registry": "^0.1.0",
+    "@tessera-ui/registry-schema": "^0.1.0",
+    "commander": "^15.1.0",
+    "picocolors": "^1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0"
+  }
+}

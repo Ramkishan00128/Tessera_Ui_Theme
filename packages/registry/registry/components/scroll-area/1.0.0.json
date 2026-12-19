@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "scroll-area",
+  "name": "ScrollArea",
+  "description": "Keyboard-focusable styled scrolling region.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "scroll"
+  ],
+  "exports": [
+    "ScrollArea",
+    "ScrollAreaProps"
+  ],
+  "files": [
+    {
+      "path": "components/scroll-area/scroll-area.tsx",
+      "target": "components/ui/scroll-area.tsx",
+      "type": "component",
+      "content": "import { type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface ScrollAreaProps extends HTMLAttributes<HTMLDivElement> {\n  orientation?: 'vertical' | 'horizontal' | 'both';\n  scrollbars?: 'auto' | 'always' | 'hover';\n  maxHeight?: number | string;\n  maxWidth?: number | string;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function ScrollArea({\n  orientation = 'vertical',\n  scrollbars = 'auto',\n  maxHeight,\n  maxWidth,\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: ScrollAreaProps) {\n  const viewportStyle: CSSProperties = {\n    maxHeight,\n    maxWidth,\n    ...style,\n  };\n\n  return (\n    <div\n      ref={ref}\n      tabIndex={0}\n      role=\"region\"\n      aria-label={rest['aria-label'] ?? 'Scrollable region'}\n      data-orientation={orientation}\n      className={cx(\n        'ts-scroll-area',\n        `ts-scroll-area--${orientation}`,\n        `ts-scroll-area--bars-${scrollbars}`,\n        className,\n      )}\n      style={viewportStyle}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n",
+      "sha256": "7536483786cef7ca98a01738a4973d322f716523f5f8f670cf866c4dcb1bc7f0",
+      "size": 1107,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add scroll-area",
+    "Import from '@/components/ui/scroll-area'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "c2792948e7f61d6169f013534ff30d5f7e275cad22e14cc4dcc74c33247e1dbe"
+}

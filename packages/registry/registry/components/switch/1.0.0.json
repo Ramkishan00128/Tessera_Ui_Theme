@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "switch",
+  "name": "Switch",
+  "description": "Immediate toggle control with accessible label/description pairing and tactile thumb glide.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "toggle"
+  ],
+  "exports": [
+    "Switch",
+    "SwitchProps"
+  ],
+  "files": [
+    {
+      "path": "components/switch/switch.tsx",
+      "target": "components/ui/switch.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type ReactNode } from 'react';\nimport { useId } from '@tessera-ui/hooks';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport {\n  Switch as PrimitiveSwitch,\n  SwitchThumb as PrimitiveSwitchThumb,\n  type SwitchProps as PrimitiveSwitchProps,\n} from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport interface SwitchProps extends Omit<PrimitiveSwitchProps, 'children'> {\n  size?: 'sm' | 'md' | 'lg';\n  label?: ReactNode;\n  description?: ReactNode;\n  loading?: boolean;\n}\n\nexport function Switch({\n  id,\n  size = 'md',\n  label,\n  description,\n  loading = false,\n  disabled,\n  required,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  ...rest\n}: SwitchProps) {\n  const field = useFormFieldContext();\n  const autoId = useId();\n  const switchId = id ?? (label ? autoId : (field?.id ?? autoId));\n  const { reducedMotion, enabled } = useMotionConfig();\n  const isStatic = reducedMotion || !enabled;\n\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? loading);\n  const isRequired = Boolean(required ?? field?.required ?? false);\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  const toggle = (\n    <PrimitiveSwitch\n      id={switchId}\n      disabled={isDisabled}\n      required={isRequired}\n      aria-busy={loading || undefined}\n      aria-describedby={describedBy}\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx('ts-switch', `ts-switch--${size}`, !label && className)}\n      {...rest}\n    >\n      <PrimitiveSwitchThumb className=\"ts-switch-thumb\" />\n    </PrimitiveSwitch>\n  );\n\n  if (!label && !description) {\n    return toggle;\n  }\n\n  return (\n    <div className={cx('ts-switch-row', isDisabled && 'ts-choice-row--disabled', className)}>\n      <div className=\"ts-choice-text\">\n        {label && (\n          <label htmlFor={switchId} className=\"ts-choice-label\">\n            {label}\n          </label>\n        )}\n        {description && <span className=\"ts-choice-desc\">{description}</span>}\n      </div>\n      {toggle}\n    </div>\n  );\n}\n",
+      "sha256": "99a5765de56a422fd6b2f8206ab4c7748ab1f8e3342532a13c14022754d6479a",
+      "size": 2138,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add switch",
+    "Import from '@/components/ui/switch'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "73ab8ab1e2bec7dfe4be2cd7d8903664610638c00e7ac5d8ef5fe86719b8473c"
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "kanban-board",
+  "name": "KanbanBoard",
+  "description": "Multi-lane Kanban board with drag-and-drop, keyboard transfers, and WIP limits.",
+  "category": "advanced-interactions",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "kanban",
+    "board",
+    "workflow"
+  ],
+  "exports": [
+    "KanbanBoard",
+    "KanbanColumn",
+    "KanbanCard"
+  ],
+  "files": [
+    {
+      "path": "components/kanban-board/kanban-board.tsx",
+      "target": "components/ui/kanban-board.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { ArrowRightIcon, PlusIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\nimport { EmptyState, LoadingState } from '../feedback/StateViews.tsx';\nimport { DndProvider, Draggable, Droppable, type DndDropEvent } from './DragAndDrop.tsx';\n\nexport interface KanbanCardItem {\n  id: string;\n  title: string;\n  description?: string;\n  tag?: string;\n  priority?: 'low' | 'medium' | 'high';\n  assignee?: string;\n  due?: string;\n}\n\nexport interface KanbanColumnData {\n  id: string;\n  title: string;\n  wipLimit?: number;\n  items: readonly KanbanCardItem[];\n}\n\nexport interface KanbanBoardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  columns: readonly KanbanColumnData[];\n  onColumnsChange?: (columns: KanbanColumnData[]) => void;\n  onCardMove?: (cardId: string, fromColumnId: string, toColumnId: string) => void;\n  onAddCard?: (columnId: string, title: string) => void;\n  renderCard?: (card: KanbanCardItem, column: KanbanColumnData) => ReactNode;\n  loading?: boolean;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function KanbanBoard({\n  columns,\n  onColumnsChange,\n  onCardMove,\n  onAddCard,\n  renderCard,\n  loading = false,\n  className,\n  ref,\n  ...rest\n}: KanbanBoardProps) {\n  const [draftTitles, setDraftTitles] = useState<Record<string, string>>({});\n  const [addingColumnId, setAddingColumnId] = useState<string | null>(null);\n\n  if (loading) {\n    return <LoadingState mode=\"skeleton\" title=\"Loading board columns...\" />;\n  }\n\n  const moveCard = (cardId: string, targetColumnId: string) => {\n    const sourceCol = columns.find((col) => col.items.some((item) => item.id === cardId));\n    if (!sourceCol || sourceCol.id === targetColumnId) return;\n    const card = sourceCol.items.find((item) => item.id === cardId);\n    if (!card) return;\n\n    const nextColumns = columns.map((col) => {\n      if (col.id === sourceCol.id) {\n        return { ...col, items: col.items.filter((i) => i.id !== cardId) };\n      }\n      if (col.id === targetColumnId) {\n        return { ...col, items: [...col.items, card] };\n      }\n      return col;\n    });\n    onColumnsChange?.(nextColumns);\n    onCardMove?.(cardId, sourceCol.id, targetColumnId);\n  };\n\n  const handleDndEnd = (event: DndDropEvent) => {\n    moveCard(event.activeId, event.targetContainerId);\n  };\n\n  return (\n    <DndProvider onDragEnd={handleDndEnd}>\n      <div\n        ref={ref}\n        role=\"region\"\n        aria-label=\"Kanban workflow board\"\n        className={cx('ts-kanban-board', className)}\n        {...rest}\n      >\n        {columns.map((col, colIdx) => {\n          const overLimit = col.wipLimit !== undefined && col.items.length > col.wipLimit;\n          const nextCol = columns[colIdx + 1];\n          const prevCol = columns[colIdx - 1];\n\n          return (\n            <KanbanColumn\n              key={col.id}\n              id={col.id}\n              title={col.title}\n              count={col.items.length}\n              wipLimit={col.wipLimit}\n              overLimit={overLimit}\n              footer={\n                onAddCard ? (\n                  addingColumnId === col.id ? (\n                    <form\n                      className=\"ts-kanban-add-form\"\n                      onSubmit={(e) => {\n                        e.preventDefault();\n                        const title = (draftTitles[col.id] ?? '').trim();\n                        if (!title) return;\n                        onAddCard(col.id, title);\n                        setDraftTitles((prev) => ({ ...prev, [col.id]: '' }));\n                        setAddingColumnId(null);\n                      }}\n                    >\n                      <input\n                        type=\"text\"\n                        autoFocus\n                        value={draftTitles[col.id] ?? ''}\n                        onChange={(e) =>\n                          setDraftTitles((prev) => ({ ...prev, [col.id]: e.target.value }))\n                        }\n                        placeholder=\"Card title...\"\n                        aria-label={`New card title in ${col.title}`}\n                        className=\"ts-kanban-add-input\"\n                      />\n                      <div className=\"ts-kanban-add-actions\">\n                        <button\n                          type=\"submit\"\n                          className=\"ts-button ts-button--primary ts-button--sm\"\n                        >\n                          Add\n                        </button>\n                        <button\n                          type=\"button\"\n                          className=\"ts-button ts-button--ghost ts-button--sm\"\n                          onClick={() => setAddingColumnId(null)}\n                        >\n                          Cancel\n                        </button>\n                      </div>\n                    </form>\n                  ) : (\n                    <button\n                      type=\"button\"\n                      className=\"ts-kanban-add-trigger\"\n                      onClick={() => setAddingColumnId(col.id)}\n                    >\n                      <PlusIcon size={14} />\n                      <span>Add item</span>\n                    </button>\n                  )\n                ) : null\n              }\n            >\n              {col.items.length === 0 ? (\n                <EmptyState\n                  size=\"sm\"\n                  title=\"Empty lane\"\n                  description=\"Drop an item here or add a new card.\"\n                />\n              ) : (\n                col.items.map((card) => (\n                  <Draggable key={card.id} id={card.id} containerId={col.id}>\n                    {renderCard ? (\n                      renderCard(card, col)\n                    ) : (\n                      <KanbanCard\n                        card={card}\n                        onMovePrev={prevCol ? () => moveCard(card.id, prevCol.id) : undefined}\n                        onMoveNext={nextCol ? () => moveCard(card.id, nextCol.id) : undefined}\n                        prevLabel={prevCol?.title}\n                        nextLabel={nextCol?.title}\n                      />\n                    )}\n                  </Draggable>\n                ))\n              )}\n            </KanbanColumn>\n          );\n        })}\n      </div>\n    </DndProvider>\n  );\n}\n\nexport interface KanbanColumnProps {\n  id: string;\n  title: string;\n  count: number;\n  wipLimit?: number;\n  overLimit?: boolean;\n  footer?: ReactNode;\n  children: ReactNode;\n}\n\nexport function KanbanColumn({\n  id,\n  title,\n  count,\n  wipLimit,\n  overLimit = false,\n  footer,\n  children,\n}: KanbanColumnProps) {\n  return (\n    <Droppable id={id} className=\"ts-kanban-column\" aria-label={`${title} column`}>\n      <div className=\"ts-kanban-column-header\">\n        <span className=\"ts-kanban-column-title\">{title}</span>\n        <span\n          className={cx(\n            'ts-kanban-column-count ts-numeric',\n            overLimit && 'ts-kanban-column-count--over',\n          )}\n        >\n          {wipLimit !== undefined ? `${count}/${wipLimit}` : count}\n        </span>\n      </div>\n      <div className=\"ts-kanban-column-list\">{children}</div>\n      {footer && <div className=\"ts-kanban-column-footer\">{footer}</div>}\n    </Droppable>\n  );\n}\n\nexport interface KanbanCardProps extends HTMLAttributes<HTMLDivElement> {\n  card: KanbanCardItem;\n  onMovePrev?: () => void;\n  onMoveNext?: () => void;\n  prevLabel?: string;\n  nextLabel?: string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function KanbanCard({\n  card,\n  onMovePrev,\n  onMoveNext,\n  prevLabel,\n  nextLabel,\n  className,\n  ref,\n  ...rest\n}: KanbanCardProps) {\n  return (\n    <article ref={ref} className={cx('ts-kanban-card', className)} {...rest}>\n      <div className=\"ts-kanban-card-top\">\n        <h4 className=\"ts-kanban-card-title\">{card.title}</h4>\n        {card.priority && (\n          <span className={cx('ts-kanban-priority', `ts-kanban-priority--${card.priority}`)}>\n            {card.priority}\n          </span>\n        )}\n      </div>\n\n      {card.description && <p className=\"ts-kanban-card-desc\">{card.description}</p>}\n\n      <div className=\"ts-kanban-card-meta\">\n        <span className=\"ts-kanban-card-sub\">\n          {[card.tag, card.assignee, card.due].filter(Boolean).join(' · ')}\n        </span>\n\n        {(onMovePrev || onMoveNext) && (\n          <div className=\"ts-kanban-card-moves\">\n            {onMovePrev && (\n              <button\n                type=\"button\"\n                aria-label={`Move ${card.title} back to ${prevLabel ?? 'previous column'}`}\n                className=\"ts-kanban-move-btn\"\n                onClick={onMovePrev}\n              >\n                ←\n              </button>\n            )}\n            {onMoveNext && (\n              <button\n                type=\"button\"\n                aria-label={`Move ${card.title} forward to ${nextLabel ?? 'next column'}`}\n                className=\"ts-kanban-move-btn\"\n                onClick={onMoveNext}\n              >\n                <ArrowRightIcon size={12} />\n              </button>\n            )}\n          </div>\n        )}\n      </div>\n    </article>\n  );\n}\n",
+      "sha256": "1c8cc8b159ce72b05d1244c4db9dc9e035579d374ed1ac978534a107ad878fcf",
+      "size": 9155,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "drag-and-drop",
+    "icons",
+    "state-views",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add kanban-board",
+    "Import from '@/components/ui/kanban-board'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "bc2bcdcf8b4ed26ea36a8394c39ae67587305d349d8445f0e542655a2a845d0f"
+}

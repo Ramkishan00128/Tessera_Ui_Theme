@@ -1,0 +1,50 @@
+=== TIMESTAMP ===
+2026-12-19T07:31:09Z
+=== GIT ===
+ls: cannot access '.git': No such file or directory
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+=== BINARIES ===
+node: PRESENT (/usr/local/bin/node)
+npm: PRESENT (/usr/local/bin/npm)
+pnpm: MISSING
+yarn: PRESENT (/usr/local/bin/yarn)
+bun: PRESENT (/usr/local/bin/bun)
+corepack: PRESENT (/usr/local/bin/corepack)
+git: PRESENT (/usr/bin/git)
+curl: PRESENT (/usr/bin/curl)
+gh: MISSING
+gcloud: MISSING
+docker: MISSING
+podman: MISSING
+buildah: MISSING
+skopeo: MISSING
+trivy: MISSING
+lighthouse: MISSING
+playwright: MISSING
+chromium: MISSING
+chromium-browser: MISSING
+google-chrome: MISSING
+=== VERSIONS ===
+v22.24.0
+10.9.9
+1.4.5
+1.22.22
+git version 2.34.1
+=== ENV VAR NAMES ONLY ===
+APP_URL
+CLOUD_RUN_TIMEOUT_SECONDS
+CONTROL_PLANE_PORT
+DEFAULT_APP_PORT
+GOOGLE_RUNTIME
+NGINX_PORT
+PLAYWRIGHT_BROWSERS_PATH
+PLAYWRIGHT_CLI_VERSION
+PORT
+=== LOCKFILES ===
+-rw-r--r-- 1 root root 163572 Dec 19 06:23 bun.lock
+-rw-r--r-- 1 root root 213346 Dec 19 06:23 pnpm-lock.yaml
+=== EXISTING CONTAINER FILES ===
+ls: cannot access 'Dockerfile': No such file or directory
+ls: cannot access 'nginx.conf': No such file or directory
+ls: cannot access '.dockerignore': No such file or directory

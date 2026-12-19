@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "tabs",
+  "name": "Tabs",
+  "description": "Roving-focus tab bar with pill and underline sliding layout indicator.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "animated-tabs"
+  ],
+  "tags": [
+    "navigation",
+    "tabs",
+    "motion"
+  ],
+  "exports": [
+    "Tabs",
+    "TabsList",
+    "TabsTrigger",
+    "TabsContent"
+  ],
+  "files": [
+    {
+      "path": "components/tabs/tabs.tsx",
+      "target": "components/ui/tabs.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useEffect,\n  useRef,\n  type CSSProperties,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useIsomorphicLayoutEffect } from '@tessera-ui/hooks';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport {\n  Tabs as PrimitiveTabs,\n  TabsContent as PrimitiveTabsContent,\n  TabsList as PrimitiveTabsList,\n  TabsTrigger as PrimitiveTabsTrigger,\n  type TabsContentProps,\n  type TabsListProps,\n  type TabsProps,\n  type TabsTriggerProps,\n} from '@tessera-ui/primitives';\nimport { composeRefs, cx, isBrowser } from '@tessera-ui/utils';\n\nexport function Tabs({ className, ...rest }: TabsProps) {\n  return <PrimitiveTabs className={cx('ts-tabs', className)} {...rest} />;\n}\n\nexport interface StyledTabsListProps extends TabsListProps {\n  indicatorVariant?: 'underline' | 'pill';\n}\n\nexport function TabsList({\n  indicatorVariant = 'pill',\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: StyledTabsListProps) {\n  const ctx = useMotionConfig();\n  const resolved = ctx.resolvePreset('tabIndicator');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n  const listRef = useRef<HTMLDivElement | null>(null);\n  const indicatorRef = useRef<HTMLSpanElement | null>(null);\n\n  const syncIndicator = useCallback(() => {\n    const list = listRef.current;\n    const indicator = indicatorRef.current;\n    if (!list || !indicator) return;\n    const active = list.querySelector<HTMLElement>('[role=\"tab\"][aria-selected=\"true\"]');\n    if (!active) {\n      indicator.style.opacity = '0';\n      return;\n    }\n    const x = active.offsetLeft;\n    const y = active.offsetTop;\n    const w = active.offsetWidth;\n    const h = active.offsetHeight;\n    indicator.style.opacity = '1';\n    if (indicatorVariant === 'underline') {\n      indicator.style.transform = `translate3d(${x}px, 0, 0)`;\n      indicator.style.width = `${w}px`;\n    } else {\n      indicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;\n      indicator.style.width = `${w}px`;\n      indicator.style.height = `${h}px`;\n    }\n  }, [indicatorVariant]);\n\n  useIsomorphicLayoutEffect(() => {\n    syncIndicator();\n  });\n\n  useEffect(() => {\n    const list = listRef.current;\n    if (!list || !isBrowser) return;\n\n    const mutationObserver = new MutationObserver(() => syncIndicator());\n    mutationObserver.observe(list, {\n      attributes: true,\n      attributeFilter: ['aria-selected', 'data-state'],\n      subtree: true,\n      childList: true,\n    });\n\n    let resizeObserver: ResizeObserver | undefined;\n    if (typeof ResizeObserver !== 'undefined') {\n      resizeObserver = new ResizeObserver(() => syncIndicator());\n      resizeObserver.observe(list);\n    }\n\n    return () => {\n      mutationObserver.disconnect();\n      resizeObserver?.disconnect();\n    };\n  }, [syncIndicator]);\n\n  const vars: CSSProperties = {\n    ...(isStatic ? undefined : toMotionCssVars(resolved)),\n    ...style,\n  };\n\n  return (\n    <PrimitiveTabsList\n      ref={composeRefs(ref, listRef)}\n      className={cx('ts-tabs-list', `ts-tabs-list--${indicatorVariant}`, className)}\n      style={vars}\n      {...rest}\n    >\n      <span\n        ref={indicatorRef}\n        aria-hidden=\"true\"\n        data-motion-preset={isStatic ? undefined : 'tabIndicator'}\n        className={cx(\n          'ts-tabs-indicator',\n          `ts-tabs-indicator--${indicatorVariant}`,\n          isStatic && 'ts-tabs-indicator--static',\n        )}\n      />\n      {children}\n    </PrimitiveTabsList>\n  );\n}\n\nexport function TabsTrigger({ className, ...rest }: TabsTriggerProps) {\n  return <PrimitiveTabsTrigger className={cx('ts-tabs-trigger', className)} {...rest} />;\n}\n\nexport function TabsContent({ className, ...rest }: TabsContentProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const isStatic = reducedMotion || !enabled;\n\n  return (\n    <PrimitiveTabsContent\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx('ts-tabs-content', className)}\n      {...rest}\n    />\n  );\n}\n\nexport type { TabsProps, TabsListProps, TabsTriggerProps, TabsContentProps };\nexport type { ReactNode, Ref };\n",
+      "sha256": "92f8a8c984124d58b3eb35aca755d5ceebf693e547d7fd6422e8030cfabe6be9",
+      "size": 4106,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "hooks",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "tabIndicator"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-1-css",
+  "motionPreset": "tabIndicator",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add tabs",
+    "Import from '@/components/ui/tabs'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "118d5f51d8762383a0b1da6b9732b304b704c53111081d77c30fdf8d7507dc80"
+}

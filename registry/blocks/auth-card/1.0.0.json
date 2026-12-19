@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "auth-card",
+  "name": "Auth Card Block",
+  "description": "Sign-in card combining Card, Input, PasswordInput, Button, and FormField.",
+  "category": "blocks",
+  "type": "block",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "block",
+    "composite"
+  ],
+  "exports": [
+    "AuthCard"
+  ],
+  "files": [
+    {
+      "path": "blocks/auth-card.tsx",
+      "target": "components/blocks/auth-card.tsx",
+      "type": "block",
+      "content": "'use client';\n\nimport { useState, type FormEvent } from 'react';\nimport { Button } from '../ui/button';\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../ui/card';\nimport { FormField } from '../ui/form-field';\nimport { Input } from '../ui/input';\nimport { PasswordInput } from '../ui/password-input';\n\nexport interface AuthCardProps {\n  onSubmit?: (payload: { email: string; password: string }) => void;\n}\n\nexport function AuthCard({ onSubmit }: AuthCardProps) {\n  const [email, setEmail] = useState('');\n  const [password, setPassword] = useState('');\n\n  const handleSubmit = (event: FormEvent) => {\n    event.preventDefault();\n    onSubmit?.({ email, password });\n  };\n\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Sign in to workspace</CardTitle>\n        <CardDescription>Access your design tokens and component registry.</CardDescription>\n      </CardHeader>\n      <form onSubmit={handleSubmit}>\n        <CardContent className=\"space-y-4\">\n          <FormField label=\"Email\">\n            <Input\n              type=\"email\"\n              value={email}\n              onChange={(e) => setEmail(e.target.value)}\n              placeholder=\"architect@tessera-ui.dev\"\n              required\n            />\n          </FormField>\n          <FormField label=\"Password\">\n            <PasswordInput\n              value={password}\n              onChange={(e) => setPassword(e.target.value)}\n              showStrength\n              required\n            />\n          </FormField>\n        </CardContent>\n        <CardFooter>\n          <Button type=\"submit\" variant=\"solid\">\n            Continue\n          </Button>\n        </CardFooter>\n      </form>\n    </Card>\n  );\n}\n",
+      "sha256": "3b919b0ce5fae852a79909ba3c80058f5aa58290be379f592e4adec8ebd68dba",
+      "size": 1714,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "card",
+    "input",
+    "password-input",
+    "button",
+    "form-field",
+    "label"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add auth-card"
+  ],
+  "accessibilityNotes": [
+    "Inherits accessible semantics from underlying core & form components."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "3e0bafc9a99839aa2eee443abda5f327a15cabd34a0fb3b3729929c7004ecfec"
+}

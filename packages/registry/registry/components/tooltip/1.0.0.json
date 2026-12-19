@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "tooltip",
+  "name": "Tooltip",
+  "description": "Floating pointer/focus micro-label backed by Floating UI collision handling.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "overlay",
+    "hint"
+  ],
+  "exports": [
+    "TooltipProvider",
+    "Tooltip",
+    "TooltipTrigger",
+    "TooltipContent"
+  ],
+  "files": [
+    {
+      "path": "components/tooltip/tooltip.tsx",
+      "target": "components/ui/tooltip.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport {\n  Tooltip as PrimitiveTooltip,\n  TooltipContent as PrimitiveTooltipContent,\n  TooltipPortal as PrimitiveTooltipPortal,\n  TooltipProvider as PrimitiveTooltipProvider,\n  TooltipTrigger as PrimitiveTooltipTrigger,\n  type TooltipContentProps,\n  type TooltipProps,\n  type TooltipTriggerProps,\n} from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\n\nexport const TooltipProvider = PrimitiveTooltipProvider;\n\nexport function Tooltip(props: TooltipProps) {\n  return <PrimitiveTooltip {...props} />;\n}\n\nexport function TooltipTrigger(props: TooltipTriggerProps) {\n  return <PrimitiveTooltipTrigger {...props} />;\n}\n\nexport function TooltipContent({ className, style, ...rest }: TooltipContentProps) {\n  const ctx = useMotionConfig();\n  const resolved = ctx.resolvePreset('popoverOrigin');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  return (\n    <PrimitiveTooltipPortal>\n      <PrimitiveTooltipContent\n        data-motion-preset={isStatic ? undefined : 'popoverOrigin'}\n        className={cx('ts-tooltip-content', className)}\n        style={{\n          ...(isStatic ? undefined : toMotionCssVars(resolved)),\n          ...style,\n        }}\n        {...rest}\n      />\n    </PrimitiveTooltipPortal>\n  );\n}\n",
+      "sha256": "f1466ed5904c35f333ad8a6772ef8a21a17f9bd8c2a75c304a8629b1b0aecc97",
+      "size": 1330,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "popoverOrigin"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-1-css",
+  "motionPreset": "popoverOrigin",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add tooltip",
+    "Import from '@/components/ui/tooltip'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "503cec8e5982c0b41ec84cf63e1b43508afdc736127f37ecfdea6b920f2f8daa"
+}

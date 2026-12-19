@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "file-upload",
+  "name": "FileUpload",
+  "description": "Drag-and-drop file dropzone with accept/size validation and file list summary.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "upload"
+  ],
+  "exports": [
+    "FileUpload",
+    "FileUploadProps"
+  ],
+  "files": [
+    {
+      "path": "components/file-upload/file-upload.tsx",
+      "target": "components/ui/file-upload.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useRef,\n  useState,\n  type ChangeEvent,\n  type DragEvent,\n  type HTMLAttributes,\n  type Ref,\n} from 'react';\nimport { useControllableState } from '@tessera-ui/hooks';\nimport { FileIcon, TrashIcon, UploadIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport interface FileUploadProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {\n  files?: File[];\n  defaultFiles?: File[];\n  onFilesChange?: (files: File[]) => void;\n  accept?: string;\n  multiple?: boolean;\n  maxFiles?: number;\n  maxSizeBytes?: number;\n  variant?: 'dropzone' | 'compact';\n  disabled?: boolean;\n  loading?: boolean;\n  invalid?: boolean;\n  ref?: Ref<HTMLDivElement>;\n}\n\nfunction formatBytes(bytes: number): string {\n  if (bytes < 1024) return `${bytes} B`;\n  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;\n  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;\n}\n\nexport function FileUpload({\n  files,\n  defaultFiles = [],\n  onFilesChange,\n  accept,\n  multiple = true,\n  maxFiles = 5,\n  maxSizeBytes = 10 * 1024 * 1024,\n  variant = 'dropzone',\n  disabled,\n  loading = false,\n  invalid,\n  id,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  'aria-label': ariaLabel,\n  ref,\n  ...rest\n}: FileUploadProps) {\n  const field = useFormFieldContext();\n  const inputRef = useRef<HTMLInputElement | null>(null);\n  const [dragging, setDragging] = useState(false);\n  const [validationError, setValidationError] = useState<string | null>(null);\n  const [fileList, setFileList] = useControllableState<File[]>({\n    prop: files,\n    defaultProp: defaultFiles,\n    onChange: onFilesChange,\n  });\n\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? loading);\n  const isInvalid = Boolean(invalid ?? field?.invalid ?? validationError);\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  const ingestFiles = (incoming: FileList | File[] | null) => {\n    if (!incoming || isDisabled) return;\n    const arr = Array.from(incoming);\n    const valid: File[] = [];\n    for (const file of arr) {\n      if (file.size > maxSizeBytes) {\n        setValidationError(`\"${file.name}\" exceeds ${formatBytes(maxSizeBytes)} limit.`);\n        return;\n      }\n      valid.push(file);\n    }\n    setValidationError(null);\n    const combined = multiple ? [...fileList, ...valid].slice(0, maxFiles) : valid.slice(0, 1);\n    setFileList(combined);\n  };\n\n  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {\n    ingestFiles(event.target.files);\n    event.target.value = '';\n  };\n\n  const handleDrop = (event: DragEvent<HTMLDivElement>) => {\n    event.preventDefault();\n    setDragging(false);\n    ingestFiles(event.dataTransfer.files);\n  };\n\n  return (\n    <div ref={ref} className={cx('ts-file-upload', className)} {...rest}>\n      <input\n        ref={inputRef}\n        id={id ?? field?.id}\n        type=\"file\"\n        accept={accept}\n        multiple={multiple}\n        disabled={isDisabled}\n        aria-label={ariaLabel ?? (multiple ? 'Upload files' : 'Upload file')}\n        aria-invalid={isInvalid || undefined}\n        aria-describedby={describedBy}\n        className=\"ts-sr-only\"\n        onChange={handleInputChange}\n      />\n\n      {variant === 'compact' ? (\n        <button\n          type=\"button\"\n          disabled={isDisabled}\n          className={cx(\n            'ts-button ts-button--outline ts-button--md',\n            isInvalid && 'ts-input-wrap--invalid',\n          )}\n          onClick={() => inputRef.current?.click()}\n        >\n          <UploadIcon size={15} />\n          <span>Choose {multiple ? 'files' : 'file'}</span>\n        </button>\n      ) : (\n        <div\n          role=\"button\"\n          tabIndex={isDisabled ? -1 : 0}\n          aria-disabled={isDisabled || undefined}\n          data-dragging={dragging ? 'true' : undefined}\n          data-invalid={isInvalid ? 'true' : undefined}\n          className={cx(\n            'ts-dropzone',\n            dragging && 'ts-dropzone--dragging',\n            isInvalid && 'ts-dropzone--invalid',\n            isDisabled && 'ts-dropzone--disabled',\n          )}\n          onClick={() => {\n            if (!isDisabled) inputRef.current?.click();\n          }}\n          onKeyDown={(e) => {\n            if (!isDisabled && (e.key === 'Enter' || e.key === ' ')) {\n              e.preventDefault();\n              inputRef.current?.click();\n            }\n          }}\n          onDragEnter={(e) => {\n            e.preventDefault();\n            if (!isDisabled) setDragging(true);\n          }}\n          onDragOver={(e) => {\n            e.preventDefault();\n          }}\n          onDragLeave={() => setDragging(false)}\n          onDrop={handleDrop}\n        >\n          <UploadIcon size={20} className=\"ts-dropzone-icon\" aria-hidden=\"true\" />\n          <div className=\"ts-dropzone-title\">\n            Drop {multiple ? 'files' : 'a file'} here or click to browse\n          </div>\n          <div className=\"ts-dropzone-meta\">\n            {accept ? `Accepted: ${accept} · ` : ''}Max {formatBytes(maxSizeBytes)}\n          </div>\n        </div>\n      )}\n\n      {validationError && (\n        <p role=\"alert\" className=\"ts-form-field-error\">\n          {validationError}\n        </p>\n      )}\n\n      {fileList.length > 0 && (\n        <ul className=\"ts-file-list\" aria-label=\"Selected files\">\n          {fileList.map((file, idx) => (\n            <li key={`${file.name}-${idx}`} className=\"ts-file-item\">\n              <FileIcon size={15} className=\"ts-file-item-icon\" aria-hidden=\"true\" />\n              <span className=\"ts-file-item-name\">{file.name}</span>\n              <span className=\"ts-file-item-size ts-text--numeric\">{formatBytes(file.size)}</span>\n              <button\n                type=\"button\"\n                aria-label={`Remove ${file.name}`}\n                className=\"ts-file-item-remove\"\n                onClick={() => setFileList(fileList.filter((_, i) => i !== idx))}\n              >\n                <TrashIcon size={14} />\n              </button>\n            </li>\n          ))}\n        </ul>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "ab4fe0bb17a27a3d27e34421a052f81d1f755d6fc50499c174b9f144f234dd75",
+      "size": 6129,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add file-upload",
+    "Import from '@/components/ui/file-upload'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "72b915d4e98e152c1f4bdc0045a37f75eee366d39d476b47047c85fc1aa8c4ec"
+}

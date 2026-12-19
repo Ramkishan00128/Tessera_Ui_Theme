@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "progress",
+  "name": "Progress",
+  "description": "Determinate and indeterminate progress indicator across bar, ring, and segmented variants.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "status",
+    "meter"
+  ],
+  "exports": [
+    "Progress",
+    "ProgressProps"
+  ],
+  "files": [
+    {
+      "path": "components/progress/progress.tsx",
+      "target": "components/ui/progress.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type HTMLAttributes, type Ref } from 'react';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface ProgressProps extends HTMLAttributes<HTMLDivElement> {\n  value?: number;\n  max?: number;\n  indeterminate?: boolean;\n  variant?: 'bar' | 'ring' | 'segmented';\n  size?: 'sm' | 'md' | 'lg';\n  tone?: 'accent' | 'success' | 'warning' | 'danger';\n  segments?: number;\n  label?: string;\n  showValue?: boolean;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Progress({\n  value = 0,\n  max = 100,\n  indeterminate = false,\n  variant = 'bar',\n  size = 'md',\n  tone = 'accent',\n  segments = 5,\n  label,\n  showValue = false,\n  className,\n  ref,\n  ...rest\n}: ProgressProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const isStatic = reducedMotion || !enabled;\n\n  const safeMax = Math.max(1, max);\n  const clamped = Math.max(0, Math.min(safeMax, value));\n  const percent = Math.round((clamped / safeMax) * 100);\n\n  if (variant === 'ring') {\n    const dim = size === 'sm' ? 32 : size === 'lg' ? 56 : 44;\n    const strokeWidth = size === 'sm' ? 3 : size === 'lg' ? 5 : 4;\n    const radius = (dim - strokeWidth) / 2;\n    const circumference = 2 * Math.PI * radius;\n    const offset = indeterminate ? circumference * 0.65 : circumference * (1 - percent / 100);\n\n    return (\n      <div\n        ref={ref}\n        role=\"progressbar\"\n        aria-label={label ?? 'Progress'}\n        aria-valuemin={0}\n        aria-valuemax={safeMax}\n        aria-valuenow={indeterminate ? undefined : clamped}\n        data-motion-reduced={isStatic ? 'true' : undefined}\n        className={cx(\n          'ts-progress-ring',\n          `ts-progress--${tone}`,\n          indeterminate && !isStatic && 'ts-progress-ring--indeterminate',\n          className,\n        )}\n        style={{ width: dim, height: dim }}\n        {...rest}\n      >\n        <svg width={dim} height={dim} viewBox={`0 0 ${dim} ${dim}`} aria-hidden=\"true\">\n          <circle\n            className=\"ts-progress-ring-track\"\n            cx={dim / 2}\n            cy={dim / 2}\n            r={radius}\n            strokeWidth={strokeWidth}\n            fill=\"none\"\n          />\n          <circle\n            className=\"ts-progress-ring-fill\"\n            cx={dim / 2}\n            cy={dim / 2}\n            r={radius}\n            strokeWidth={strokeWidth}\n            fill=\"none\"\n            strokeLinecap=\"round\"\n            strokeDasharray={circumference}\n            strokeDashoffset={offset}\n          />\n        </svg>\n        {showValue && !indeterminate && (\n          <span className=\"ts-progress-ring-value ts-text--numeric\">{percent}%</span>\n        )}\n      </div>\n    );\n  }\n\n  if (variant === 'segmented') {\n    const count = Math.max(2, Math.min(12, segments));\n    const filledCount = Math.round((percent / 100) * count);\n    return (\n      <div\n        ref={ref}\n        role=\"progressbar\"\n        aria-label={label ?? 'Progress'}\n        aria-valuemin={0}\n        aria-valuemax={safeMax}\n        aria-valuenow={clamped}\n        className={cx(\n          'ts-progress-wrap',\n          `ts-progress--${size}`,\n          `ts-progress--${tone}`,\n          className,\n        )}\n        {...rest}\n      >\n        {(label || showValue) && (\n          <div className=\"ts-progress-header\">\n            {label && <span className=\"ts-progress-label\">{label}</span>}\n            {showValue && <span className=\"ts-progress-value ts-text--numeric\">{percent}%</span>}\n          </div>\n        )}\n        <div className=\"ts-progress-segments\">\n          {Array.from({ length: count }, (_, idx) => (\n            <span\n              key={idx}\n              className={cx(\n                'ts-progress-segment',\n                idx < filledCount && 'ts-progress-segment--filled',\n              )}\n            />\n          ))}\n        </div>\n      </div>\n    );\n  }\n\n  return (\n    <div\n      ref={ref}\n      role=\"progressbar\"\n      aria-label={label ?? 'Progress'}\n      aria-valuemin={0}\n      aria-valuemax={safeMax}\n      aria-valuenow={indeterminate ? undefined : clamped}\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx('ts-progress-wrap', `ts-progress--${size}`, `ts-progress--${tone}`, className)}\n      {...rest}\n    >\n      {(label || showValue) && (\n        <div className=\"ts-progress-header\">\n          {label && <span className=\"ts-progress-label\">{label}</span>}\n          {showValue && !indeterminate && (\n            <span className=\"ts-progress-value ts-text--numeric\">{percent}%</span>\n          )}\n        </div>\n      )}\n      <div className=\"ts-progress-track\">\n        <div\n          className={cx('ts-progress-fill', indeterminate && 'ts-progress-fill--indeterminate')}\n          style={indeterminate ? undefined : { transform: `scaleX(${(percent / 100).toFixed(4)})` }}\n        />\n      </div>\n    </div>\n  );\n}\n",
+      "sha256": "831236c12093f8b854a40bd8970bb93ad2588d4ca08915a815e85e299647759c",
+      "size": 4880,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add progress",
+    "Import from '@/components/ui/progress'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "325b276c6b06952565ea39c401fc61e31063289b1f9cc028b773c536af0aedea"
+}

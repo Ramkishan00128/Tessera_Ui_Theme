@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "nested-navigation",
+  "name": "NestedNavigation",
+  "description": "Recursive multi-level tree navigation with automatic active ancestor expansion.",
+  "category": "advanced-interactions",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "tree"
+  ],
+  "exports": [
+    "NestedNavigation",
+    "NestedNavGroup",
+    "NestedNavItem"
+  ],
+  "files": [
+    {
+      "path": "components/nested-navigation/nested-navigation.tsx",
+      "target": "components/ui/nested-navigation.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useMemo, useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { ChevronRightIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface NestedNavNode {\n  id: string;\n  label: string;\n  href?: string;\n  icon?: ReactNode;\n  badge?: ReactNode;\n  children?: readonly NestedNavNode[];\n}\n\nexport interface NestedNavigationProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {\n  items: readonly NestedNavNode[];\n  activeId?: string;\n  defaultActiveId?: string;\n  onActiveChange?: (id: string, item: NestedNavNode) => void;\n  ariaLabel?: string;\n  ref?: Ref<HTMLElement>;\n}\n\nfunction collectAncestorIds(\n  items: readonly NestedNavNode[],\n  targetId: string | undefined,\n  trail: string[] = [],\n): string[] {\n  if (!targetId) return [];\n  for (const item of items) {\n    if (item.id === targetId) return trail;\n    if (item.children?.length) {\n      const found = collectAncestorIds(item.children, targetId, [...trail, item.id]);\n      if (found.length > 0 || item.children.some((c) => c.id === targetId)) {\n        return found.length > 0 ? found : [...trail, item.id];\n      }\n    }\n  }\n  return [];\n}\n\nexport function NestedNavigation({\n  items,\n  activeId: controlledActiveId,\n  defaultActiveId,\n  onActiveChange,\n  ariaLabel = 'Nested navigation',\n  className,\n  ref,\n  ...rest\n}: NestedNavigationProps) {\n  const [uncontrolledActiveId, setUncontrolledActiveId] = useState<string | undefined>(\n    defaultActiveId,\n  );\n  const activeId = controlledActiveId ?? uncontrolledActiveId;\n\n  const autoExpanded = useMemo(() => collectAncestorIds(items, activeId), [activeId, items]);\n  const [manualExpanded, setManualExpanded] = useState<Record<string, boolean>>({});\n\n  const isGroupExpanded = (id: string) => {\n    if (manualExpanded[id] !== undefined) return manualExpanded[id];\n    return autoExpanded.includes(id);\n  };\n\n  const toggleGroup = (id: string) => {\n    setManualExpanded((prev) => ({ ...prev, [id]: !isGroupExpanded(id) }));\n  };\n\n  const handleSelect = (item: NestedNavNode) => {\n    if (controlledActiveId === undefined) setUncontrolledActiveId(item.id);\n    onActiveChange?.(item.id, item);\n  };\n\n  const renderNodes = (list: readonly NestedNavNode[], depth: number): ReactNode => (\n    <ul className={cx('ts-nested-nav-list', depth > 0 && 'ts-nested-nav-sublist')}>\n      {list.map((item) => {\n        const hasChildren = Boolean(item.children && item.children.length > 0);\n        const expanded = hasChildren && isGroupExpanded(item.id);\n        const isActive = item.id === activeId;\n\n        if (hasChildren) {\n          return (\n            <NestedNavGroup\n              key={item.id}\n              label={item.label}\n              icon={item.icon}\n              badge={item.badge}\n              expanded={expanded}\n              active={isActive}\n              onToggle={() => toggleGroup(item.id)}\n            >\n              {renderNodes(item.children ?? [], depth + 1)}\n            </NestedNavGroup>\n          );\n        }\n\n        return (\n          <NestedNavItem\n            key={item.id}\n            label={item.label}\n            href={item.href}\n            icon={item.icon}\n            badge={item.badge}\n            active={isActive}\n            onClick={() => handleSelect(item)}\n          />\n        );\n      })}\n    </ul>\n  );\n\n  return (\n    <nav ref={ref} aria-label={ariaLabel} className={cx('ts-nested-nav', className)} {...rest}>\n      {renderNodes(items, 0)}\n    </nav>\n  );\n}\n\nexport interface NestedNavGroupProps {\n  label: string;\n  icon?: ReactNode;\n  badge?: ReactNode;\n  expanded: boolean;\n  active?: boolean;\n  onToggle: () => void;\n  children: ReactNode;\n}\n\nexport function NestedNavGroup({\n  label,\n  icon,\n  badge,\n  expanded,\n  active = false,\n  onToggle,\n  children,\n}: NestedNavGroupProps) {\n  return (\n    <li className=\"ts-nested-nav-group\">\n      <button\n        type=\"button\"\n        aria-expanded={expanded}\n        className={cx('ts-nested-nav-trigger', active && 'ts-nested-nav-item--active')}\n        onClick={onToggle}\n      >\n        {icon && <span className=\"ts-nested-nav-icon\">{icon}</span>}\n        <span className=\"ts-nested-nav-label\">{label}</span>\n        {badge && <span className=\"ts-nested-nav-badge\">{badge}</span>}\n        <ChevronRightIcon\n          size={14}\n          className={cx('ts-nested-nav-chevron', expanded && 'ts-nested-nav-chevron--open')}\n        />\n      </button>\n      {expanded && children}\n    </li>\n  );\n}\n\nexport interface NestedNavItemProps {\n  label: string;\n  href?: string;\n  icon?: ReactNode;\n  badge?: ReactNode;\n  active?: boolean;\n  onClick?: () => void;\n}\n\nexport function NestedNavItem({\n  label,\n  href,\n  icon,\n  badge,\n  active = false,\n  onClick,\n}: NestedNavItemProps) {\n  return (\n    <li>\n      {href ? (\n        <a\n          href={href}\n          aria-current={active ? 'page' : undefined}\n          className={cx('ts-nested-nav-item', active && 'ts-nested-nav-item--active')}\n          onClick={(e) => {\n            if (onClick) {\n              e.preventDefault();\n              onClick();\n            }\n          }}\n        >\n          {icon && <span className=\"ts-nested-nav-icon\">{icon}</span>}\n          <span className=\"ts-nested-nav-label\">{label}</span>\n          {badge && <span className=\"ts-nested-nav-badge\">{badge}</span>}\n        </a>\n      ) : (\n        <button\n          type=\"button\"\n          aria-current={active ? 'page' : undefined}\n          className={cx('ts-nested-nav-item', active && 'ts-nested-nav-item--active')}\n          onClick={onClick}\n        >\n          {icon && <span className=\"ts-nested-nav-icon\">{icon}</span>}\n          <span className=\"ts-nested-nav-label\">{label}</span>\n          {badge && <span className=\"ts-nested-nav-badge\">{badge}</span>}\n        </button>\n      )}\n    </li>\n  );\n}\n",
+      "sha256": "37088af95d31ef0f5ba228194c65105c93ca2f1f11973aa2c4e0d2fc48588b0e",
+      "size": 5835,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add nested-navigation",
+    "Import from '@/components/ui/nested-navigation'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "01109ea83fae815f67840bf3faf1c9480f453c4c9ea5237d08f0fa37301da164"
+}

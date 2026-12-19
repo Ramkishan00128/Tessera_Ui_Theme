@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "radio-group",
+  "name": "RadioGroup",
+  "description": "Roving-focus mutually exclusive choice group in default, card, and segmented variants.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "choice"
+  ],
+  "exports": [
+    "RadioGroup",
+    "RadioGroupItem"
+  ],
+  "files": [
+    {
+      "path": "components/radio-group/radio-group.tsx",
+      "target": "components/ui/radio-group.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { createContext, useContext, type ReactNode } from 'react';\nimport { useId } from '@tessera-ui/hooks';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport {\n  RadioGroup as PrimitiveRadioGroup,\n  RadioGroupIndicator as PrimitiveRadioGroupIndicator,\n  RadioGroupItem as PrimitiveRadioGroupItem,\n  type RadioGroupItemProps as PrimitiveRadioGroupItemProps,\n  type RadioGroupProps as PrimitiveRadioGroupProps,\n} from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\ninterface RadioStyleContextValue {\n  size: 'sm' | 'md' | 'lg';\n  variant: 'default' | 'card' | 'segmented';\n}\n\nconst RadioStyleContext = createContext<RadioStyleContextValue>({\n  size: 'md',\n  variant: 'default',\n});\n\nexport interface RadioGroupProps extends PrimitiveRadioGroupProps {\n  size?: 'sm' | 'md' | 'lg';\n  variant?: 'default' | 'card' | 'segmented';\n  invalid?: boolean;\n}\n\nexport function RadioGroup({\n  size = 'md',\n  variant = 'default',\n  orientation = 'vertical',\n  invalid,\n  disabled,\n  required,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  children,\n  ...rest\n}: RadioGroupProps) {\n  const field = useFormFieldContext();\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? false);\n  const isRequired = Boolean(required ?? field?.required ?? false);\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  return (\n    <RadioStyleContext.Provider value={{ size, variant }}>\n      <PrimitiveRadioGroup\n        orientation={variant === 'segmented' ? 'horizontal' : orientation}\n        disabled={isDisabled}\n        required={isRequired}\n        aria-invalid={isInvalid || undefined}\n        aria-describedby={describedBy}\n        className={cx(\n          'ts-radio-group',\n          `ts-radio-group--${variant}`,\n          `ts-radio-group--${variant === 'segmented' ? 'horizontal' : orientation}`,\n          className,\n        )}\n        {...rest}\n      >\n        {children}\n      </PrimitiveRadioGroup>\n    </RadioStyleContext.Provider>\n  );\n}\n\nexport interface RadioGroupItemProps extends Omit<PrimitiveRadioGroupItemProps, 'children'> {\n  label?: ReactNode;\n  description?: ReactNode;\n  children?: ReactNode;\n}\n\nexport function RadioGroupItem({\n  id,\n  value,\n  label,\n  description,\n  children,\n  className,\n  ...rest\n}: RadioGroupItemProps) {\n  const styleCtx = useContext(RadioStyleContext);\n  const autoId = useId();\n  const itemId = id ?? autoId;\n  const { reducedMotion, enabled } = useMotionConfig();\n  const isStatic = reducedMotion || !enabled;\n\n  if (styleCtx.variant === 'segmented') {\n    return (\n      <PrimitiveRadioGroupItem\n        id={itemId}\n        value={value}\n        className={cx(\n          'ts-radio-segmented-item',\n          `ts-radio-segmented-item--${styleCtx.size}`,\n          className,\n        )}\n        {...rest}\n      >\n        {label ?? children ?? value}\n      </PrimitiveRadioGroupItem>\n    );\n  }\n\n  const radioControl = (\n    <PrimitiveRadioGroupItem\n      id={itemId}\n      value={value}\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx('ts-radio', `ts-radio--${styleCtx.size}`, !label && !children && className)}\n      {...rest}\n    >\n      <PrimitiveRadioGroupIndicator className=\"ts-radio-indicator\" />\n    </PrimitiveRadioGroupItem>\n  );\n\n  if (!label && !description && !children) {\n    return radioControl;\n  }\n\n  return (\n    <div\n      className={cx(\n        'ts-choice-row',\n        styleCtx.variant === 'card' && 'ts-choice-row--card',\n        className,\n      )}\n    >\n      {radioControl}\n      <div className=\"ts-choice-text\">\n        <label htmlFor={itemId} className=\"ts-choice-label\">\n          {label ?? children}\n        </label>\n        {description && <span className=\"ts-choice-desc\">{description}</span>}\n      </div>\n    </div>\n  );\n}\n",
+      "sha256": "59fbcedeec9c3992e036371a73e5b93b9d11301ca462dd2cd0849e01077ab464",
+      "size": 3929,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add radio-group",
+    "Import from '@/components/ui/radio-group'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "8325eb23d4596a0152c67bea44f2fcc6aa740243b4ce0520b00960b422c1a356"
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "input-otp",
+  "name": "InputOTP",
+  "description": "Segmented one-time verification code input with multi-character paste distribution.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "auth",
+    "otp"
+  ],
+  "exports": [
+    "InputOTP",
+    "InputOTPProps"
+  ],
+  "files": [
+    {
+      "path": "components/input-otp/input-otp.tsx",
+      "target": "components/ui/input-otp.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useRef,\n  type ClipboardEvent,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type Ref,\n} from 'react';\nimport { useControllableState } from '@tessera-ui/hooks';\nimport { cx, KEYS } from '@tessera-ui/utils';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport interface InputOTPProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {\n  length?: number;\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  onComplete?: (value: string) => void;\n  pattern?: 'numeric' | 'alphanumeric';\n  mask?: boolean;\n  size?: 'sm' | 'md' | 'lg';\n  invalid?: boolean;\n  disabled?: boolean;\n  name?: string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function InputOTP({\n  length = 6,\n  value,\n  defaultValue = '',\n  onValueChange,\n  onComplete,\n  pattern = 'numeric',\n  mask = false,\n  size = 'md',\n  invalid,\n  disabled,\n  name,\n  id,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  ref,\n  ...rest\n}: InputOTPProps) {\n  const field = useFormFieldContext();\n  const [code, setCode] = useControllableState({\n    prop: value,\n    defaultProp: defaultValue,\n    onChange: onValueChange,\n  });\n\n  const slotRefs = useRef<Array<HTMLInputElement | null>>([]);\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? false);\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  const sanitize = (raw: string) =>\n    pattern === 'numeric' ? raw.replace(/[^0-9]/g, '') : raw.replace(/[^a-zA-Z0-9]/g, '');\n\n  const chars = Array.from({ length }, (_, idx) => code[idx] ?? '');\n\n  const commitChars = (nextChars: string[]) => {\n    const joined = nextChars.join('').slice(0, length);\n    setCode(joined);\n    if (joined.length === length) {\n      onComplete?.(joined);\n    }\n  };\n\n  const handleSlotChange = (index: number, raw: string) => {\n    const clean = sanitize(raw);\n    if (!clean) {\n      const next = chars.slice();\n      next[index] = '';\n      commitChars(next);\n      return;\n    }\n\n    const next = chars.slice();\n    let cursor = index;\n    for (const ch of clean) {\n      if (cursor >= length) break;\n      next[cursor] = ch;\n      cursor += 1;\n    }\n    commitChars(next);\n    const focusTarget = Math.min(length - 1, cursor);\n    slotRefs.current[focusTarget]?.focus();\n  };\n\n  const handleKeyDown = (index: number, event: KeyboardEvent<HTMLInputElement>) => {\n    if (event.key === KEYS.ArrowLeft) {\n      event.preventDefault();\n      slotRefs.current[Math.max(0, index - 1)]?.focus();\n    } else if (event.key === KEYS.ArrowRight) {\n      event.preventDefault();\n      slotRefs.current[Math.min(length - 1, index + 1)]?.focus();\n    } else if (event.key === KEYS.Home) {\n      event.preventDefault();\n      slotRefs.current[0]?.focus();\n    } else if (event.key === KEYS.End) {\n      event.preventDefault();\n      slotRefs.current[length - 1]?.focus();\n    } else if (event.key === 'Backspace') {\n      event.preventDefault();\n      const next = chars.slice();\n      if (next[index]) {\n        next[index] = '';\n        commitChars(next);\n      } else if (index > 0) {\n        next[index - 1] = '';\n        commitChars(next);\n        slotRefs.current[index - 1]?.focus();\n      }\n    }\n  };\n\n  const handlePaste = (index: number, event: ClipboardEvent<HTMLInputElement>) => {\n    event.preventDefault();\n    const pasted = sanitize(event.clipboardData.getData('text'));\n    if (!pasted) return;\n    handleSlotChange(index, pasted);\n  };\n\n  return (\n    <div\n      ref={ref}\n      role=\"group\"\n      aria-label={rest['aria-label'] ?? 'One-time verification code'}\n      data-invalid={isInvalid ? 'true' : undefined}\n      data-disabled={isDisabled ? '' : undefined}\n      className={cx('ts-otp', `ts-otp--${size}`, isInvalid && 'ts-otp--invalid', className)}\n      {...rest}\n    >\n      {chars.map((char, idx) => (\n        <input\n          key={idx}\n          ref={(el) => {\n            slotRefs.current[idx] = el;\n          }}\n          id={idx === 0 ? (id ?? field?.id) : undefined}\n          type={mask ? 'password' : 'text'}\n          inputMode={pattern === 'numeric' ? 'numeric' : 'text'}\n          autoComplete={idx === 0 ? 'one-time-code' : 'off'}\n          maxLength={1}\n          disabled={isDisabled}\n          value={char}\n          aria-label={`Digit ${idx + 1} of ${length}`}\n          aria-invalid={isInvalid || undefined}\n          aria-describedby={describedBy}\n          className={cx('ts-otp-slot', char && 'ts-otp-slot--filled')}\n          onChange={(e) => handleSlotChange(idx, e.target.value)}\n          onKeyDown={(e) => handleKeyDown(idx, e)}\n          onPaste={(e) => handlePaste(idx, e)}\n          onFocus={(e) => e.currentTarget.select()}\n        />\n      ))}\n      {name ? <input type=\"hidden\" name={name} value={code} /> : null}\n    </div>\n  );\n}\n",
+      "sha256": "33d992604c5b77cf9d3f9f66f3847b24c482e48e82baa2c8c4d2c4f59ab959e0",
+      "size": 4854,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add input-otp",
+    "Import from '@/components/ui/input-otp'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "016244eb834bd3b1ff82edf299e4dba996581a5daeccb30d58d47cb76166c9b6"
+}

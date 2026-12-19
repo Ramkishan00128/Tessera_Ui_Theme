@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "stack",
+  "name": "Stack",
+  "description": "Flex spacing primitive with HStack, VStack, and Box.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "flex"
+  ],
+  "exports": [
+    "Stack",
+    "HStack",
+    "VStack",
+    "Box"
+  ],
+  "files": [
+    {
+      "path": "components/stack/stack.tsx",
+      "target": "components/ui/stack.tsx",
+      "type": "component",
+      "content": "import { type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface StackProps extends HTMLAttributes<HTMLDivElement> {\n  direction?: 'vertical' | 'horizontal';\n  gap?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';\n  align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline';\n  justify?: 'start' | 'center' | 'end' | 'between' | 'around';\n  wrap?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children?: ReactNode;\n}\n\nconst GAP_MAP = {\n  none: '0px',\n  xs: '0.25rem',\n  sm: '0.5rem',\n  md: '0.75rem',\n  lg: '1.25rem',\n  xl: '2rem',\n} as const;\n\nexport function Stack({\n  direction = 'vertical',\n  gap = 'md',\n  align,\n  justify,\n  wrap = false,\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: StackProps) {\n  return (\n    <div\n      ref={ref}\n      className={cx(\n        'ts-stack',\n        direction === 'horizontal' && 'ts-stack--horizontal',\n        wrap && 'ts-stack--wrap',\n        align && `ts-align--${align}`,\n        justify && `ts-justify--${justify}`,\n        className,\n      )}\n      style={{\n        ['--ts-stack-gap' as string]: GAP_MAP[gap],\n        ...style,\n      }}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport function HStack(props: Omit<StackProps, 'direction'>) {\n  return <Stack direction=\"horizontal\" {...props} />;\n}\n\nexport function VStack(props: Omit<StackProps, 'direction'>) {\n  return <Stack direction=\"vertical\" {...props} />;\n}\n\nexport function Box({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div ref={ref} className={cx('ts-box', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n",
+      "sha256": "ebef7ab6d1d78e8d31c2170bab3c87f349d5c92835547eb09bb286c59858f250",
+      "size": 1688,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add stack",
+    "Import from '@/components/ui/stack'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "cad462e5111eae1cb0f6067953ae46504dc69b3b2455e6f5f5e461b6697ed3b2"
+}

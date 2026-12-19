@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "types": ["vite/client"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["./*"],
+      "@tessera-ui/utils": ["./packages/utils/src/index.ts"],
+      "@tessera-ui/tokens": ["./packages/tokens/src/index.ts"],
+      "@tessera-ui/core": ["./packages/core/src/index.tsx"],
+      "@tessera-ui/hooks": ["./packages/hooks/src/index.ts"],
+      "@tessera-ui/themes": ["./packages/themes/src/index.ts"],
+      "@tessera-ui/icons": ["./packages/icons/src/index.tsx"],
+      "@tessera-ui/primitives": ["./packages/primitives/src/index.ts"],
+      "@tessera-ui/motion": ["./packages/motion/src/index.tsx"],
+      "@tessera-ui/motion/framer": ["./packages/motion/src/framer.tsx"],
+      "@tessera-ui/motion/gsap": ["./packages/motion/src/gsap.tsx"],
+      "@tessera-ui/components": ["./packages/components/src/index.ts"],
+      "@tessera-ui/components/rhf": ["./packages/components/src/forms/rhf.tsx"],
+      "@tessera-ui/registry": ["./packages/registry/src/index.ts"]
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": ["src"],
+  "exclude": ["dist", "packages", "apps", "examples", "tests", "tooling"]
+}

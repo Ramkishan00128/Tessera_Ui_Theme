@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "animated-text",
+  "name": "AnimatedText",
+  "description": "Word reveal, blur-in, split-rise, and tabular number-ticker typography.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "animation",
+    "typography"
+  ],
+  "exports": [
+    "AnimatedText",
+    "AnimatedTextProps"
+  ],
+  "files": [
+    {
+      "path": "components/animated-text/animated-text.tsx",
+      "target": "components/ui/animated-text.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useEffect, useState, type CSSProperties, type HTMLAttributes, type Ref } from 'react';\nimport { useInViewObserver, useMotionConfig } from '@tessera-ui/motion';\nimport { composeRefs, cx } from '@tessera-ui/utils';\n\nexport type AnimatedTextVariant = 'word-reveal' | 'blur-in' | 'split-rise' | 'number-ticker';\n\nexport interface AnimatedTextProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {\n  text?: string;\n  value?: number;\n  formatValue?: (val: number) => string;\n  variant?: AnimatedTextVariant;\n  as?: 'p' | 'span' | 'h1' | 'h2' | 'h3' | 'h4';\n  staggerMs?: number;\n  durationMs?: number;\n  disableMotion?: boolean;\n  ref?: Ref<HTMLElement>;\n}\n\nexport function AnimatedText({\n  text = '',\n  value,\n  formatValue = (v) => Math.round(v).toLocaleString(),\n  variant = 'word-reveal',\n  as = 'p',\n  staggerMs = 45,\n  durationMs = 520,\n  disableMotion = false,\n  className,\n  ref,\n  ...rest\n}: AnimatedTextProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const motionSuppressed = disableMotion || reducedMotion || !enabled;\n\n  const { ref: observerRef, inView } = useInViewObserver<HTMLElement>({\n    once: true,\n    disabled: motionSuppressed,\n  });\n\n  const [displayNum, setDisplayNum] = useState<number>(value ?? 0);\n\n  useEffect(() => {\n    if (variant !== 'number-ticker' || value === undefined || motionSuppressed) {\n      return;\n    }\n\n    let rafId = 0;\n    const startTime = performance.now();\n    const from = 0;\n    const to = value;\n\n    const tick = (now: number) => {\n      const progress = Math.min(1, (now - startTime) / Math.max(120, durationMs));\n      const eased = 1 - Math.pow(1 - progress, 3);\n      setDisplayNum(from + (to - from) * eased);\n      if (progress < 1) {\n        rafId = window.requestAnimationFrame(tick);\n      }\n    };\n\n    rafId = window.requestAnimationFrame(tick);\n    return () => window.cancelAnimationFrame(rafId);\n  }, [durationMs, motionSuppressed, value, variant]);\n\n  const Tag = as;\n\n  if (variant === 'number-ticker') {\n    const resolved =\n      value !== undefined ? formatValue(motionSuppressed ? value : displayNum) : text;\n    return (\n      <Tag\n        ref={composeRefs(ref, observerRef)}\n        className={cx('ts-animated-text', 'ts-numeric', className)}\n        {...rest}\n      >\n        {resolved}\n      </Tag>\n    );\n  }\n\n  if (motionSuppressed) {\n    return (\n      <Tag\n        ref={composeRefs(ref, observerRef)}\n        className={cx('ts-animated-text', className)}\n        {...rest}\n      >\n        {text}\n      </Tag>\n    );\n  }\n\n  const tokens = variant === 'split-rise' ? text.split('') : text.split(/(\\s+)/);\n\n  return (\n    <Tag\n      ref={composeRefs(ref, observerRef)}\n      aria-label={text}\n      data-visible={inView ? 'true' : 'false'}\n      className={cx('ts-animated-text', `ts-animated-text--${variant}`, className)}\n      {...rest}\n    >\n      {tokens.map((tok, idx) => {\n        if (/^\\s+$/.test(tok)) {\n          return (\n            <span key={`space-${idx}`} aria-hidden=\"true\">\n              {tok}\n            </span>\n          );\n        }\n        return (\n          <span\n            key={`tok-${idx}`}\n            aria-hidden=\"true\"\n            className=\"ts-animated-text-token\"\n            style={\n              {\n                transitionDelay: `${idx * staggerMs}ms`,\n              } as CSSProperties\n            }\n          >\n            {tok === ' ' ? '\\u00A0' : tok}\n          </span>\n        );\n      })}\n    </Tag>\n  );\n}\n",
+      "sha256": "d0be0617c69adaf7b3c651245f4495bdf49e5fc0873e89f49583fa862f30c6ae",
+      "size": 3474,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "expressive"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "expressive",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add animated-text",
+    "Import from '@/components/ui/animated-text'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "309d8ee44437657794001880b04337d7a60b2ab2696b16866b26f7bbd68796b3"
+}

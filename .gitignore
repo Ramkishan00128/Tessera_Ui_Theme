@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.turbo/
+.next/
+.DS_Store
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+playwright-report/
+test-results/
+lighthouse-results/
+

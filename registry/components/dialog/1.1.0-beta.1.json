@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "dialog",
+  "name": "Dialog",
+  "description": "Modal dialog with focus trap, backdrop blur scrim, and Escape/outside dismissal.",
+  "category": "feedback",
+  "type": "ui-component",
+  "version": "1.1.0-beta.1",
+  "channel": "beta",
+  "aliases": [],
+  "tags": [
+    "overlay",
+    "modal"
+  ],
+  "exports": [
+    "Dialog",
+    "DialogTrigger",
+    "DialogContent",
+    "DialogHeader",
+    "DialogFooter",
+    "DialogTitle",
+    "DialogDescription",
+    "DialogClose"
+  ],
+  "files": [
+    {
+      "path": "components/dialog/dialog.tsx",
+      "target": "components/ui/dialog.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport {\n  Dialog as PrimitiveDialog,\n  DialogClose as PrimitiveDialogClose,\n  DialogContent as PrimitiveDialogContent,\n  DialogDescription as PrimitiveDialogDescription,\n  DialogOverlay as PrimitiveDialogOverlay,\n  DialogPortal as PrimitiveDialogPortal,\n  DialogTitle as PrimitiveDialogTitle,\n  DialogTrigger as PrimitiveDialogTrigger,\n  type DialogCloseProps,\n  type DialogContentProps,\n  type DialogProps,\n  type DialogTriggerProps,\n} from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\n\nexport function Dialog(props: DialogProps) {\n  return <PrimitiveDialog {...props} />;\n}\n\nexport function DialogTrigger(props: DialogTriggerProps) {\n  return <PrimitiveDialogTrigger {...props} />;\n}\n\nexport function DialogClose(props: DialogCloseProps) {\n  return <PrimitiveDialogClose {...props} />;\n}\n\nexport function DialogContent({ className, style, children, ...rest }: DialogContentProps) {\n  const ctx = useMotionConfig();\n  const overlayResolved = ctx.resolvePreset('dialogOverlay');\n  const contentResolved = ctx.resolvePreset('dialogContent');\n  const isStatic = contentResolved.disabled || contentResolved.reducedMotion;\n\n  return (\n    <PrimitiveDialogPortal>\n      <PrimitiveDialogOverlay\n        data-motion-preset={isStatic ? undefined : 'dialogOverlay'}\n        className=\"ts-dialog-overlay\"\n        style={isStatic ? undefined : toMotionCssVars(overlayResolved)}\n      />\n      <div className=\"ts-dialog-positioner\">\n        <PrimitiveDialogContent\n          data-motion-preset={isStatic ? undefined : 'dialogContent'}\n          className={cx('ts-dialog-content', className)}\n          style={{\n            ...(isStatic ? undefined : toMotionCssVars(contentResolved)),\n            ...style,\n          }}\n          {...rest}\n        >\n          {children}\n        </PrimitiveDialogContent>\n      </div>\n    </PrimitiveDialogPortal>\n  );\n}\n\nexport function DialogHeader({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement>; children?: ReactNode }) {\n  return (\n    <div ref={ref} className={cx('ts-dialog-header', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n\nexport function DialogFooter({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement>; children?: ReactNode }) {\n  return (\n    <div ref={ref} className={cx('ts-dialog-footer', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n\nexport function DialogTitle({\n  className,\n  ...rest\n}: HTMLAttributes<HTMLHeadingElement> & { ref?: Ref<HTMLHeadingElement> }) {\n  return <PrimitiveDialogTitle className={cx('ts-dialog-title', className)} {...rest} />;\n}\n\nexport function DialogDescription({\n  className,\n  ...rest\n}: HTMLAttributes<HTMLParagraphElement> & { ref?: Ref<HTMLParagraphElement> }) {\n  return (\n    <PrimitiveDialogDescription className={cx('ts-dialog-description', className)} {...rest} />\n  );\n}\n",
+      "sha256": "c01c18210f56675a9edcc9f0986f8de686aabb4bb5ae4a5c1f88ab51e898f699",
+      "size": 3073,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "dialogContent"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-1-css",
+  "motionPreset": "dialogContent",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add dialog",
+    "Import from '@/components/ui/dialog'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "bf6c6c85b63c224437e4b9a09539d15516b5d25f8f2e3d09367408b05fc83d49"
+}

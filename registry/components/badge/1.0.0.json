@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "badge",
+  "name": "Badge",
+  "description": "Semantic status indicator supporting soft, solid, and outline treatments with optional icon.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "status",
+    "pill",
+    "indicator"
+  ],
+  "exports": [
+    "Badge",
+    "BadgeProps"
+  ],
+  "files": [
+    {
+      "path": "components/badge/badge.tsx",
+      "target": "components/ui/badge.tsx",
+      "type": "component",
+      "content": "import { type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { tv } from '@tessera-ui/utils';\n\nconst badgeVariants = tv({\n  base: 'ts-badge inline-flex items-center font-mono text-xs font-medium',\n  variants: {\n    tone: {\n      neutral: '',\n      accent: 'ts-badge--accent',\n      danger: 'ts-badge--danger',\n      success: 'ts-badge--success',\n      warning: 'ts-badge--warning',\n      info: 'ts-badge--info',\n    },\n    variant: {\n      soft: '',\n      solid: 'ts-badge--solid',\n      outline: 'ts-badge--outline',\n    },\n    size: {\n      sm: 'ts-badge--sm',\n      md: 'ts-badge--md',\n    },\n  },\n  defaultVariants: {\n    tone: 'neutral',\n    variant: 'soft',\n    size: 'md',\n  },\n});\n\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  tone?: 'neutral' | 'accent' | 'danger' | 'success' | 'warning' | 'info';\n  variant?: 'soft' | 'solid' | 'outline';\n  size?: 'sm' | 'md';\n  icon?: ReactNode;\n  ref?: Ref<HTMLSpanElement>;\n  children?: ReactNode;\n}\n\nexport function Badge({\n  tone = 'neutral',\n  variant = 'soft',\n  size = 'md',\n  icon,\n  className,\n  children,\n  ref,\n  ...rest\n}: BadgeProps) {\n  return (\n    <span ref={ref} className={badgeVariants({ tone, variant, size, className })} {...rest}>\n      {icon && (\n        <span className=\"ts-badge-icon\" aria-hidden=\"true\">\n          {icon}\n        </span>\n      )}\n      {children}\n    </span>\n  );\n}\n",
+      "sha256": "2ad338ad154e37aefe34f7e3dcf82884ff3c7d588ddf47d3e6f4b82acdf664f3",
+      "size": 1398,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add badge",
+    "Import from '@/components/ui/badge'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "2dd6ae247260b5e1b97d8e5e5ae78e89ce20bb85c62313b879d1baa51424d03e"
+}

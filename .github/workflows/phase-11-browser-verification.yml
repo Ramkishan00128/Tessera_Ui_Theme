@@ -1,0 +1,101 @@
+name: Phase 11 Browser Verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      staging_url:
+        description: 'HTTPS staging URL for Tessera UI (e.g. authorized Cloud Run origin)'
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      staging_url:
+        description: 'HTTPS staging URL for Tessera UI'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  playwright-staging:
+    name: Playwright Real Browser Verification (BLK-01)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STAGING_URL: ${{ inputs.staging_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate staging URL input
+        run: |
+          node -e "
+            const raw = (process.env.STAGING_URL || '').trim();
+            if (!raw) {
+              console.error('BLOCKED: staging_url input is required.');
+              process.exit(1);
+            }
+            const parsed = new URL(raw);
+            if (parsed.protocol !== 'https:') {
+              console.error('BLOCKED: staging_url must use https://');
+              process.exit(1);
+            }
+          "
+
+      - name: Authenticate to Google Cloud (Optional WIF for Private Cloud Run)
+        if: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' && vars.GCP_SERVICE_ACCOUNT != '' }}
+        id: gcp_auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: id_token
+          id_token_audience: ${{ inputs.staging_url }}
+          id_token_include_email: false
+
+      - name: Bind authorized Cloud Run token without logging
+        if: ${{ steps.gcp_auth.outputs.id_token != '' }}
+        run: |
+          echo "::add-mask::${TOKEN_VAL}"
+          echo "STAGING_AUTH_TOKEN=${TOKEN_VAL}" >> "$GITHUB_ENV"
+        env:
+          TOKEN_VAL: ${{ steps.gcp_auth.outputs.id_token }}
+
+      - name: Install repository dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Verify staging origin reachability and health before browser tests
+        run: node tooling/verify-cloudrun-staging.mjs --out test-results/phase11/cloudrun-preflight.json
+
+      - name: Install Playwright Chromium browser and OS dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Phase 11 Playwright verification suite
+        run: npx playwright test --config=playwright.config.ts
+
+      - name: Upload Playwright reports, logs, and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-11-browser-verification-artifacts
+          path: |
+            playwright-report/phase11/
+            test-results/phase11/
+          retention-days: 14
+          if-no-files-found: warn

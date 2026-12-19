@@ -1,0 +1,58 @@
+{
+  "name": "@tessera-ui/registry",
+  "version": "0.1.0",
+  "description": "Canonical component metadata schema, dependency DAG resolver, and manifest builder for Tessera UI.",
+  "license": "Apache-2.0",
+  "author": "Tessera UI Contributors",
+  "homepage": "https://tessera-ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tessera-ui/tessera-ui.git",
+    "directory": "packages/registry"
+  },
+  "bugs": {
+    "url": "https://github.com/tessera-ui/tessera-ui/issues"
+  },
+  "keywords": ["tessera-ui", "registry", "components", "catalog", "manifests"],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "registry",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "generate": "tsx src/generate-cli.ts",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "publint": "publint",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@tessera-ui/dependency-resolver": "^0.1.0",
+    "@tessera-ui/registry-schema": "^0.1.0",
+    "@tessera-ui/themes": "^0.1.0",
+    "@tessera-ui/tokens": "^0.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0"
+  }
+}

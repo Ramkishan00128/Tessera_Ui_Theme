@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "area-chart",
+  "name": "AreaChart",
+  "description": "Stacked and overlapping area chart driven strictly by semantic design tokens.",
+  "category": "data-visualization",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "chart",
+    "area"
+  ],
+  "exports": [
+    "AreaChart",
+    "AreaChartProps"
+  ],
+  "files": [
+    {
+      "path": "components/area-chart/area-chart.tsx",
+      "target": "components/ui/area-chart.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useId, useState, type ReactNode } from 'react';\nimport {\n  AccessibleChartTable,\n  ChartContainer,\n  DataTooltip,\n  InteractiveLegend,\n  resolveSeriesColor,\n  type ChartDatum,\n  type ChartSeries,\n} from './ChartPrimitive.tsx';\n\nexport interface AreaChartProps {\n  title?: ReactNode;\n  description?: ReactNode;\n  data: readonly ChartDatum[];\n  categoryKey: string;\n  categoryLabel?: string;\n  series: readonly ChartSeries[];\n  height?: number;\n  stacked?: boolean;\n  showLegend?: boolean;\n  showTableToggle?: boolean;\n  loading?: boolean;\n  error?: string;\n  onRetry?: () => void;\n  formatValue?: (val: number) => string;\n  className?: string;\n}\n\nexport function AreaChart({\n  title,\n  description,\n  data,\n  categoryKey,\n  categoryLabel = 'Category',\n  series,\n  height = 260,\n  stacked = false,\n  showLegend = true,\n  showTableToggle = true,\n  loading = false,\n  error,\n  onRetry,\n  formatValue = (v) => v.toLocaleString(),\n  className,\n}: AreaChartProps) {\n  const uid = useId().replace(/:/g, '');\n  const [hiddenKeys, setHiddenKeys] = useState<string[]>([]);\n  const [activeIndex, setActiveIndex] = useState<number | null>(null);\n\n  const visibleSeries = series.filter((s) => !hiddenKeys.includes(s.key));\n  const toggleKey = (key: string) =>\n    setHiddenKeys((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));\n\n  let maxVal = 0;\n  for (const row of data) {\n    if (stacked) {\n      const sum = visibleSeries.reduce((acc, s) => acc + Number(row[s.key] ?? 0), 0);\n      if (sum > maxVal) maxVal = sum;\n    } else {\n      for (const s of visibleSeries) {\n        const val = Number(row[s.key] ?? 0);\n        if (val > maxVal) maxVal = val;\n      }\n    }\n  }\n  const safeMax = maxVal > 0 ? maxVal * 1.1 : 100;\n  const activeDatum = activeIndex !== null ? data[activeIndex] : undefined;\n\n  return (\n    <ChartContainer\n      title={title}\n      description={description}\n      loading={loading}\n      error={error}\n      onRetry={onRetry}\n      empty={data.length === 0}\n      showTableToggle={showTableToggle}\n      className={className}\n      accessibleTable={\n        <AccessibleChartTable\n          caption={typeof title === 'string' ? title : 'Area chart data table'}\n          categoryLabel={categoryLabel}\n          data={data}\n          categoryKey={categoryKey}\n          series={series}\n          formatValue={formatValue}\n        />\n      }\n      legend={\n        showLegend ? (\n          <InteractiveLegend\n            items={series.map((s, idx) => ({\n              key: s.key,\n              label: s.label,\n              color: resolveSeriesColor(idx, s.color),\n            }))}\n            hiddenKeys={hiddenKeys}\n            onToggleKey={toggleKey}\n          />\n        ) : undefined\n      }\n      tooltip={\n        activeDatum ? (\n          <DataTooltip\n            title={String(activeDatum[categoryKey] ?? '')}\n            items={visibleSeries.map((s) => {\n              const idx = series.findIndex((o) => o.key === s.key);\n              return {\n                key: s.key,\n                label: s.label,\n                value: formatValue(Number(activeDatum[s.key] ?? 0)),\n                color: resolveSeriesColor(idx, s.color),\n              };\n            })}\n          />\n        ) : undefined\n      }\n    >\n      {({ width }) => {\n        const w = Math.max(280, width);\n        const padLeft = 44;\n        const padRight = 18;\n        const padTop = 16;\n        const padBottom = 30;\n        const innerW = Math.max(80, w - padLeft - padRight);\n        const innerH = Math.max(80, height - padTop - padBottom);\n        const baselineY = padTop + innerH;\n        const ticks = [0, 0.25, 0.5, 0.75, 1];\n        const cumulative = data.map(() => 0);\n\n        return (\n          <svg\n            role=\"group\"\n            aria-label={typeof title === 'string' ? title : 'Area chart'}\n            viewBox={`0 0 ${w} ${height}`}\n            className=\"ts-chart-svg\"\n          >\n            <defs>\n              {visibleSeries.map((s) => {\n                const origIdx = series.findIndex((o) => o.key === s.key);\n                const color = resolveSeriesColor(origIdx, s.color);\n                return (\n                  <linearGradient\n                    key={s.key}\n                    id={`${uid}-grad-${s.key}`}\n                    x1=\"0\"\n                    y1=\"0\"\n                    x2=\"0\"\n                    y2=\"1\"\n                  >\n                    <stop offset=\"0%\" stopColor={color} stopOpacity={0.34} />\n                    <stop offset=\"100%\" stopColor={color} stopOpacity={0.02} />\n                  </linearGradient>\n                );\n              })}\n            </defs>\n\n            {ticks.map((t) => {\n              const y = padTop + innerH - t * innerH;\n              return (\n                <g key={t}>\n                  <line\n                    x1={padLeft}\n                    y1={y}\n                    x2={w - padRight}\n                    y2={y}\n                    className=\"ts-chart-gridline\"\n                  />\n                  <text\n                    x={padLeft - 8}\n                    y={y + 4}\n                    textAnchor=\"end\"\n                    className=\"ts-chart-axis-text ts-numeric\"\n                  >\n                    {formatValue(Math.round(safeMax * t))}\n                  </text>\n                </g>\n              );\n            })}\n\n            {data.map((row, idx) => {\n              const x =\n                data.length <= 1\n                  ? padLeft + innerW / 2\n                  : padLeft + (idx / (data.length - 1)) * innerW;\n              return (\n                <text\n                  key={`${String(row[categoryKey] ?? idx)}-${idx}`}\n                  x={x}\n                  y={height - 8}\n                  textAnchor=\"middle\"\n                  className=\"ts-chart-axis-text\"\n                >\n                  {String(row[categoryKey] ?? '')}\n                </text>\n              );\n            })}\n\n            {visibleSeries.map((s) => {\n              const origIdx = series.findIndex((o) => o.key === s.key);\n              const color = resolveSeriesColor(origIdx, s.color);\n              const topPts: Array<{ x: number; y: number; val: number; label: string }> = [];\n              const basePts: Array<{ x: number; y: number }> = [];\n\n              data.forEach((row, idx) => {\n                const raw = Number(row[s.key] ?? 0);\n                const prevBase = stacked ? (cumulative[idx] ?? 0) : 0;\n                const nextTop = prevBase + raw;\n                if (stacked) cumulative[idx] = nextTop;\n\n                const x =\n                  data.length <= 1\n                    ? padLeft + innerW / 2\n                    : padLeft + (idx / (data.length - 1)) * innerW;\n                const topY = padTop + innerH - (nextTop / safeMax) * innerH;\n                const lowY = stacked ? padTop + innerH - (prevBase / safeMax) * innerH : baselineY;\n\n                topPts.push({ x, y: topY, val: raw, label: String(row[categoryKey] ?? '') });\n                basePts.push({ x, y: lowY });\n              });\n\n              const lineD = topPts\n                .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`)\n                .join(' ');\n              const areaD = `${lineD} ${[...basePts]\n                .reverse()\n                .map((p) => `L ${p.x.toFixed(2)} ${p.y.toFixed(2)}`)\n                .join(' ')} Z`;\n\n              return (\n                <g key={s.key}>\n                  <path d={areaD} fill={`url(#${uid}-grad-${s.key})`} />\n                  <path d={lineD} fill=\"none\" stroke={color} strokeWidth={2} />\n                  {topPts.map((pt, idx) => (\n                    <circle\n                      key={`${s.key}-${idx}`}\n                      cx={pt.x}\n                      cy={pt.y}\n                      r={activeIndex === idx ? 4.5 : 3}\n                      fill={color}\n                      tabIndex={0}\n                      role=\"button\"\n                      aria-label={`${s.label} for ${pt.label}: ${formatValue(pt.val)}`}\n                      className=\"ts-chart-point\"\n                      onFocus={() => setActiveIndex(idx)}\n                      onBlur={() => setActiveIndex(null)}\n                      onMouseEnter={() => setActiveIndex(idx)}\n                      onMouseLeave={() => setActiveIndex(null)}\n                    />\n                  ))}\n                </g>\n              );\n            })}\n          </svg>\n        );\n      }}\n    </ChartContainer>\n  );\n}\n",
+      "sha256": "8e92537db7727488999b74598c21c95c2a7876aa9dfc2bc9ae54bb7a1376ca2f",
+      "size": 8529,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "chart-primitive",
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add area-chart",
+    "Import from '@/components/ui/area-chart'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "f4d0aec3096e2000ec31a85aafad446b2576f8056065191e3bb5a8e6aac16736"
+}

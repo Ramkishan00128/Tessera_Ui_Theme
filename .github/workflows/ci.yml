@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, Typecheck, Lint, Test & Package Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Build all packages & apps
+        run: npm run build:all && npm run build
+
+      - name: Build & sync static registry and docs data
+        run: npm run build:registry && npm run build:docs-data
+
+      - name: Typecheck workspace and tests
+        run: npm run typecheck && npm run typecheck:tests
+
+      - name: Lint codebase
+        run: npm run lint:code
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Validate package exports (publint)
+        run: npm run publint
+
+      - name: Check SemVer compatibility & bundle budgets
+        run: npm run check:versions && npm run check:bundles
+
+      - name: Inspect npm pack tarballs
+        run: npm run check:tarballs
+
+      - name: Run unit, packaging, security, SSR, and tarball acceptance tests
+        run: npm run test
+
+      - name: Verify production CSP and health artifacts
+        run: |
+          grep -q "Content-Security-Policy" dist/index.html
+          test -f dist/_headers
+          test -f dist/health.json
+
+      - name: Security vulnerability audit (production deps)
+        run: npm audit --omit=dev --audit-level=high

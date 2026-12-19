@@ -1,0 +1,58 @@
+{
+  "name": "@tessera-ui/project-detector",
+  "version": "0.1.0",
+  "description": "Automatic project inspection for React, Vite, Next.js App/Pages Router, TypeScript/JavaScript, Tailwind CSS v3/v4, CSS entry points, package managers, and path aliases.",
+  "license": "Apache-2.0",
+  "author": "Tessera UI Contributors",
+  "homepage": "https://tessera-ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tessera-ui/tessera-ui.git",
+    "directory": "packages/project-detector"
+  },
+  "bugs": {
+    "url": "https://github.com/tessera-ui/tessera-ui/issues"
+  },
+  "keywords": [
+    "tessera-ui",
+    "project-detector",
+    "nextjs",
+    "vite",
+    "tailwindcss"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "publint": "publint",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@tessera-ui/registry-schema": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0"
+  }
+}

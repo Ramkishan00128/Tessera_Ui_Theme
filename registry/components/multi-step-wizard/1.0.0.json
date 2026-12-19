@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "multi-step-wizard",
+  "name": "MultiStepWizard",
+  "description": "Composable multi-step workflow stepper supporting linear async validation.",
+  "category": "advanced-interactions",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "wizard",
+    "stepper"
+  ],
+  "exports": [
+    "Wizard",
+    "WizardStepper",
+    "WizardStep",
+    "WizardContent",
+    "WizardFooter"
+  ],
+  "files": [
+    {
+      "path": "components/multi-step-wizard/multi-step-wizard.tsx",
+      "target": "components/ui/multi-step-wizard.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useMemo,\n  useState,\n  type HTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { CheckIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\nimport { Spinner } from '../feedback/Spinner.tsx';\n\nexport interface WizardStepDefinition {\n  id: string;\n  title: string;\n  description?: string;\n  optional?: boolean;\n  disabled?: boolean;\n}\n\ninterface WizardContextValue {\n  steps: readonly WizardStepDefinition[];\n  activeIndex: number;\n  completedIds: Set<string>;\n  errorIds: Set<string>;\n  linear: boolean;\n  busy: boolean;\n  orientation: 'horizontal' | 'vertical';\n  goToStep: (index: number) => Promise<void>;\n  nextStep: () => Promise<void>;\n  prevStep: () => void;\n}\n\nconst WizardContext = createContext<WizardContextValue | null>(null);\n\nexport function useWizard() {\n  const ctx = useContext(WizardContext);\n  if (!ctx) throw new Error('Wizard compound components must be rendered inside <Wizard>.');\n  return ctx;\n}\n\nexport interface WizardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  steps: readonly WizardStepDefinition[];\n  activeStep?: number;\n  defaultActiveStep?: number;\n  onActiveStepChange?: (index: number) => void;\n  onValidateStep?: (stepIndex: number, step: WizardStepDefinition) => boolean | Promise<boolean>;\n  onComplete?: () => void | Promise<void>;\n  linear?: boolean;\n  orientation?: 'horizontal' | 'vertical';\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function Wizard({\n  steps,\n  activeStep: controlledStep,\n  defaultActiveStep = 0,\n  onActiveStepChange,\n  onValidateStep,\n  onComplete,\n  linear = true,\n  orientation = 'horizontal',\n  className,\n  children,\n  ref,\n  ...rest\n}: WizardProps) {\n  const [uncontrolledStep, setUncontrolledStep] = useState(defaultActiveStep);\n  const [completedIds, setCompletedIds] = useState<Set<string>>(() => new Set());\n  const [errorIds, setErrorIds] = useState<Set<string>>(() => new Set());\n  const [busy, setBusy] = useState(false);\n\n  const activeIndex = Math.max(0, Math.min(steps.length - 1, controlledStep ?? uncontrolledStep));\n\n  const setActive = useCallback(\n    (next: number) => {\n      if (controlledStep === undefined) setUncontrolledStep(next);\n      onActiveStepChange?.(next);\n    },\n    [controlledStep, onActiveStepChange],\n  );\n\n  const validateCurrent = useCallback(async (): Promise<boolean> => {\n    const current = steps[activeIndex];\n    if (!current) return true;\n    if (!onValidateStep) return true;\n    setBusy(true);\n    try {\n      const ok = await onValidateStep(activeIndex, current);\n      setErrorIds((prev) => {\n        const next = new Set(prev);\n        if (ok) next.delete(current.id);\n        else next.add(current.id);\n        return next;\n      });\n      return ok;\n    } finally {\n      setBusy(false);\n    }\n  }, [activeIndex, onValidateStep, steps]);\n\n  const goToStep = useCallback(\n    async (targetIndex: number) => {\n      if (busy || targetIndex < 0 || targetIndex >= steps.length || targetIndex === activeIndex) {\n        return;\n      }\n      const target = steps[targetIndex];\n      if (!target || target.disabled) return;\n\n      if (targetIndex > activeIndex) {\n        if (linear && targetIndex > activeIndex + 1 && !completedIds.has(target.id)) {\n          return;\n        }\n        const ok = await validateCurrent();\n        if (!ok) return;\n        const current = steps[activeIndex];\n        if (current) {\n          setCompletedIds((prev) => new Set(prev).add(current.id));\n        }\n      }\n      setActive(targetIndex);\n    },\n    [activeIndex, busy, completedIds, linear, setActive, steps, validateCurrent],\n  );\n\n  const nextStep = useCallback(async () => {\n    if (busy) return;\n    const ok = await validateCurrent();\n    if (!ok) return;\n\n    const current = steps[activeIndex];\n    if (current) {\n      setCompletedIds((prev) => new Set(prev).add(current.id));\n    }\n\n    if (activeIndex >= steps.length - 1) {\n      setBusy(true);\n      try {\n        await onComplete?.();\n      } finally {\n        setBusy(false);\n      }\n      return;\n    }\n    setActive(activeIndex + 1);\n  }, [activeIndex, busy, onComplete, setActive, steps, validateCurrent]);\n\n  const prevStep = useCallback(() => {\n    if (busy || activeIndex <= 0) return;\n    setActive(activeIndex - 1);\n  }, [activeIndex, busy, setActive]);\n\n  const value = useMemo<WizardContextValue>(\n    () => ({\n      steps,\n      activeIndex,\n      completedIds,\n      errorIds,\n      linear,\n      busy,\n      orientation,\n      goToStep,\n      nextStep,\n      prevStep,\n    }),\n    [\n      activeIndex,\n      busy,\n      completedIds,\n      errorIds,\n      goToStep,\n      linear,\n      nextStep,\n      orientation,\n      prevStep,\n      steps,\n    ],\n  );\n\n  return (\n    <WizardContext.Provider value={value}>\n      <div\n        ref={ref}\n        data-orientation={orientation}\n        className={cx('ts-wizard', `ts-wizard--${orientation}`, className)}\n        {...rest}\n      >\n        {children}\n      </div>\n    </WizardContext.Provider>\n  );\n}\n\nexport function WizardStepper({ className, ...rest }: HTMLAttributes<HTMLOListElement>) {\n  const { steps, activeIndex, completedIds, errorIds, linear, orientation, goToStep } = useWizard();\n\n  return (\n    <ol\n      aria-label=\"Workflow steps\"\n      className={cx('ts-wizard-stepper', `ts-wizard-stepper--${orientation}`, className)}\n      {...rest}\n    >\n      {steps.map((step, index) => {\n        const isActive = index === activeIndex;\n        const isComplete = completedIds.has(step.id) || index < activeIndex;\n        const isError = errorIds.has(step.id);\n        const blocked =\n          Boolean(step.disabled) ||\n          (linear && index > activeIndex + 1 && !completedIds.has(step.id));\n\n        return (\n          <li\n            key={step.id}\n            className={cx(\n              'ts-wizard-step-item',\n              isActive && 'ts-wizard-step-item--active',\n              isComplete && 'ts-wizard-step-item--complete',\n              isError && 'ts-wizard-step-item--error',\n            )}\n          >\n            <button\n              type=\"button\"\n              disabled={blocked}\n              aria-current={isActive ? 'step' : undefined}\n              className=\"ts-wizard-step-trigger\"\n              onClick={() => void goToStep(index)}\n            >\n              <span className=\"ts-wizard-step-marker ts-numeric\">\n                {isComplete && !isActive ? <CheckIcon size={13} /> : index + 1}\n              </span>\n              <span className=\"ts-wizard-step-text\">\n                <span className=\"ts-wizard-step-title\">{step.title}</span>\n                {step.description && (\n                  <span className=\"ts-wizard-step-desc\">{step.description}</span>\n                )}\n              </span>\n            </button>\n          </li>\n        );\n      })}\n    </ol>\n  );\n}\n\nexport interface WizardStepProps extends HTMLAttributes<HTMLDivElement> {\n  stepId: string;\n  children: ReactNode;\n}\n\nexport function WizardStep({ stepId, className, children, ...rest }: WizardStepProps) {\n  const { steps, activeIndex } = useWizard();\n  const current = steps[activeIndex];\n  if (current?.id !== stepId) return null;\n\n  return (\n    <div\n      role=\"region\"\n      aria-label={current.title}\n      className={cx('ts-wizard-panel', className)}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport function WizardContent({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div className={cx('ts-wizard-content', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n\nexport interface WizardFooterProps extends HTMLAttributes<HTMLDivElement> {\n  backLabel?: string;\n  nextLabel?: string;\n  finishLabel?: string;\n}\n\nexport function WizardFooter({\n  backLabel = 'Back',\n  nextLabel = 'Continue',\n  finishLabel = 'Complete',\n  className,\n  children,\n  ...rest\n}: WizardFooterProps) {\n  const { activeIndex, steps, busy, prevStep, nextStep } = useWizard();\n  const isFirst = activeIndex === 0;\n  const isLast = activeIndex === steps.length - 1;\n\n  return (\n    <div className={cx('ts-wizard-footer', className)} {...rest}>\n      <div className=\"ts-wizard-footer-meta ts-numeric\">\n        Step {activeIndex + 1} of {steps.length}\n      </div>\n      <div className=\"ts-wizard-footer-actions\">\n        {children}\n        <button\n          type=\"button\"\n          disabled={isFirst || busy}\n          className=\"ts-button ts-button--outline ts-button--md\"\n          onClick={prevStep}\n        >\n          {backLabel}\n        </button>\n        <button\n          type=\"button\"\n          disabled={busy}\n          className=\"ts-button ts-button--primary ts-button--md\"\n          onClick={() => void nextStep()}\n        >\n          {busy && <Spinner size=\"xs\" />}\n          <span>{isLast ? finishLabel : nextLabel}</span>\n        </button>\n      </div>\n    </div>\n  );\n}\n",
+      "sha256": "cb5b2b568350f46c9870b710360f842a793990447ca2f84eba0d5b2907a5009e",
+      "size": 8917,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "spinner",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add multi-step-wizard",
+    "Import from '@/components/ui/multi-step-wizard'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "57748354f6d9de3c8d75290b2a3b1930b53ebf29f81718e1e14955907ec5330d"
+}

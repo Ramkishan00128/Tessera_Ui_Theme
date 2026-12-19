@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "sidebar",
+  "name": "Sidebar",
+  "description": "Collapsible application rail sidebar with grouped links and automatic mobile drawer.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "shell",
+    "drawer"
+  ],
+  "exports": [
+    "Sidebar",
+    "SidebarHeader",
+    "SidebarContent",
+    "SidebarGroup",
+    "SidebarGroupLabel",
+    "SidebarItem",
+    "SidebarFooter",
+    "SidebarToggle"
+  ],
+  "files": [
+    {
+      "path": "components/sidebar/sidebar.tsx",
+      "target": "components/ui/sidebar.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useContext,\n  useMemo,\n  useState,\n  type ButtonHTMLAttributes,\n  type HTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useControllableState } from '@tessera-ui/hooks';\nimport { CloseIcon, MenuIcon, PanelLeftIcon } from '@tessera-ui/icons';\nimport { Slot } from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\nimport { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '../overlays/Drawer.tsx';\n\ninterface SidebarContextValue {\n  collapsed: boolean;\n  setCollapsed: (next: boolean) => void;\n  mobileOpen: boolean;\n  setMobileOpen: (next: boolean) => void;\n}\n\nconst SidebarContext = createContext<SidebarContextValue>({\n  collapsed: false,\n  setCollapsed: () => {},\n  mobileOpen: false,\n  setMobileOpen: () => {},\n});\n\nexport function useSidebar() {\n  return useContext(SidebarContext);\n}\n\nexport interface SidebarProps extends HTMLAttributes<HTMLElement> {\n  collapsed?: boolean;\n  defaultCollapsed?: boolean;\n  onCollapsedChange?: (collapsed: boolean) => void;\n  mobileTitle?: string;\n  mobileTriggerLabel?: string;\n  showMobileTrigger?: boolean;\n  ref?: Ref<HTMLElement>;\n}\n\nexport function Sidebar({\n  collapsed: collapsedProp,\n  defaultCollapsed = false,\n  onCollapsedChange,\n  mobileTitle = 'Navigation',\n  mobileTriggerLabel = 'Open sidebar',\n  showMobileTrigger = true,\n  className,\n  children,\n  'aria-label': ariaLabel = 'Sidebar navigation',\n  ref,\n  ...rest\n}: SidebarProps) {\n  const [collapsed, setCollapsed] = useControllableState({\n    prop: collapsedProp,\n    defaultProp: defaultCollapsed,\n    onChange: onCollapsedChange,\n  });\n  const [mobileOpen, setMobileOpen] = useState(false);\n\n  const ctx = useMemo(\n    () => ({\n      collapsed,\n      setCollapsed,\n      mobileOpen,\n      setMobileOpen,\n    }),\n    [collapsed, setCollapsed, mobileOpen],\n  );\n\n  return (\n    <SidebarContext.Provider value={ctx}>\n      {showMobileTrigger && (\n        <div className=\"ts-sidebar-mobile-bar\">\n          <button\n            type=\"button\"\n            className=\"ts-button ts-button--outline ts-button--sm\"\n            aria-label={mobileTriggerLabel}\n            aria-expanded={mobileOpen}\n            onClick={() => setMobileOpen(true)}\n          >\n            <MenuIcon size={15} />\n            <span>{mobileTitle}</span>\n          </button>\n        </div>\n      )}\n\n      <aside\n        ref={ref}\n        aria-label={ariaLabel}\n        data-collapsed={collapsed ? 'true' : 'false'}\n        className={cx('ts-sidebar', collapsed && 'ts-sidebar--collapsed', className)}\n        {...rest}\n      >\n        {children}\n      </aside>\n\n      <Drawer open={mobileOpen} onOpenChange={setMobileOpen}>\n        <DrawerContent side=\"left\" aria-label={mobileTitle}>\n          <DrawerHeader className=\"ts-mobile-nav-header\">\n            <DrawerTitle>{mobileTitle}</DrawerTitle>\n            <button\n              type=\"button\"\n              aria-label=\"Close sidebar\"\n              className=\"ts-button ts-button--ghost ts-button--sm\"\n              onClick={() => setMobileOpen(false)}\n            >\n              <CloseIcon size={16} />\n            </button>\n          </DrawerHeader>\n          <div className=\"ts-sidebar-drawer-body\">{children}</div>\n        </DrawerContent>\n      </Drawer>\n    </SidebarContext.Provider>\n  );\n}\n\nexport function SidebarHeader({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <div ref={ref} className={cx('ts-sidebar-header', className)} {...rest} />;\n}\n\nexport function SidebarContent({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <div ref={ref} className={cx('ts-sidebar-content', className)} {...rest} />;\n}\n\nexport function SidebarGroup({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <div ref={ref} role=\"group\" className={cx('ts-sidebar-group', className)} {...rest} />;\n}\n\nexport function SidebarGroupLabel({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  const { collapsed } = useSidebar();\n  return (\n    <div\n      ref={ref}\n      aria-hidden={collapsed || undefined}\n      className={cx(\n        'ts-sidebar-group-label',\n        collapsed && 'ts-sidebar-group-label--hidden',\n        className,\n      )}\n      {...rest}\n    />\n  );\n}\n\nexport interface SidebarItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  active?: boolean;\n  icon?: ReactNode;\n  badge?: ReactNode;\n  asChild?: boolean;\n  ref?: Ref<HTMLButtonElement>;\n}\n\nexport function SidebarItem({\n  active = false,\n  icon,\n  badge,\n  asChild = false,\n  className,\n  children,\n  onClick,\n  ref,\n  ...rest\n}: SidebarItemProps) {\n  const { collapsed, setMobileOpen } = useSidebar();\n  const classes = cx(\n    'ts-sidebar-item',\n    active && 'ts-sidebar-item--active',\n    collapsed && 'ts-sidebar-item--collapsed',\n    className,\n  );\n\n  if (asChild) {\n    return (\n      <Slot\n        ref={ref as Ref<HTMLElement>}\n        aria-current={active ? 'page' : undefined}\n        className={classes}\n        {...rest}\n      >\n        {children}\n      </Slot>\n    );\n  }\n\n  return (\n    <button\n      ref={ref}\n      type=\"button\"\n      aria-current={active ? 'page' : undefined}\n      className={classes}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented) {\n          setMobileOpen(false);\n        }\n      }}\n      {...rest}\n    >\n      {icon && (\n        <span className=\"ts-sidebar-item-icon\" aria-hidden=\"true\">\n          {icon}\n        </span>\n      )}\n      {!collapsed && <span className=\"ts-sidebar-item-label\">{children}</span>}\n      {!collapsed && badge && <span className=\"ts-sidebar-item-badge\">{badge}</span>}\n    </button>\n  );\n}\n\nexport function SidebarFooter({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <div ref={ref} className={cx('ts-sidebar-footer', className)} {...rest} />;\n}\n\nexport function SidebarToggle({\n  className,\n  label = 'Toggle sidebar',\n  ref,\n  ...rest\n}: ButtonHTMLAttributes<HTMLButtonElement> & { label?: string; ref?: Ref<HTMLButtonElement> }) {\n  const { collapsed, setCollapsed } = useSidebar();\n  return (\n    <button\n      ref={ref}\n      type=\"button\"\n      aria-label={label}\n      aria-expanded={!collapsed}\n      className={cx(\n        'ts-icon-button ts-icon-button--ghost ts-icon-button--sm ts-icon-button--square',\n        className,\n      )}\n      onClick={() => setCollapsed(!collapsed)}\n      {...rest}\n    >\n      <PanelLeftIcon size={16} />\n    </button>\n  );\n}\n",
+      "sha256": "eeb99a0ce2ff37652513d91942ff035c1bda9c8db7c2211c1a7f5da09d4818f8",
+      "size": 6644,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "drawer",
+    "hooks",
+    "icons",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "drawerSlide"
+  ],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "tier-1-css",
+  "motionPreset": "drawerSlide",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add sidebar",
+    "Import from '@/components/ui/sidebar'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "782e70bee0fed9367ae139d88e5fd2faa1d3c9f709f4e6bbf5e87f692a5c7b2f"
+}

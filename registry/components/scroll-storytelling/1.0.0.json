@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "scroll-storytelling",
+  "name": "ScrollStorytelling",
+  "description": "Sticky narrative stage synced via IntersectionObserver and accessible keyboard step tabs.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "animation",
+    "scroll"
+  ],
+  "exports": [
+    "ScrollStorytelling",
+    "useScrollStory"
+  ],
+  "files": [
+    {
+      "path": "components/scroll-storytelling/scroll-storytelling.tsx",
+      "target": "components/ui/scroll-storytelling.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface StoryStepItem {\n  id: string;\n  eyebrow?: string;\n  title: string;\n  description: string;\n  stageContent: ReactNode;\n}\n\ninterface ScrollStoryContextValue {\n  activeStepId: string;\n  setActiveStepId: (id: string) => void;\n  steps: readonly StoryStepItem[];\n}\n\nconst ScrollStoryContext = createContext<ScrollStoryContextValue | null>(null);\n\nexport function useScrollStory() {\n  return useContext(ScrollStoryContext);\n}\n\nexport interface ScrollStorytellingProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  steps: readonly StoryStepItem[];\n  activeStepId?: string;\n  defaultStepId?: string;\n  onActiveStepChange?: (stepId: string) => void;\n  stageTitle?: string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function ScrollStorytelling({\n  steps,\n  activeStepId: controlledStepId,\n  defaultStepId,\n  onActiveStepChange,\n  stageTitle = 'Interactive narrative stage',\n  className,\n  ref,\n  ...rest\n}: ScrollStorytellingProps) {\n  const [uncontrolledStepId, setUncontrolledStepId] = useState<string>(\n    defaultStepId ?? steps[0]?.id ?? '',\n  );\n  const stepRefs = useRef<Map<string, HTMLButtonElement>>(new Map());\n\n  const activeStepId = controlledStepId ?? uncontrolledStepId;\n\n  const setActiveStepId = useCallback(\n    (id: string) => {\n      if (controlledStepId === undefined) setUncontrolledStepId(id);\n      onActiveStepChange?.(id);\n    },\n    [controlledStepId, onActiveStepChange],\n  );\n\n  useEffect(() => {\n    if (typeof IntersectionObserver === 'undefined' || steps.length === 0) return;\n\n    const observer = new IntersectionObserver(\n      (entries) => {\n        for (const entry of entries) {\n          if (entry.isIntersecting) {\n            const id = entry.target.getAttribute('data-story-step');\n            if (id) {\n              if (controlledStepId === undefined) setUncontrolledStepId(id);\n              onActiveStepChange?.(id);\n            }\n          }\n        }\n      },\n      { threshold: 0.55 },\n    );\n\n    for (const step of steps) {\n      const el = stepRefs.current.get(step.id);\n      if (el) observer.observe(el);\n    }\n\n    return () => observer.disconnect();\n  }, [controlledStepId, onActiveStepChange, steps]);\n\n  const activeStep = steps.find((s) => s.id === activeStepId) ?? steps[0];\n\n  const ctx = useMemo<ScrollStoryContextValue>(\n    () => ({ activeStepId, setActiveStepId, steps }),\n    [activeStepId, setActiveStepId, steps],\n  );\n\n  return (\n    <ScrollStoryContext.Provider value={ctx}>\n      <div ref={ref} className={cx('ts-scroll-story', className)} {...rest}>\n        <div className=\"ts-scroll-story-steps\" role=\"tablist\" aria-label={stageTitle}>\n          {steps.map((step, index) => {\n            const isActive = step.id === activeStep?.id;\n            return (\n              <button\n                key={step.id}\n                ref={(el) => {\n                  if (el) stepRefs.current.set(step.id, el);\n                  else stepRefs.current.delete(step.id);\n                }}\n                type=\"button\"\n                role=\"tab\"\n                aria-selected={isActive}\n                data-story-step={step.id}\n                data-active={isActive ? 'true' : undefined}\n                className={cx('ts-story-step', isActive && 'ts-story-step--active')}\n                onClick={() => setActiveStepId(step.id)}\n              >\n                <span className=\"ts-story-step-index ts-numeric\">\n                  {String(index + 1).padStart(2, '0')}\n                </span>\n                <span className=\"ts-story-step-copy\">\n                  {step.eyebrow && <span className=\"ts-story-step-eyebrow\">{step.eyebrow}</span>}\n                  <span className=\"ts-story-step-title\">{step.title}</span>\n                  <span className=\"ts-story-step-desc\">{step.description}</span>\n                </span>\n              </button>\n            );\n          })}\n        </div>\n\n        <div className=\"ts-story-stage\" role=\"tabpanel\" aria-label={activeStep?.title}>\n          {activeStep?.stageContent}\n        </div>\n      </div>\n    </ScrollStoryContext.Provider>\n  );\n}\n",
+      "sha256": "3d628f14725210d6a66a3f81273d8036ea8ec0e81ba9804d59a12933dc6eba49",
+      "size": 4290,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "smooth"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "smooth",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add scroll-storytelling",
+    "Import from '@/components/ui/scroll-storytelling'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "e920a272320fd8e0c23d172a8fe5fca65e4154911642bb0579d12e539d8e72bd"
+}

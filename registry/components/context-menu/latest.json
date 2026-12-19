@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "context-menu",
+  "name": "ContextMenu",
+  "description": "Pointer-positioned right-click and Shift+F10 context menu.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "menu"
+  ],
+  "exports": [
+    "ContextMenu",
+    "ContextMenuTrigger",
+    "ContextMenuContent",
+    "ContextMenuItem",
+    "ContextMenuLabel",
+    "ContextMenuSeparator",
+    "ContextMenuShortcut"
+  ],
+  "files": [
+    {
+      "path": "components/context-menu/context-menu.tsx",
+      "target": "components/ui/context-menu.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type MouseEvent,\n  type ReactNode,\n  type Ref,\n  type RefObject,\n} from 'react';\nimport { useControllableState, useId } from '@tessera-ui/hooks';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport { DismissableLayer, FocusScope, Portal, Presence } from '@tessera-ui/primitives';\nimport { composeRefs, cx, isActivationKey, KEYS, wrapIndex } from '@tessera-ui/utils';\n\ninterface ContextMenuContextValue {\n  open: boolean;\n  setOpen: (open: boolean) => void;\n  point: { x: number; y: number };\n  setPoint: (point: { x: number; y: number }) => void;\n  contentId: string;\n  triggerRef: RefObject<HTMLDivElement | null>;\n}\n\nconst ContextMenuContext = createContext<ContextMenuContextValue | null>(null);\n\nfunction useContextMenu(name: string) {\n  const ctx = useContext(ContextMenuContext);\n  if (!ctx) throw new Error(`${name} must be rendered inside <ContextMenu>`);\n  return ctx;\n}\n\nexport interface ContextMenuProps {\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  children: ReactNode;\n}\n\nexport function ContextMenu({\n  open: openProp,\n  defaultOpen = false,\n  onOpenChange,\n  children,\n}: ContextMenuProps) {\n  const [open, setOpen] = useControllableState({\n    prop: openProp,\n    defaultProp: defaultOpen,\n    onChange: onOpenChange,\n  });\n  const [point, setPoint] = useState({ x: 0, y: 0 });\n  const contentId = useId();\n  const triggerRef = useRef<HTMLDivElement | null>(null);\n\n  const ctx = useMemo<ContextMenuContextValue>(\n    () => ({ open, setOpen, point, setPoint, contentId, triggerRef }),\n    [open, setOpen, point, contentId],\n  );\n\n  return <ContextMenuContext.Provider value={ctx}>{children}</ContextMenuContext.Provider>;\n}\n\nexport function ContextMenuTrigger({\n  className,\n  onContextMenu,\n  onKeyDown,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  const ctx = useContextMenu('ContextMenuTrigger');\n\n  return (\n    <div\n      ref={composeRefs(ref, ctx.triggerRef)}\n      tabIndex={0}\n      aria-haspopup=\"menu\"\n      aria-expanded={ctx.open}\n      aria-controls={ctx.contentId}\n      className={cx('ts-context-menu-trigger', className)}\n      onContextMenu={(e: MouseEvent<HTMLDivElement>) => {\n        onContextMenu?.(e);\n        if (e.defaultPrevented) return;\n        e.preventDefault();\n        ctx.setPoint({\n          x: e.clientX + window.scrollX,\n          y: e.clientY + window.scrollY,\n        });\n        ctx.setOpen(true);\n      }}\n      onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {\n        onKeyDown?.(e);\n        if (e.defaultPrevented) return;\n        if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) {\n          e.preventDefault();\n          const rect = e.currentTarget.getBoundingClientRect();\n          ctx.setPoint({\n            x: rect.left + rect.width / 2 + window.scrollX,\n            y: rect.top + rect.height / 2 + window.scrollY,\n          });\n          ctx.setOpen(true);\n        }\n      }}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport function ContextMenuContent({\n  className,\n  style,\n  onKeyDown,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  const ctx = useContextMenu('ContextMenuContent');\n  const panelRef = useRef<HTMLDivElement | null>(null);\n  const motionCtx = useMotionConfig();\n  const resolved = motionCtx.resolvePreset('popoverOrigin');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  const close = useCallback(() => {\n    ctx.setOpen(false);\n  }, [ctx]);\n\n  useEffect(() => {\n    if (!ctx.open) return;\n    const raf = window.requestAnimationFrame(() => {\n      const first = panelRef.current?.querySelector<HTMLElement>(\n        '[role=\"menuitem\"]:not([aria-disabled=\"true\"])',\n      );\n      first?.focus();\n    });\n    return () => window.cancelAnimationFrame(raf);\n  }, [ctx.open]);\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    onKeyDown?.(event);\n    if (event.defaultPrevented) return;\n    const panel = panelRef.current;\n    if (!panel) return;\n    const items = Array.from(\n      panel.querySelectorAll<HTMLElement>('[role=\"menuitem\"]:not([aria-disabled=\"true\"])'),\n    );\n    const currentIdx = items.findIndex((el) => el === document.activeElement);\n\n    if (event.key === KEYS.ArrowDown) {\n      event.preventDefault();\n      items[wrapIndex(currentIdx + 1, items.length, true)]?.focus();\n    } else if (event.key === KEYS.ArrowUp) {\n      event.preventDefault();\n      items[wrapIndex((currentIdx === -1 ? 0 : currentIdx) - 1, items.length, true)]?.focus();\n    } else if (event.key === KEYS.Home) {\n      event.preventDefault();\n      items[0]?.focus();\n    } else if (event.key === KEYS.End) {\n      event.preventDefault();\n      items[items.length - 1]?.focus();\n    } else if (event.key === KEYS.Escape) {\n      event.preventDefault();\n      close();\n      ctx.triggerRef.current?.focus();\n    }\n  };\n\n  return (\n    <Presence present={ctx.open}>\n      {({ ref: presenceRef, dataState }) => (\n        <Portal>\n          <DismissableLayer onDismiss={close}>\n            <FocusScope trapped={false} restoreFocus finalFocusRef={ctx.triggerRef}>\n              <div\n                ref={composeRefs(ref, panelRef, presenceRef as Ref<HTMLDivElement>)}\n                id={ctx.contentId}\n                role=\"menu\"\n                data-state={dataState}\n                data-motion-preset={isStatic ? undefined : 'popoverOrigin'}\n                tabIndex={-1}\n                className={cx('ts-dropdown-content ts-context-menu-content', className)}\n                style={{\n                  position: 'absolute',\n                  top: 0,\n                  left: 0,\n                  transform: `translate3d(${Math.round(ctx.point.x)}px, ${Math.round(ctx.point.y)}px, 0)`,\n                  ...(isStatic ? undefined : toMotionCssVars(resolved)),\n                  ...style,\n                }}\n                onKeyDown={handleKeyDown}\n                {...rest}\n              >\n                {children}\n              </div>\n            </FocusScope>\n          </DismissableLayer>\n        </Portal>\n      )}\n    </Presence>\n  );\n}\n\nexport interface ContextMenuItemProps extends HTMLAttributes<HTMLDivElement> {\n  disabled?: boolean;\n  onSelect?: () => void;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function ContextMenuItem({\n  disabled = false,\n  onSelect,\n  onClick,\n  onKeyDown,\n  className,\n  children,\n  ref,\n  ...rest\n}: ContextMenuItemProps) {\n  const ctx = useContextMenu('ContextMenuItem');\n\n  const activate = () => {\n    if (disabled) return;\n    onSelect?.();\n    ctx.setOpen(false);\n  };\n\n  return (\n    <div\n      ref={ref}\n      role=\"menuitem\"\n      tabIndex={disabled ? undefined : -1}\n      aria-disabled={disabled || undefined}\n      data-disabled={disabled ? '' : undefined}\n      className={cx('ts-dropdown-item', disabled && 'ts-dropdown-item--disabled', className)}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented) activate();\n      }}\n      onKeyDown={(e) => {\n        onKeyDown?.(e);\n        if (!e.defaultPrevented && isActivationKey(e.key)) {\n          e.preventDefault();\n          activate();\n        }\n      }}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport function ContextMenuLabel({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <div ref={ref} className={cx('ts-dropdown-label', className)} {...rest} />;\n}\n\nexport function ContextMenuSeparator({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div\n      ref={ref}\n      role=\"separator\"\n      aria-orientation=\"horizontal\"\n      className={cx('ts-dropdown-separator', className)}\n      {...rest}\n    />\n  );\n}\n\nexport function ContextMenuShortcut({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLSpanElement> & { ref?: Ref<HTMLSpanElement> }) {\n  return <span ref={ref} className={cx('ts-menu-shortcut', className)} {...rest} />;\n}\n",
+      "sha256": "ba3f6d997f4d3b4ce851490fc2ca7cc54bd1f92371c65835f99f194e0fd3792b",
+      "size": 8198,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "hooks",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add context-menu",
+    "Import from '@/components/ui/context-menu'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "cd488e127f365d53d1add87c91653182f33e3893819587cf3e015b34448fde01"
+}

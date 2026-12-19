@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "input",
+  "name": "Input",
+  "description": "Single-line text control with underline/filled/outline variants, addons, clear action, and error wiring.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "text",
+    "field"
+  ],
+  "exports": [
+    "Input",
+    "InputProps"
+  ],
+  "files": [
+    {
+      "path": "components/input/input.tsx",
+      "target": "components/ui/input.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useRef,\n  useState,\n  type ChangeEvent,\n  type InputHTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { CloseIcon } from '@tessera-ui/icons';\nimport { composeRefs, cx } from '@tessera-ui/utils';\nimport { Spinner } from '../feedback/Spinner.tsx';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {\n  variant?: 'outline' | 'filled' | 'ghost' | 'underline';\n  size?: 'sm' | 'md' | 'lg';\n  invalid?: boolean;\n  loading?: boolean;\n  leadingAddon?: ReactNode;\n  trailingAddon?: ReactNode;\n  clearable?: boolean;\n  onClear?: () => void;\n  ref?: Ref<HTMLInputElement>;\n}\n\nexport function Input({\n  variant = 'outline',\n  size = 'md',\n  invalid,\n  loading = false,\n  disabled,\n  readOnly,\n  required,\n  leadingAddon,\n  trailingAddon,\n  clearable = false,\n  onClear,\n  onChange,\n  id,\n  value,\n  defaultValue,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  ref,\n  ...rest\n}: InputProps) {\n  const field = useFormFieldContext();\n  const inputRef = useRef<HTMLInputElement | null>(null);\n  const [uncontrolledHasValue, setUncontrolledHasValue] = useState(() =>\n    Boolean(defaultValue !== undefined && String(defaultValue).length > 0),\n  );\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? false);\n  const isRequired = Boolean(required ?? field?.required ?? false);\n  const resolvedId = id ?? field?.id;\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n  const hasValue = value !== undefined ? String(value).length > 0 : uncontrolledHasValue;\n  const showClear = clearable && !isDisabled && !readOnly && hasValue;\n\n  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {\n    if (value === undefined) {\n      setUncontrolledHasValue(event.target.value.length > 0);\n    }\n    onChange?.(event);\n  };\n\n  const hasAddons = Boolean(leadingAddon || trailingAddon || loading || clearable);\n\n  if (!hasAddons) {\n    return (\n      <input\n        ref={composeRefs(ref, inputRef)}\n        id={resolvedId}\n        disabled={isDisabled}\n        readOnly={readOnly}\n        required={isRequired}\n        value={value}\n        defaultValue={defaultValue}\n        onChange={handleChange}\n        aria-invalid={isInvalid || undefined}\n        aria-describedby={describedBy}\n        aria-busy={loading || undefined}\n        data-invalid={isInvalid ? 'true' : undefined}\n        className={cx(\n          'ts-input',\n          `ts-input--${variant}`,\n          `ts-input--${size}`,\n          isInvalid && 'ts-input--invalid',\n          className,\n        )}\n        {...rest}\n      />\n    );\n  }\n\n  return (\n    <div\n      data-invalid={isInvalid ? 'true' : undefined}\n      data-disabled={isDisabled ? '' : undefined}\n      className={cx(\n        'ts-input-wrap',\n        `ts-input-wrap--${variant}`,\n        `ts-input-wrap--${size}`,\n        isInvalid && 'ts-input-wrap--invalid',\n        isDisabled && 'ts-input-wrap--disabled',\n        className,\n      )}\n    >\n      {leadingAddon && (\n        <span className=\"ts-input-addon ts-input-addon--leading\">{leadingAddon}</span>\n      )}\n      <input\n        ref={composeRefs(ref, inputRef)}\n        id={resolvedId}\n        disabled={isDisabled}\n        readOnly={readOnly}\n        required={isRequired}\n        value={value}\n        defaultValue={defaultValue}\n        onChange={handleChange}\n        aria-invalid={isInvalid || undefined}\n        aria-describedby={describedBy}\n        aria-busy={loading || undefined}\n        className=\"ts-input-inner\"\n        {...rest}\n      />\n      {loading && <Spinner size=\"xs\" tone=\"muted\" label=\"Loading input\" />}\n      {showClear && !loading && (\n        <button\n          type=\"button\"\n          aria-label=\"Clear input\"\n          className=\"ts-input-clear\"\n          onClick={() => {\n            if (value === undefined && inputRef.current) {\n              inputRef.current.value = '';\n              setUncontrolledHasValue(false);\n            }\n            onClear?.();\n            inputRef.current?.focus();\n          }}\n        >\n          <CloseIcon size={13} />\n        </button>\n      )}\n      {trailingAddon && (\n        <span className=\"ts-input-addon ts-input-addon--trailing\">{trailingAddon}</span>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "d1fd549529813edc53f60c6b33e167aba04fcd96e08be92437cd5b9f2f5324da",
+      "size": 4371,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "icons",
+    "spinner",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "description": "Input example",
+      "code": "import { Input } from '@/components/ui/input';\n\nexport function Example() {\n  return <Input placeholder=\"you@tessera-ui.dev\" clearable />;\n}",
+      "language": "tsx"
+    }
+  ],
+  "installInstructions": [
+    "npx tessera-ui add input",
+    "Import from '@/components/ui/input'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "c6a7881a43e8ef977051eb51b978cda3812be5fde0b79b4af31446ec589bbf3e"
+}

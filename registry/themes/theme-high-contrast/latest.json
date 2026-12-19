@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "theme-high-contrast",
+  "name": "High Contrast Theme",
+  "description": "Pure black/white luminance separation (>= 10:1), thickened 2px focus rings, and explicit borders.",
+  "category": "themes",
+  "type": "theme",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "high-contrast"
+  ],
+  "tags": [
+    "theme",
+    "light",
+    "a11y",
+    "wcag",
+    "high-contrast"
+  ],
+  "exports": [],
+  "files": [
+    {
+      "path": "themes/high-contrast/theme.css",
+      "target": "styles/themes/high-contrast.css",
+      "type": "style",
+      "content": "/* Tessera UI Theme CSS Configuration — High Contrast (2.0.0) */\n:root, [data-theme=\"high-contrast\"] {\n  --ts-density-scale: 1;\n  --ts-radius-control: var(--ts-radius-xs);\n  --ts-radius-surface: var(--ts-radius-sm);\n  --ts-border-width-control: 2px;\n  --ts-border-width-surface: 2px;\n  --ts-elevation-raised: var(--ts-shadow-none);\n  --ts-elevation-overlay: var(--ts-shadow-md);\n  --ts-backdrop-blur: 0px;\n  --ts-font-display: 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif;\n  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-bg-canvas: oklch(1 0 0);\n  --ts-bg-surface: oklch(1 0 0);\n  --ts-bg-elevated: oklch(1 0 0);\n  --ts-bg-muted: oklch(0.94 0 0);\n  --ts-bg-glass: oklch(0.99 0.004 255 / 0.76);\n  --ts-bg-overlay: oklch(0.14 0.015 260 / 0.56);\n  --ts-ink-primary: oklch(0 0 0);\n  --ts-ink-secondary: oklch(0.14 0 0);\n  --ts-ink-muted: oklch(0.26 0 0);\n  --ts-ink-on-accent: oklch(0.99 0.002 255);\n  --ts-border-subtle: oklch(0.28 0 0);\n  --ts-border-default: oklch(0.15 0 0);\n  --ts-border-strong: oklch(0.68 0.014 255);\n  --ts-border-glass: oklch(0.86 0.01 255 / 0.65);\n  --ts-input-bg: oklch(1 0 0);\n  --ts-input-border: oklch(0.84 0.01 255);\n  --ts-focus-ring: oklch(0 0 0);\n  --ts-accent-solid: oklch(0.35 0.21 258);\n  --ts-accent-hover: oklch(0.28 0.21 258);\n  --ts-accent-soft: oklch(0.94 0.035 258);\n  --ts-accent-ink: oklch(0.41 0.2 258);\n  --ts-secondary-solid: oklch(0.47 0.15 215);\n  --ts-secondary-hover: oklch(0.41 0.15 215);\n  --ts-secondary-soft: oklch(0.94 0.03 215);\n  --ts-secondary-ink: oklch(0.38 0.14 215);\n  --ts-danger-solid: oklch(0.51 0.22 24);\n  --ts-danger-soft: oklch(0.95 0.03 24);\n  --ts-danger-ink: oklch(0.41 0.2 24);\n  --ts-success-solid: oklch(0.51 0.17 155);\n  --ts-success-soft: oklch(0.95 0.03 155);\n  --ts-success-ink: oklch(0.37 0.15 155);\n  --ts-warning-solid: oklch(0.71 0.17 75);\n  --ts-warning-soft: oklch(0.96 0.04 75);\n  --ts-warning-ink: oklch(0.42 0.14 65);\n  --ts-info-solid: oklch(0.52 0.16 225);\n  --ts-info-soft: oklch(0.95 0.03 225);\n  --ts-info-ink: oklch(0.4 0.15 225);\n  --ts-chart-1: oklch(0.35 0.21 258);\n  --ts-chart-2: oklch(0.36 0.18 152);\n  --ts-chart-3: oklch(0.39 0.21 24);\n  --ts-chart-4: oklch(0.38 0.15 68);\n  --ts-chart-5: oklch(0.34 0.18 310);\n  --ts-highlight-inset: oklch(1 0 0 / 0.22);\n  --ts-motion-duration-scale: 0;\n  --ts-motion-duration-fast: 0ms;\n  --ts-motion-duration-base: 0ms;\n  --ts-motion-duration-slow: 0ms;\n  --ts-motion-duration-deliberate: 0ms;\n}\n\n:root[data-color-scheme=\"dark\"], .dark [data-theme=\"high-contrast\"], [data-theme=\"high-contrast\"][data-color-scheme=\"dark\"] {\n  --ts-radius-control: var(--ts-radius-xs);\n  --ts-radius-surface: var(--ts-radius-sm);\n  --ts-border-width-control: 2px;\n  --ts-border-width-surface: 2px;\n  --ts-elevation-raised: var(--ts-shadow-none);\n  --ts-elevation-overlay: var(--ts-shadow-md);\n  --ts-backdrop-blur: 0px;\n  --ts-font-display: 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif;\n  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-bg-canvas: oklch(0 0 0);\n  --ts-bg-surface: oklch(0.06 0 0);\n  --ts-bg-elevated: oklch(0.1 0 0);\n  --ts-bg-muted: oklch(0.14 0 0);\n  --ts-bg-glass: oklch(0.2 0.018 262 / 0.72);\n  --ts-bg-overlay: oklch(0.08 0.01 262 / 0.74);\n  --ts-ink-primary: oklch(1 0 0);\n  --ts-ink-secondary: oklch(0.92 0 0);\n  --ts-ink-muted: oklch(0.82 0 0);\n  --ts-ink-on-accent: oklch(0 0 0);\n  --ts-border-subtle: oklch(0.72 0 0);\n  --ts-border-default: oklch(0.9 0 0);\n  --ts-border-strong: oklch(0.46 0.018 262);\n  --ts-border-glass: oklch(0.42 0.018 262 / 0.45);\n  --ts-input-bg: oklch(0.16 0.013 262);\n  --ts-input-border: oklch(0.34 0.016 262);\n  --ts-focus-ring: oklch(1 0 0);\n  --ts-accent-solid: oklch(0.76 0.18 258);\n  --ts-accent-hover: oklch(0.84 0.18 258);\n  --ts-accent-soft: oklch(0.27 0.06 258);\n  --ts-accent-ink: oklch(0.78 0.16 258);\n  --ts-secondary-solid: oklch(0.58 0.15 215);\n  --ts-secondary-hover: oklch(0.64 0.15 215);\n  --ts-secondary-soft: oklch(0.26 0.05 215);\n  --ts-secondary-ink: oklch(0.8 0.13 215);\n  --ts-danger-solid: oklch(0.56 0.21 24);\n  --ts-danger-soft: oklch(0.27 0.07 24);\n  --ts-danger-ink: oklch(0.8 0.15 24);\n  --ts-success-solid: oklch(0.61 0.17 155);\n  --ts-success-soft: oklch(0.26 0.05 155);\n  --ts-success-ink: oklch(0.78 0.14 155);\n  --ts-warning-solid: oklch(0.76 0.16 75);\n  --ts-warning-soft: oklch(0.28 0.06 75);\n  --ts-warning-ink: oklch(0.84 0.14 75);\n  --ts-info-solid: oklch(0.62 0.15 225);\n  --ts-info-soft: oklch(0.26 0.05 225);\n  --ts-info-ink: oklch(0.8 0.13 225);\n  --ts-chart-1: oklch(0.35 0.21 258);\n  --ts-chart-2: oklch(0.36 0.18 152);\n  --ts-chart-3: oklch(0.39 0.21 24);\n  --ts-chart-4: oklch(0.38 0.15 68);\n  --ts-chart-5: oklch(0.34 0.18 310);\n  --ts-highlight-inset: oklch(1 0 0 / 0.1);\n  --ts-motion-duration-scale: 0;\n  --ts-motion-duration-fast: 0ms;\n  --ts-motion-duration-base: 0ms;\n  --ts-motion-duration-slow: 0ms;\n  --ts-motion-duration-deliberate: 0ms;\n}",
+      "sha256": "fdfa766244e805361fc851bcade52477cb4fb0ed428399cbc6de54c3eec6648d",
+      "size": 5008,
+      "executable": false
+    },
+    {
+      "path": "themes/high-contrast/theme.json",
+      "target": "styles/themes/high-contrast.json",
+      "type": "theme",
+      "content": "{\n  \"id\": \"high-contrast\",\n  \"label\": \"High Contrast\",\n  \"direction\": \"Accessibility High-Contrast\",\n  \"description\": \"Pure black/white luminance separation (>= 10:1), thickened 2px focus rings, and explicit borders.\",\n  \"defaultColorScheme\": \"light\",\n  \"config\": {\n    \"radiusControl\": \"var(--ts-radius-xs)\",\n    \"radiusSurface\": \"var(--ts-radius-sm)\",\n    \"borderWidth\": \"2px\",\n    \"elevationRaised\": \"var(--ts-shadow-none)\",\n    \"elevationOverlay\": \"var(--ts-shadow-md)\",\n    \"backdropBlur\": \"0px\",\n    \"fontDisplay\": \"'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif\",\n    \"fontSans\": \"'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"density\": \"comfortable\"\n  },\n  \"lightOverrides\": {\n    \"bg-canvas\": \"oklch(1 0 0)\",\n    \"bg-surface\": \"oklch(1 0 0)\",\n    \"bg-elevated\": \"oklch(1 0 0)\",\n    \"bg-muted\": \"oklch(0.94 0 0)\",\n    \"ink-primary\": \"oklch(0 0 0)\",\n    \"ink-secondary\": \"oklch(0.14 0 0)\",\n    \"ink-muted\": \"oklch(0.26 0 0)\",\n    \"border-subtle\": \"oklch(0.28 0 0)\",\n    \"border-default\": \"oklch(0.15 0 0)\",\n    \"accent-solid\": \"oklch(0.35 0.21 258)\",\n    \"accent-hover\": \"oklch(0.28 0.21 258)\",\n    \"focus-ring\": \"oklch(0 0 0)\"\n  },\n  \"darkOverrides\": {\n    \"bg-canvas\": \"oklch(0 0 0)\",\n    \"bg-surface\": \"oklch(0.06 0 0)\",\n    \"bg-elevated\": \"oklch(0.1 0 0)\",\n    \"bg-muted\": \"oklch(0.14 0 0)\",\n    \"ink-primary\": \"oklch(1 0 0)\",\n    \"ink-secondary\": \"oklch(0.92 0 0)\",\n    \"ink-muted\": \"oklch(0.82 0 0)\",\n    \"border-subtle\": \"oklch(0.72 0 0)\",\n    \"border-default\": \"oklch(0.9 0 0)\",\n    \"accent-solid\": \"oklch(0.76 0.18 258)\",\n    \"accent-hover\": \"oklch(0.84 0.18 258)\",\n    \"ink-on-accent\": \"oklch(0 0 0)\",\n    \"focus-ring\": \"oklch(1 0 0)\"\n  },\n  \"version\": \"2.0.0\",\n  \"builtIn\": true,\n  \"tags\": [\n    \"a11y\",\n    \"wcag\",\n    \"high-contrast\"\n  ],\n  \"chartPalette\": [\n    \"oklch(0.35 0.21 258)\",\n    \"oklch(0.36 0.18 152)\",\n    \"oklch(0.39 0.21 24)\",\n    \"oklch(0.38 0.15 68)\",\n    \"oklch(0.34 0.18 310)\"\n  ],\n  \"motion\": {\n    \"intensity\": \"subtle\",\n    \"preset\": \"instant\",\n    \"durationScale\": 0,\n    \"reducedMotion\": \"always\"\n  }\n}\n",
+      "sha256": "c5a59ad229c37f5adfde1b1c638cdbff50352eb05ac50bf25667b8f61c1fc6e9",
+      "size": 2098,
+      "executable": false
+    },
+    {
+      "path": "themes/high-contrast/theme.ts",
+      "target": "styles/themes/high-contrast.ts",
+      "type": "theme",
+      "content": "import type { ThemeDefinition } from '@tessera-ui/themes';\n\nexport const highContrastTheme: ThemeDefinition = {\n  \"id\": \"high-contrast\",\n  \"label\": \"High Contrast\",\n  \"direction\": \"Accessibility High-Contrast\",\n  \"description\": \"Pure black/white luminance separation (>= 10:1), thickened 2px focus rings, and explicit borders.\",\n  \"defaultColorScheme\": \"light\",\n  \"config\": {\n    \"radiusControl\": \"var(--ts-radius-xs)\",\n    \"radiusSurface\": \"var(--ts-radius-sm)\",\n    \"borderWidth\": \"2px\",\n    \"elevationRaised\": \"var(--ts-shadow-none)\",\n    \"elevationOverlay\": \"var(--ts-shadow-md)\",\n    \"backdropBlur\": \"0px\",\n    \"fontDisplay\": \"'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif\",\n    \"fontSans\": \"'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"density\": \"comfortable\"\n  },\n  \"lightOverrides\": {\n    \"bg-canvas\": \"oklch(1 0 0)\",\n    \"bg-surface\": \"oklch(1 0 0)\",\n    \"bg-elevated\": \"oklch(1 0 0)\",\n    \"bg-muted\": \"oklch(0.94 0 0)\",\n    \"ink-primary\": \"oklch(0 0 0)\",\n    \"ink-secondary\": \"oklch(0.14 0 0)\",\n    \"ink-muted\": \"oklch(0.26 0 0)\",\n    \"border-subtle\": \"oklch(0.28 0 0)\",\n    \"border-default\": \"oklch(0.15 0 0)\",\n    \"accent-solid\": \"oklch(0.35 0.21 258)\",\n    \"accent-hover\": \"oklch(0.28 0.21 258)\",\n    \"focus-ring\": \"oklch(0 0 0)\"\n  },\n  \"darkOverrides\": {\n    \"bg-canvas\": \"oklch(0 0 0)\",\n    \"bg-surface\": \"oklch(0.06 0 0)\",\n    \"bg-elevated\": \"oklch(0.1 0 0)\",\n    \"bg-muted\": \"oklch(0.14 0 0)\",\n    \"ink-primary\": \"oklch(1 0 0)\",\n    \"ink-secondary\": \"oklch(0.92 0 0)\",\n    \"ink-muted\": \"oklch(0.82 0 0)\",\n    \"border-subtle\": \"oklch(0.72 0 0)\",\n    \"border-default\": \"oklch(0.9 0 0)\",\n    \"accent-solid\": \"oklch(0.76 0.18 258)\",\n    \"accent-hover\": \"oklch(0.84 0.18 258)\",\n    \"ink-on-accent\": \"oklch(0 0 0)\",\n    \"focus-ring\": \"oklch(1 0 0)\"\n  },\n  \"version\": \"2.0.0\",\n  \"builtIn\": true,\n  \"tags\": [\n    \"a11y\",\n    \"wcag\",\n    \"high-contrast\"\n  ],\n  \"chartPalette\": [\n    \"oklch(0.35 0.21 258)\",\n    \"oklch(0.36 0.18 152)\",\n    \"oklch(0.39 0.21 24)\",\n    \"oklch(0.38 0.15 68)\",\n    \"oklch(0.34 0.18 310)\"\n  ],\n  \"motion\": {\n    \"intensity\": \"subtle\",\n    \"preset\": \"instant\",\n    \"durationScale\": 0,\n    \"reducedMotion\": \"always\"\n  }\n};\n",
+      "sha256": "e1a923775a3d317dde0f067994d2dd93368d6b66e22d0a457b71e479977096d5",
+      "size": 2209,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/themes/high-contrast.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-canvas",
+    "--ts-accent-solid"
+  ],
+  "requiredThemes": [
+    "high-contrast"
+  ],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [
+    {
+      "title": "Activate Theme",
+      "description": "Apply High Contrast in HTML or CSS",
+      "code": "<html data-theme=\"high-contrast\" data-color-scheme=\"light\">",
+      "language": "tsx"
+    }
+  ],
+  "installInstructions": [
+    "npx tessera-ui add theme-high-contrast",
+    "Set data-theme=\"high-contrast\" on document.documentElement or TesseraProvider"
+  ],
+  "accessibilityNotes": [
+    "Validated against WCAG AA/AAA foreground-background token pairings."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "ef981cf720af2f9a1bbf9d53d87d6f5a34a2fa6f37cd1e2570ff7f6ad6c92d37"
+}

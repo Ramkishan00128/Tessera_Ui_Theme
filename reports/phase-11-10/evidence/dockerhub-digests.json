@@ -1,0 +1,41 @@
+{
+  "queriedAt": "2026-12-19T07:31:19.166Z",
+  "results": [
+    {
+      "repo": "nginxinc/nginx-unprivileged",
+      "tag": "1.27-alpine",
+      "status": 200,
+      "lastUpdated": "2025-06-23T04:00:48.991508Z",
+      "manifestDigest": "sha256:65e3e85dbaed8ba248841d9d58a899b6197106c23cb0ff1a132b7bfe0547e4c0",
+      "amd64Digest": "sha256:28d91bdce70ad09025ea901458fdd149259d8e05982ade79d4ef2c0d9470eb48",
+      "amd64SizeBytes": 20963272
+    },
+    {
+      "repo": "library/node",
+      "tag": "22-alpine",
+      "status": 200,
+      "lastUpdated": "2026-12-16T08:38:22.712454Z",
+      "manifestDigest": "sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400",
+      "amd64Digest": "sha256:b68355f52e69a1401b0dfa53f8655f4fe906cf92729e6a5a4b25966de109c975",
+      "amd64SizeBytes": 61542661
+    },
+    {
+      "repo": "oven/bun",
+      "tag": "1.4.5-alpine",
+      "status": 200,
+      "lastUpdated": "2026-11-19T08:49:46.49165Z",
+      "manifestDigest": "sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b",
+      "amd64Digest": "sha256:0a00c7befef11ec66adbc46655c64274108124546e32b5be8e571270d8c8ba31",
+      "amd64SizeBytes": 57318689
+    },
+    {
+      "repo": "oven/bun",
+      "tag": "1-alpine",
+      "status": 200,
+      "lastUpdated": "2026-12-18T22:07:23.115547Z",
+      "manifestDigest": "sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645",
+      "amd64Digest": "sha256:bea4cd5490fe87a19d533a163a6aa58f94c99c62362df050bed12b6503e1e4d1",
+      "amd64SizeBytes": 82011240
+    }
+  ]
+}

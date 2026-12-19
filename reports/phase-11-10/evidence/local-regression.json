@@ -1,0 +1,74 @@
+[
+  {
+    "name": "typecheck",
+    "cmd": "npm run typecheck",
+    "exitCode": 0,
+    "durationMs": 999
+  },
+  {
+    "name": "typecheck:tests",
+    "cmd": "npm run typecheck:tests",
+    "exitCode": 0,
+    "durationMs": 12283
+  },
+  {
+    "name": "lint",
+    "cmd": "npm run lint",
+    "exitCode": 0,
+    "durationMs": 5218
+  },
+  {
+    "name": "lint:code",
+    "cmd": "npm run lint:code",
+    "exitCode": 0,
+    "durationMs": 37383
+  },
+  {
+    "name": "build:all",
+    "cmd": "npm run build:all",
+    "exitCode": 0,
+    "durationMs": 699
+  },
+  {
+    "name": "build",
+    "cmd": "npm run build",
+    "exitCode": 0,
+    "durationMs": 6574
+  },
+  {
+    "name": "publint",
+    "cmd": "npm run publint",
+    "exitCode": 0,
+    "durationMs": 650
+  },
+  {
+    "name": "check:versions",
+    "cmd": "npm run check:versions",
+    "exitCode": 0,
+    "durationMs": 512
+  },
+  {
+    "name": "check:bundles",
+    "cmd": "npm run check:bundles",
+    "exitCode": 0,
+    "durationMs": 608
+  },
+  {
+    "name": "check:tarballs",
+    "cmd": "npm run check:tarballs",
+    "exitCode": 0,
+    "durationMs": 21495
+  },
+  {
+    "name": "release:dry-run",
+    "cmd": "npm run release:dry-run",
+    "exitCode": 0,
+    "durationMs": 21180
+  },
+  {
+    "name": "bun-audit",
+    "cmd": "bun audit",
+    "exitCode": 0,
+    "durationMs": 171
+  }
+]

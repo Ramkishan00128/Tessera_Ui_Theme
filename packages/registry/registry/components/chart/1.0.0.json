@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "chart",
+  "name": "Chart",
+  "description": "Unified token-driven chart container with optional external adapter.",
+  "category": "data-visualization",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "chart",
+    "visualization"
+  ],
+  "exports": [
+    "Chart"
+  ],
+  "files": [
+    {
+      "path": "components/chart/chart.tsx",
+      "target": "components/ui/chart.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport type { ReactNode } from 'react';\nimport { AreaChart, type AreaChartProps } from './AreaChart.tsx';\nimport { BarChart, type BarChartProps } from './BarChart.tsx';\nimport type { ChartDatum, ChartSeries } from './ChartPrimitive.tsx';\nimport { LineChart, type LineChartProps } from './LineChart.tsx';\nimport { DonutChart, PieChart, type PieChartSlice } from './PieChart.tsx';\n\nexport type ChartKind = 'line' | 'area' | 'bar' | 'pie' | 'donut';\n\nexport interface ChartExternalAdapterContext {\n  type: ChartKind;\n  data: readonly ChartDatum[] | readonly PieChartSlice[];\n  series?: readonly ChartSeries[];\n  categoryKey?: string;\n}\n\nexport type ChartProps = (\n  | ({ type: 'line' } & LineChartProps)\n  | ({ type: 'area' } & AreaChartProps)\n  | ({ type: 'bar' } & BarChartProps)\n  | ({ type: 'pie' | 'donut' } & {\n      title?: ReactNode;\n      description?: ReactNode;\n      data: readonly PieChartSlice[];\n      size?: number;\n      innerRadiusRatio?: number;\n      centerLabel?: ReactNode;\n      centerValue?: ReactNode;\n      showLegend?: boolean;\n      showTableToggle?: boolean;\n      loading?: boolean;\n      error?: string;\n      onRetry?: () => void;\n      formatValue?: (val: number) => string;\n      className?: string;\n    })\n) & {\n  renderExternal?: (context: ChartExternalAdapterContext) => ReactNode;\n};\n\nexport function Chart({ renderExternal, ...props }: ChartProps) {\n  if (renderExternal) {\n    return (\n      <>\n        {renderExternal({\n          type: props.type,\n          data: props.data,\n          series: 'series' in props ? props.series : undefined,\n          categoryKey: 'categoryKey' in props ? props.categoryKey : undefined,\n        })}\n      </>\n    );\n  }\n\n  switch (props.type) {\n    case 'line': {\n      const { type: _t, ...rest } = props;\n      return <LineChart {...rest} />;\n    }\n    case 'area': {\n      const { type: _t, ...rest } = props;\n      return <AreaChart {...rest} />;\n    }\n    case 'bar': {\n      const { type: _t, ...rest } = props;\n      return <BarChart {...rest} />;\n    }\n    case 'pie': {\n      const { type: _t, ...rest } = props;\n      return <PieChart {...rest} />;\n    }\n    case 'donut': {\n      const { type: _t, ...rest } = props;\n      return <DonutChart {...rest} />;\n    }\n  }\n}\n",
+      "sha256": "11f7b718190d8c05f65bc219fd67ff8d60edff51e9be0761733173e37bd504c5",
+      "size": 2264,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "area-chart",
+    "bar-chart",
+    "chart-primitive",
+    "line-chart",
+    "pie-donut-chart",
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add chart",
+    "Import from '@/components/ui/chart'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "ca5f099a9fa499b7454246820fed400f702dcda7fedb570ab553c4a36148702d"
+}

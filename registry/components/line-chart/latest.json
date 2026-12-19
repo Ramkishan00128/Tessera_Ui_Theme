@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "line-chart",
+  "name": "LineChart",
+  "description": "Responsive multi-series SVG line chart with focusable data points and accessible table view.",
+  "category": "data-visualization",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "chart",
+    "line"
+  ],
+  "exports": [
+    "LineChart",
+    "LineChartProps"
+  ],
+  "files": [
+    {
+      "path": "components/line-chart/line-chart.tsx",
+      "target": "components/ui/line-chart.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useState, type ReactNode } from 'react';\nimport {\n  AccessibleChartTable,\n  ChartContainer,\n  DataTooltip,\n  InteractiveLegend,\n  resolveSeriesColor,\n  type ChartDatum,\n  type ChartSeries,\n} from './ChartPrimitive.tsx';\n\nexport interface LineChartProps {\n  title?: ReactNode;\n  description?: ReactNode;\n  data: readonly ChartDatum[];\n  categoryKey: string;\n  categoryLabel?: string;\n  series: readonly ChartSeries[];\n  height?: number;\n  smooth?: boolean;\n  showDots?: boolean;\n  showLegend?: boolean;\n  showTableToggle?: boolean;\n  loading?: boolean;\n  error?: string;\n  onRetry?: () => void;\n  formatValue?: (val: number) => string;\n  className?: string;\n}\n\nfunction buildSmoothPath(points: ReadonlyArray<{ x: number; y: number }>): string {\n  if (points.length === 0) return '';\n  if (points.length === 1) return `M ${points[0]!.x} ${points[0]!.y}`;\n  let d = `M ${points[0]!.x.toFixed(2)} ${points[0]!.y.toFixed(2)}`;\n  for (let i = 0; i < points.length - 1; i += 1) {\n    const p0 = points[i]!;\n    const p1 = points[i + 1]!;\n    const cx = (p0.x + p1.x) / 2;\n    d += ` C ${cx.toFixed(2)} ${p0.y.toFixed(2)}, ${cx.toFixed(2)} ${p1.y.toFixed(2)}, ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`;\n  }\n  return d;\n}\n\nexport function LineChart({\n  title,\n  description,\n  data,\n  categoryKey,\n  categoryLabel = 'Category',\n  series,\n  height = 260,\n  smooth = true,\n  showDots = true,\n  showLegend = true,\n  showTableToggle = true,\n  loading = false,\n  error,\n  onRetry,\n  formatValue = (v) => v.toLocaleString(),\n  className,\n}: LineChartProps) {\n  const [hiddenKeys, setHiddenKeys] = useState<string[]>([]);\n  const [activeIndex, setActiveIndex] = useState<number | null>(null);\n\n  const visibleSeries = series.filter((s) => !hiddenKeys.includes(s.key));\n\n  const toggleKey = (key: string) => {\n    setHiddenKeys((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));\n  };\n\n  let maxVal = 0;\n  for (const row of data) {\n    for (const s of visibleSeries) {\n      const val = Number(row[s.key] ?? 0);\n      if (val > maxVal) maxVal = val;\n    }\n  }\n  const safeMax = maxVal > 0 ? maxVal * 1.1 : 100;\n\n  const activeDatum = activeIndex !== null ? data[activeIndex] : undefined;\n\n  return (\n    <ChartContainer\n      title={title}\n      description={description}\n      loading={loading}\n      error={error}\n      onRetry={onRetry}\n      empty={data.length === 0}\n      showTableToggle={showTableToggle}\n      className={className}\n      accessibleTable={\n        <AccessibleChartTable\n          caption={typeof title === 'string' ? title : 'Line chart data table'}\n          categoryLabel={categoryLabel}\n          data={data}\n          categoryKey={categoryKey}\n          series={series}\n          formatValue={formatValue}\n        />\n      }\n      legend={\n        showLegend ? (\n          <InteractiveLegend\n            items={series.map((s, idx) => ({\n              key: s.key,\n              label: s.label,\n              color: resolveSeriesColor(idx, s.color),\n            }))}\n            hiddenKeys={hiddenKeys}\n            onToggleKey={toggleKey}\n          />\n        ) : undefined\n      }\n      tooltip={\n        activeDatum ? (\n          <DataTooltip\n            title={String(activeDatum[categoryKey] ?? '')}\n            items={visibleSeries.map((s) => {\n              const originalIdx = series.findIndex((o) => o.key === s.key);\n              return {\n                key: s.key,\n                label: s.label,\n                value: formatValue(Number(activeDatum[s.key] ?? 0)),\n                color: resolveSeriesColor(originalIdx, s.color),\n              };\n            })}\n          />\n        ) : undefined\n      }\n    >\n      {({ width }) => {\n        const w = Math.max(280, width);\n        const padLeft = 44;\n        const padRight = 18;\n        const padTop = 16;\n        const padBottom = 30;\n        const innerW = Math.max(80, w - padLeft - padRight);\n        const innerH = Math.max(80, height - padTop - padBottom);\n        const ticks = [0, 0.25, 0.5, 0.75, 1];\n\n        return (\n          <svg\n            role=\"group\"\n            aria-label={typeof title === 'string' ? title : 'Line chart'}\n            viewBox={`0 0 ${w} ${height}`}\n            className=\"ts-chart-svg\"\n          >\n            {ticks.map((t) => {\n              const y = padTop + innerH - t * innerH;\n              return (\n                <g key={t}>\n                  <line\n                    x1={padLeft}\n                    y1={y}\n                    x2={w - padRight}\n                    y2={y}\n                    className=\"ts-chart-gridline\"\n                  />\n                  <text\n                    x={padLeft - 8}\n                    y={y + 4}\n                    textAnchor=\"end\"\n                    className=\"ts-chart-axis-text ts-numeric\"\n                  >\n                    {formatValue(Math.round(safeMax * t))}\n                  </text>\n                </g>\n              );\n            })}\n\n            {data.map((row, idx) => {\n              const x =\n                data.length <= 1\n                  ? padLeft + innerW / 2\n                  : padLeft + (idx / (data.length - 1)) * innerW;\n              return (\n                <text\n                  key={`${String(row[categoryKey] ?? idx)}-${idx}`}\n                  x={x}\n                  y={height - 8}\n                  textAnchor=\"middle\"\n                  className=\"ts-chart-axis-text\"\n                >\n                  {String(row[categoryKey] ?? '')}\n                </text>\n              );\n            })}\n\n            {visibleSeries.map((s) => {\n              const originalIdx = series.findIndex((o) => o.key === s.key);\n              const color = resolveSeriesColor(originalIdx, s.color);\n              const points = data.map((row, idx) => {\n                const val = Number(row[s.key] ?? 0);\n                const x =\n                  data.length <= 1\n                    ? padLeft + innerW / 2\n                    : padLeft + (idx / (data.length - 1)) * innerW;\n                const y = padTop + innerH - (val / safeMax) * innerH;\n                return { x, y, val, label: String(row[categoryKey] ?? '') };\n              });\n              const pathD = smooth\n                ? buildSmoothPath(points)\n                : points\n                    .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`)\n                    .join(' ');\n\n              return (\n                <g key={s.key}>\n                  <path\n                    d={pathD}\n                    fill=\"none\"\n                    stroke={color}\n                    strokeWidth={2.25}\n                    strokeLinecap=\"round\"\n                    strokeLinejoin=\"round\"\n                  />\n                  {showDots &&\n                    points.map((pt, idx) => (\n                      <circle\n                        key={`${s.key}-${idx}`}\n                        cx={pt.x}\n                        cy={pt.y}\n                        r={activeIndex === idx ? 5 : 3.5}\n                        fill={color}\n                        tabIndex={0}\n                        role=\"button\"\n                        aria-label={`${s.label} for ${pt.label}: ${formatValue(pt.val)}`}\n                        className=\"ts-chart-point\"\n                        onFocus={() => setActiveIndex(idx)}\n                        onBlur={() => setActiveIndex(null)}\n                        onMouseEnter={() => setActiveIndex(idx)}\n                        onMouseLeave={() => setActiveIndex(null)}\n                      />\n                    ))}\n                </g>\n              );\n            })}\n          </svg>\n        );\n      }}\n    </ChartContainer>\n  );\n}\n",
+      "sha256": "6b525fef604b427dd486f5ce62a6a7b3308693e3fb72bd164aefe157b0d0cfa7",
+      "size": 7694,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "chart-primitive",
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add line-chart",
+    "Import from '@/components/ui/line-chart'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "5f9ba3fd025d2fd7d343450a4e9d8d4d7db56889344433c5b725cd2bd624e59c"
+}

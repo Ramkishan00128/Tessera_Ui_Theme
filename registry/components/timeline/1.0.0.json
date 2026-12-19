@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "timeline",
+  "name": "Timeline",
+  "description": "Semantic ordered event timeline in vertical, alternating, and horizontal layouts.",
+  "category": "advanced-interactions",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "timeline",
+    "activity"
+  ],
+  "exports": [
+    "Timeline",
+    "TimelineItem",
+    "TimelineMarker",
+    "TimelineTime",
+    "TimelineContent"
+  ],
+  "files": [
+    {
+      "path": "components/timeline/timeline.tsx",
+      "target": "components/ui/timeline.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useState,\n  type HTMLAttributes,\n  type OlHTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { ChevronDownIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\n\nexport type TimelineOrientation = 'vertical' | 'alternating' | 'horizontal';\nexport type TimelineTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger';\n\nexport interface TimelineProps extends OlHTMLAttributes<HTMLOListElement> {\n  orientation?: TimelineOrientation;\n  ref?: Ref<HTMLOListElement>;\n  children: ReactNode;\n}\n\nexport function Timeline({\n  orientation = 'vertical',\n  className,\n  children,\n  ref,\n  ...rest\n}: TimelineProps) {\n  return (\n    <ol\n      ref={ref}\n      data-orientation={orientation}\n      className={cx('ts-timeline', `ts-timeline--${orientation}`, className)}\n      {...rest}\n    >\n      {children}\n    </ol>\n  );\n}\n\nexport interface TimelineItemProps extends HTMLAttributes<HTMLLIElement> {\n  tone?: TimelineTone;\n  side?: 'left' | 'right';\n  ref?: Ref<HTMLLIElement>;\n  children: ReactNode;\n}\n\nexport function TimelineItem({\n  tone = 'neutral',\n  side,\n  className,\n  children,\n  ref,\n  ...rest\n}: TimelineItemProps) {\n  return (\n    <li\n      ref={ref}\n      data-tone={tone}\n      className={cx(\n        'ts-timeline-item',\n        `ts-timeline-item--${tone}`,\n        side && `ts-timeline-item--${side}`,\n        className,\n      )}\n      {...rest}\n    >\n      {children}\n    </li>\n  );\n}\n\nexport function TimelineMarker({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {\n  return (\n    <div className={cx('ts-timeline-marker', className)} aria-hidden=\"true\" {...rest}>\n      {children ?? <span className=\"ts-timeline-dot\" />}\n    </div>\n  );\n}\n\nexport function TimelineTime({\n  className,\n  children,\n  ...rest\n}: HTMLAttributes<HTMLTimeElement> & { dateTime?: string }) {\n  return (\n    <time className={cx('ts-timeline-time ts-numeric', className)} {...rest}>\n      {children}\n    </time>\n  );\n}\n\nexport interface TimelineContentProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {\n  title: ReactNode;\n  description?: ReactNode;\n  details?: ReactNode;\n  defaultExpanded?: boolean;\n  meta?: ReactNode;\n}\n\nexport function TimelineContent({\n  title,\n  description,\n  details,\n  defaultExpanded = false,\n  meta,\n  className,\n  children,\n  ...rest\n}: TimelineContentProps) {\n  const [expanded, setExpanded] = useState(defaultExpanded);\n\n  return (\n    <div className={cx('ts-timeline-content', className)} {...rest}>\n      <div className=\"ts-timeline-head\">\n        <div className=\"ts-timeline-title\">{title}</div>\n        {meta && <div className=\"ts-timeline-meta\">{meta}</div>}\n      </div>\n      {description && <p className=\"ts-timeline-desc\">{description}</p>}\n      {children}\n      {details && (\n        <div className=\"ts-timeline-details-wrap\">\n          <button\n            type=\"button\"\n            aria-expanded={expanded}\n            className=\"ts-timeline-expand-btn\"\n            onClick={() => setExpanded((prev) => !prev)}\n          >\n            <span>{expanded ? 'Hide details' : 'View details'}</span>\n            <ChevronDownIcon\n              size={13}\n              className={cx('ts-timeline-chevron', expanded && 'ts-timeline-chevron--open')}\n            />\n          </button>\n          {expanded && <div className=\"ts-timeline-details\">{details}</div>}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "77e77087215da04ea432f73e417d63c94cc8adcb08f412af4b850b6bedb15b79",
+      "size": 3413,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add timeline",
+    "Import from '@/components/ui/timeline'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "30c9aef474c4a9307b1620c8d535e8ca5f0745d8bc066f8565fbb3c8ba888ef9"
+}

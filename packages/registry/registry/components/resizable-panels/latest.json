@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "resizable-panels",
+  "name": "ResizablePanels",
+  "description": "Pointer-draggable and keyboard-resizable split panes.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "split"
+  ],
+  "exports": [
+    "ResizablePanelGroup",
+    "ResizablePanel",
+    "ResizableHandle"
+  ],
+  "files": [
+    {
+      "path": "components/resizable-panels/resizable-panels.tsx",
+      "target": "components/ui/resizable-panels.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  Children,\n  cloneElement,\n  createContext,\n  isValidElement,\n  useCallback,\n  useContext,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type PointerEvent,\n  type ReactElement,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { cx, isBrowser, KEYS } from '@tessera-ui/utils';\n\ninterface ResizableContextValue {\n  direction: 'horizontal' | 'vertical';\n  sizes: number[];\n  startDrag: (handleIndex: number, clientPos: number) => void;\n  stepResize: (handleIndex: number, delta: number) => void;\n  setToEdge: (handleIndex: number, edge: 'start' | 'end') => void;\n  minSizes: number[];\n  maxSizes: number[];\n}\n\nconst ResizableContext = createContext<ResizableContextValue | null>(null);\n\nexport interface ResizablePanelGroupProps extends HTMLAttributes<HTMLDivElement> {\n  direction?: 'horizontal' | 'vertical';\n  defaultSizes?: number[];\n  onSizesChange?: (sizes: number[]) => void;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport interface ResizablePanelProps extends HTMLAttributes<HTMLDivElement> {\n  defaultSize?: number;\n  minSize?: number;\n  maxSize?: number;\n  /** Internal index injected by ResizablePanelGroup */\n  panelIndex?: number;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport interface ResizableHandleProps extends HTMLAttributes<HTMLDivElement> {\n  withHandle?: boolean;\n  /** Internal handle index injected by ResizablePanelGroup */\n  handleIndex?: number;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function ResizablePanelGroup({\n  direction = 'horizontal',\n  defaultSizes,\n  onSizesChange,\n  className,\n  children,\n  ref,\n  ...rest\n}: ResizablePanelGroupProps) {\n  const containerRef = useRef<HTMLDivElement | null>(null);\n  const childArray = Children.toArray(children);\n\n  const panelsMeta: Array<{ defaultSize?: number; minSize: number; maxSize: number }> = [];\n  for (const child of childArray) {\n    if (isValidElement<ResizablePanelProps>(child) && child.type === ResizablePanel) {\n      panelsMeta.push({\n        defaultSize: child.props.defaultSize,\n        minSize: child.props.minSize ?? 15,\n        maxSize: child.props.maxSize ?? 85,\n      });\n    }\n  }\n\n  const panelCount = Math.max(1, panelsMeta.length);\n  const initialSizes = (() => {\n    if (defaultSizes && defaultSizes.length === panelCount) return defaultSizes;\n    const explicit = panelsMeta.map((p) => p.defaultSize);\n    if (explicit.every((s): s is number => typeof s === 'number')) {\n      const sum = explicit.reduce((acc, s) => acc + s, 0) || 100;\n      return explicit.map((s) => (s / sum) * 100);\n    }\n    const even = 100 / panelCount;\n    return Array.from({ length: panelCount }, () => even);\n  })();\n\n  const [sizes, setSizes] = useState<number[]>(initialSizes);\n  const sizesRef = useRef(sizes);\n  useEffect(() => {\n    sizesRef.current = sizes;\n  }, [sizes]);\n\n  const { minSizes, maxSizes } = useMemo(\n    () => ({\n      minSizes: panelsMeta.map((p) => p.minSize),\n      maxSizes: panelsMeta.map((p) => p.maxSize),\n    }),\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n    [childArray.length],\n  );\n\n  const applyDelta = useCallback(\n    (handleIdx: number, deltaPercent: number, baseSizes: number[]) => {\n      const leftIdx = handleIdx;\n      const rightIdx = handleIdx + 1;\n      if (leftIdx < 0 || rightIdx >= baseSizes.length) return baseSizes;\n\n      const pairTotal = baseSizes[leftIdx]! + baseSizes[rightIdx]!;\n      const leftMin = minSizes[leftIdx] ?? 15;\n      const leftMax = Math.min(maxSizes[leftIdx] ?? 85, pairTotal - (minSizes[rightIdx] ?? 15));\n      const nextLeft = Math.max(leftMin, Math.min(leftMax, baseSizes[leftIdx]! + deltaPercent));\n      const nextRight = pairTotal - nextLeft;\n\n      const updated = baseSizes.slice();\n      updated[leftIdx] = Number(nextLeft.toFixed(2));\n      updated[rightIdx] = Number(nextRight.toFixed(2));\n      return updated;\n    },\n    [maxSizes, minSizes],\n  );\n\n  const dragCleanupRef = useRef<(() => void) | null>(null);\n  useEffect(() => {\n    return () => {\n      dragCleanupRef.current?.();\n      dragCleanupRef.current = null;\n    };\n  }, []);\n\n  const startDrag = useCallback(\n    (handleIdx: number, startPos: number) => {\n      if (!isBrowser || !containerRef.current) return;\n      dragCleanupRef.current?.();\n\n      const rect = containerRef.current.getBoundingClientRect();\n      const totalPx = Math.max(100, direction === 'horizontal' ? rect.width : rect.height);\n      const startSizes = sizesRef.current.slice();\n\n      const onMove = (event: globalThis.PointerEvent) => {\n        const currentPos = direction === 'horizontal' ? event.clientX : event.clientY;\n        const deltaPct = ((currentPos - startPos) / totalPx) * 100;\n        const next = applyDelta(handleIdx, deltaPct, startSizes);\n        setSizes(next);\n        onSizesChange?.(next);\n      };\n\n      const cleanup = () => {\n        window.removeEventListener('pointermove', onMove);\n        window.removeEventListener('pointerup', cleanup);\n        window.removeEventListener('pointercancel', cleanup);\n        dragCleanupRef.current = null;\n      };\n\n      window.addEventListener('pointermove', onMove);\n      window.addEventListener('pointerup', cleanup);\n      window.addEventListener('pointercancel', cleanup);\n      dragCleanupRef.current = cleanup;\n    },\n    [applyDelta, direction, onSizesChange],\n  );\n\n  const stepResize = useCallback(\n    (handleIdx: number, delta: number) => {\n      setSizes((prev) => {\n        const next = applyDelta(handleIdx, delta, prev);\n        onSizesChange?.(next);\n        return next;\n      });\n    },\n    [applyDelta, onSizesChange],\n  );\n\n  const setToEdge = useCallback(\n    (handleIdx: number, edge: 'start' | 'end') => {\n      setSizes((prev) => {\n        const next = applyDelta(handleIdx, edge === 'start' ? -100 : 100, prev);\n        onSizesChange?.(next);\n        return next;\n      });\n    },\n    [applyDelta, onSizesChange],\n  );\n\n  const enhancedChildren = childArray.map((child, idx) => {\n    if (!isValidElement(child)) return child;\n    if (child.type === ResizablePanel) {\n      const pIdx = childArray\n        .slice(0, idx)\n        .filter((c) => isValidElement(c) && c.type === ResizablePanel).length;\n      return cloneElement(child as ReactElement<ResizablePanelProps>, {\n        panelIndex: pIdx,\n      });\n    }\n    if (child.type === ResizableHandle) {\n      const hIdx = childArray\n        .slice(0, idx)\n        .filter((c) => isValidElement(c) && c.type === ResizableHandle).length;\n      return cloneElement(child as ReactElement<ResizableHandleProps>, {\n        handleIndex: hIdx,\n      });\n    }\n    return child;\n  });\n\n  return (\n    <ResizableContext.Provider\n      value={{ direction, sizes, startDrag, stepResize, setToEdge, minSizes, maxSizes }}\n    >\n      <div\n        ref={(node) => {\n          containerRef.current = node;\n          if (typeof ref === 'function') ref(node);\n          else if (ref && typeof ref === 'object') {\n            (ref as { current: HTMLDivElement | null }).current = node;\n          }\n        }}\n        data-panel-group-direction={direction}\n        className={cx('ts-resizable-group', `ts-resizable-group--${direction}`, className)}\n        {...rest}\n      >\n        {enhancedChildren}\n      </div>\n    </ResizableContext.Provider>\n  );\n}\n\nexport function ResizablePanel({\n  panelIndex = 0,\n  defaultSize: _default,\n  minSize: _min,\n  maxSize: _max,\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: ResizablePanelProps) {\n  const ctx = useContext(ResizableContext);\n  const size = ctx?.sizes[panelIndex] ?? 50;\n\n  return (\n    <div\n      ref={ref}\n      className={cx('ts-resizable-panel', className)}\n      style={{\n        flex: `0 0 ${size}%`,\n        ...style,\n      }}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport function ResizableHandle({\n  withHandle = true,\n  handleIndex = 0,\n  className,\n  onPointerDown,\n  onKeyDown,\n  ref,\n  ...rest\n}: ResizableHandleProps) {\n  const ctx = useContext(ResizableContext);\n  const direction = ctx?.direction ?? 'horizontal';\n  const currentValue = Math.round(ctx?.sizes[handleIndex] ?? 50);\n  const minVal = ctx?.minSizes[handleIndex] ?? 15;\n  const maxVal = ctx?.maxSizes[handleIndex] ?? 85;\n\n  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {\n    onPointerDown?.(event);\n    if (event.defaultPrevented || !ctx) return;\n    event.preventDefault();\n    const pos = direction === 'horizontal' ? event.clientX : event.clientY;\n    ctx.startDrag(handleIndex, pos);\n  };\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    onKeyDown?.(event);\n    if (event.defaultPrevented || !ctx) return;\n    const step = event.shiftKey ? 10 : 4;\n    if (\n      (direction === 'horizontal' && event.key === KEYS.ArrowLeft) ||\n      (direction === 'vertical' && event.key === KEYS.ArrowUp)\n    ) {\n      event.preventDefault();\n      ctx.stepResize(handleIndex, -step);\n    } else if (\n      (direction === 'horizontal' && event.key === KEYS.ArrowRight) ||\n      (direction === 'vertical' && event.key === KEYS.ArrowDown)\n    ) {\n      event.preventDefault();\n      ctx.stepResize(handleIndex, step);\n    } else if (event.key === KEYS.Home) {\n      event.preventDefault();\n      ctx.setToEdge(handleIndex, 'start');\n    } else if (event.key === KEYS.End) {\n      event.preventDefault();\n      ctx.setToEdge(handleIndex, 'end');\n    }\n  };\n\n  return (\n    <div\n      ref={ref}\n      role=\"separator\"\n      tabIndex={0}\n      aria-orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'}\n      aria-label=\"Resize panels\"\n      aria-valuemin={minVal}\n      aria-valuemax={maxVal}\n      aria-valuenow={currentValue}\n      data-panel-resize-handle-direction={direction}\n      className={cx('ts-resizable-handle', `ts-resizable-handle--${direction}`, className)}\n      onPointerDown={handlePointerDown}\n      onKeyDown={handleKeyDown}\n      {...rest}\n    >\n      {withHandle && <span className=\"ts-resizable-grip\" aria-hidden=\"true\" />}\n    </div>\n  );\n}\n",
+      "sha256": "ebd67075307bdfff6a1a5d08d37316a365f421e93fc1ece7e60eaf07315e4e62",
+      "size": 10021,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add resizable-panels",
+    "Import from '@/components/ui/resizable-panels'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "4c70b02d3a019d99a34f9eb5edb632b11be24166984fb76b4fb0394dcb2631cf"
+}

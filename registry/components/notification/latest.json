@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "notification",
+  "name": "Notification",
+  "description": "Structured inbox notification cards and NotificationCenter feed.",
+  "category": "feedback",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "feedback",
+    "inbox"
+  ],
+  "exports": [
+    "Notification",
+    "NotificationCenter"
+  ],
+  "files": [
+    {
+      "path": "components/notification/notification.tsx",
+      "target": "components/ui/notification.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { CloseIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\n\nexport type NotificationTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';\n\nexport interface NotificationProps extends HTMLAttributes<HTMLDivElement> {\n  title: string;\n  description?: string;\n  timestamp?: string;\n  tone?: NotificationTone;\n  unread?: boolean;\n  avatar?: ReactNode;\n  action?: ReactNode;\n  onDismiss?: () => void;\n  onMarkRead?: () => void;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Notification({\n  title,\n  description,\n  timestamp,\n  tone = 'neutral',\n  unread = false,\n  avatar,\n  action,\n  onDismiss,\n  onMarkRead,\n  className,\n  ...rest\n}: NotificationProps) {\n  return (\n    <div\n      data-unread={unread ? 'true' : undefined}\n      className={cx(\n        'ts-notification',\n        `ts-notification--${tone}`,\n        unread && 'ts-notification--unread',\n        className,\n      )}\n      {...rest}\n    >\n      {avatar && <div className=\"ts-notification-media\">{avatar}</div>}\n      <div className=\"ts-notification-content\">\n        <div className=\"ts-notification-head\">\n          <span className=\"ts-notification-title\">{title}</span>\n          {timestamp && <span className=\"ts-notification-time ts-text--numeric\">{timestamp}</span>}\n        </div>\n        {description && <p className=\"ts-notification-desc\">{description}</p>}\n        {(action || (unread && onMarkRead)) && (\n          <div className=\"ts-notification-actions\">\n            {action}\n            {unread && onMarkRead && (\n              <button type=\"button\" className=\"ts-notification-link\" onClick={onMarkRead}>\n                Mark as read\n              </button>\n            )}\n          </div>\n        )}\n      </div>\n      {onDismiss && (\n        <button\n          type=\"button\"\n          aria-label={`Dismiss ${title}`}\n          className=\"ts-notification-dismiss\"\n          onClick={onDismiss}\n        >\n          <CloseIcon size={14} />\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport interface NotificationCenterProps extends HTMLAttributes<HTMLDivElement> {\n  title?: string;\n  emptyText?: string;\n  onMarkAllRead?: () => void;\n  ref?: Ref<HTMLDivElement>;\n  children?: ReactNode;\n}\n\nexport function NotificationCenter({\n  title = 'Notifications',\n  emptyText = 'All caught up. No pending notifications.',\n  onMarkAllRead,\n  className,\n  children,\n  ref,\n  ...rest\n}: NotificationCenterProps) {\n  const hasItems = Boolean(children && (!Array.isArray(children) || children.length > 0));\n\n  return (\n    <section\n      ref={ref}\n      aria-label={title}\n      className={cx('ts-notification-center', className)}\n      {...rest}\n    >\n      <header className=\"ts-notification-center-header\">\n        <span className=\"ts-notification-center-title\">{title}</span>\n        {onMarkAllRead && (\n          <button type=\"button\" className=\"ts-notification-link\" onClick={onMarkAllRead}>\n            Mark all read\n          </button>\n        )}\n      </header>\n      <div className=\"ts-notification-center-list\">\n        {hasItems ? children : <div className=\"ts-notification-empty\">{emptyText}</div>}\n      </div>\n    </section>\n  );\n}\n",
+      "sha256": "93465b05dc78fa062db00e804c38745552d193269e4058c70618b5546e68303f",
+      "size": 3230,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add notification",
+    "Import from '@/components/ui/notification'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "ea74ed7e2c516e757a49de377512dc6ed17261b852f2df87b312c2f17c3cc5cd"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "saas-dashboard",
+  "name": "SaaS Dashboard Kit",
+  "description": "Data table, command palette, metric cards, sidebar, and midnight theme.",
+  "items": [
+    "data-table",
+    "command-palette",
+    "metric-card",
+    "sidebar",
+    "theme-midnight"
+  ],
+  "theme": "midnight",
+  "motionMode": "motion-lazy"
+}

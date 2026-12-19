@@ -1,0 +1,17 @@
+node_modules
+dist
+build
+coverage
+.turbo
+.next
+pnpm-lock.yaml
+bun.lock
+*.tsbuildinfo
+next-env.d.ts
+*.md
+registry
+packages/registry/registry
+playwright-report
+test-results
+lighthouse-results
+reports/phase-11-7-external-execution/evidence/playwright-local/report

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "tessera-core",
+  "name": "Tessera Core Provider",
+  "description": "TesseraProvider, ThemeScope, useTesseraConfig, and dev warnings.",
+  "category": "core",
+  "type": "utility",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "core"
+  ],
+  "tags": [
+    "provider",
+    "theme",
+    "core"
+  ],
+  "exports": [
+    "TesseraProvider",
+    "ThemeScope",
+    "useTesseraConfig",
+    "warnInDev"
+  ],
+  "files": [
+    {
+      "path": "core/tessera-core.tsx",
+      "target": "lib/tessera-core.tsx",
+      "type": "utility",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useContext,\n  useMemo,\n  type CSSProperties,\n  type HTMLAttributes,\n  type ReactNode,\n} from 'react';\n\nexport const TESSERA_VERSION = '0.1.0';\n\nexport type Density = 'compact' | 'comfortable' | 'spacious';\nexport type ColorScheme = 'light' | 'dark' | 'system';\nexport type MotionMode = 'css' | 'physics' | 'none';\nexport type TextDirection = 'ltr' | 'rtl';\n\nexport interface ScopedComponentOverride {\n  background?: string;\n  foreground?: string;\n  border?: string;\n  radius?: string;\n  shadow?: string;\n  paddingX?: string;\n  paddingY?: string;\n  fontSize?: string;\n  fontWeight?: string;\n  hoverBackground?: string;\n  activeScale?: string;\n}\n\nexport interface TesseraConfig {\n  theme: string;\n  colorScheme: ColorScheme;\n  density: Density;\n  dir: TextDirection;\n  motionMode: MotionMode;\n}\n\nexport const DEFAULT_TESSERA_CONFIG: TesseraConfig = {\n  theme: 'minimal',\n  colorScheme: 'system',\n  density: 'comfortable',\n  dir: 'ltr',\n  motionMode: 'css',\n};\n\nconst TesseraConfigContext = createContext<TesseraConfig>(DEFAULT_TESSERA_CONFIG);\n\nconst COMPONENT_PROP_MAP: Record<keyof ScopedComponentOverride, string> = {\n  background: 'bg',\n  foreground: 'fg',\n  border: 'border',\n  radius: 'radius',\n  shadow: 'shadow',\n  paddingX: 'px',\n  paddingY: 'py',\n  fontSize: 'font-size',\n  fontWeight: 'font-weight',\n  hoverBackground: 'hover-bg',\n  activeScale: 'active-scale',\n};\n\nexport interface TesseraProviderProps\n  extends\n    Partial<TesseraConfig>,\n    Omit<HTMLAttributes<HTMLDivElement>, 'dir' | 'style' | 'className' | 'children'> {\n  tokens?: Record<string, string>;\n  componentOverrides?: Record<string, ScopedComponentOverride | undefined>;\n  className?: string;\n  style?: CSSProperties;\n  children: ReactNode;\n}\n\nexport function TesseraProvider({\n  children,\n  theme,\n  colorScheme,\n  density,\n  dir,\n  motionMode,\n  tokens,\n  componentOverrides,\n  className,\n  style,\n  ...rest\n}: TesseraProviderProps) {\n  const parent = useContext(TesseraConfigContext);\n\n  const value = useMemo<TesseraConfig>(\n    () => ({\n      theme: theme ?? parent.theme,\n      colorScheme: colorScheme ?? parent.colorScheme,\n      density: density ?? parent.density,\n      dir: dir ?? parent.dir,\n      motionMode: motionMode ?? parent.motionMode,\n    }),\n    [theme, colorScheme, density, dir, motionMode, parent],\n  );\n\n  const tokenStyle = useMemo<CSSProperties>(() => {\n    const vars: Record<string, string> = {};\n    if (tokens) {\n      for (const [k, v] of Object.entries(tokens)) {\n        vars[k.startsWith('--') ? k : `--ts-${k}`] = v;\n      }\n    }\n    if (componentOverrides) {\n      for (const [target, override] of Object.entries(componentOverrides)) {\n        if (!override) continue;\n        for (const [propKey, cssSuffix] of Object.entries(COMPONENT_PROP_MAP)) {\n          const val = override[propKey as keyof ScopedComponentOverride];\n          if (typeof val === 'string' && val.trim()) {\n            vars[`--ts-comp-${target}-${cssSuffix}`] = val.trim();\n          }\n        }\n      }\n    }\n    return {\n      ...(className || style ? {} : { display: 'contents' }),\n      ...vars,\n      ...style,\n    };\n  }, [tokens, componentOverrides, className, style]);\n\n  const resolvedScheme = value.colorScheme === 'system' ? undefined : value.colorScheme;\n\n  return (\n    <TesseraConfigContext.Provider value={value}>\n      <div\n        data-tessera-root=\"\"\n        data-theme={value.theme}\n        data-color-scheme={resolvedScheme}\n        data-density={value.density}\n        dir={value.dir}\n        className={\n          className\n            ? `${resolvedScheme === 'dark' ? 'dark ' : ''}${className}`\n            : resolvedScheme === 'dark'\n              ? 'dark'\n              : undefined\n        }\n        style={tokenStyle}\n        {...rest}\n      >\n        {children}\n      </div>\n    </TesseraConfigContext.Provider>\n  );\n}\n\nexport const ThemeScope = TesseraProvider;\n\nexport function useTesseraConfig(): TesseraConfig {\n  return useContext(TesseraConfigContext);\n}\n\nconst warnedMessages = new Set<string>();\n\nexport function warnInDev(scope: string, message: string): void {\n  const env = (globalThis as { process?: { env?: { NODE_ENV?: string } } }).process?.env;\n  if (env?.NODE_ENV === 'production') {\n    return;\n  }\n  const key = `${scope}:${message}`;\n  if (warnedMessages.has(key)) return;\n  warnedMessages.add(key);\n  console.warn(`[Tessera UI:${scope}] ${message}`);\n}\n",
+      "sha256": "8ac4fbbbdc17679e18a93253e8930be31f861107fba25edb26386c58921b5381",
+      "size": 4432,
+      "executable": false
+    }
+  ],
+  "dependencies": [],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [],
+  "requiredTokens": [],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [],
+  "accessibilityNotes": [],
+  "license": "Apache-2.0",
+  "checksum": "c61aa0fb830252b81af52405b08c126995a01bf86f9c86e4a74b61d2243c01ed"
+}

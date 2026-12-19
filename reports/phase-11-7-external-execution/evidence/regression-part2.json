@@ -1,0 +1,26 @@
+[
+  {
+    "name": "vitest",
+    "cmd": "npx vitest run --reporter=default --reporter=json --outputFile=reports/phase-11-7-external-execution/evidence/vitest-results.json",
+    "exitCode": 0,
+    "durationMs": 164364
+  },
+  {
+    "name": "check-tarballs",
+    "cmd": "npm run check:tarballs",
+    "exitCode": 0,
+    "durationMs": 18985
+  },
+  {
+    "name": "release-dry-run",
+    "cmd": "npm run release:dry-run",
+    "exitCode": 0,
+    "durationMs": 18527
+  },
+  {
+    "name": "bun-audit",
+    "cmd": "bun audit",
+    "exitCode": 0,
+    "durationMs": 143
+  }
+]

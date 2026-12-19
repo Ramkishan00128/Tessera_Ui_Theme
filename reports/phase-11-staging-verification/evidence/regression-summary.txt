@@ -1,0 +1,14 @@
+typecheck            | exit=0 | duration_ms=712 | cmd=npm run typecheck
+typecheck-tests      | exit=0 | duration_ms=9775 | cmd=npm run typecheck:tests
+lint-ts              | exit=0 | duration_ms=4706 | cmd=npm run lint
+lint-code            | exit=0 | duration_ms=33332 | cmd=npm run lint:code
+format-check         | exit=0 | duration_ms=12478 | cmd=npm run format:check
+build-all            | exit=0 | duration_ms=538 | cmd=npm run build:all
+build-root           | exit=0 | duration_ms=5712 | cmd=npm run build
+publint              | exit=0 | duration_ms=632 | cmd=npm run publint
+check-versions       | exit=0 | duration_ms=468 | cmd=npm run check:versions
+check-bundles        | exit=0 | duration_ms=480 | cmd=npm run check:bundles
+check-tarballs       | exit=0 | duration_ms=19098 | cmd=npm run check:tarballs
+release-dry-run      | exit=0 | duration_ms=18456 | cmd=npm run release:dry-run
+benchmark            | exit=0 | duration_ms=677 | cmd=node tooling/phase11-benchmark.mjs
+vitest               | exit=0 | duration_ms=158052 | cmd=npx vitest run

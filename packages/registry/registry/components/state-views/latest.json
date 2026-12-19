@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "state-views",
+  "name": "StateViews",
+  "description": "Accessible EmptyState, LoadingState, and ErrorState feedback views.",
+  "category": "feedback",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "empty-state",
+    "loading-state",
+    "error-state"
+  ],
+  "tags": [
+    "feedback",
+    "empty",
+    "loading",
+    "error"
+  ],
+  "exports": [
+    "EmptyState",
+    "LoadingState",
+    "ErrorState"
+  ],
+  "files": [
+    {
+      "path": "components/state-views/state-views.tsx",
+      "target": "components/ui/state-views.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { AlertCircleIcon, RefreshIcon, SparkIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\nimport { Button } from '../actions/Button.tsx';\nimport { SkeletonCard, SkeletonText } from '../display/Skeleton.tsx';\nimport { Progress } from './Progress.tsx';\nimport { Spinner } from './Spinner.tsx';\n\nexport interface EmptyStateProps extends HTMLAttributes<HTMLDivElement> {\n  title: string;\n  description?: string;\n  icon?: ReactNode;\n  action?: ReactNode;\n  secondaryAction?: ReactNode;\n  size?: 'sm' | 'md' | 'lg';\n  surface?: 'plain' | 'bordered' | 'muted';\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function EmptyState({\n  title,\n  description,\n  icon,\n  action,\n  secondaryAction,\n  size = 'md',\n  surface = 'bordered',\n  className,\n  ...rest\n}: EmptyStateProps) {\n  return (\n    <div\n      className={cx(\n        'ts-state-view ts-empty-state',\n        `ts-state-view--${size}`,\n        `ts-state-view--${surface}`,\n        className,\n      )}\n      {...rest}\n    >\n      <div className=\"ts-state-view-icon\" aria-hidden=\"true\">\n        {icon ?? <SparkIcon size={22} />}\n      </div>\n      <div className=\"ts-state-view-copy\">\n        <h3 className=\"ts-state-view-title\">{title}</h3>\n        {description && <p className=\"ts-state-view-desc\">{description}</p>}\n      </div>\n      {(action || secondaryAction) && (\n        <div className=\"ts-state-view-actions\">\n          {action}\n          {secondaryAction}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport interface LoadingStateProps extends HTMLAttributes<HTMLDivElement> {\n  title?: string;\n  description?: string;\n  mode?: 'spinner' | 'skeleton';\n  progress?: number;\n  size?: 'sm' | 'md' | 'lg';\n  surface?: 'plain' | 'bordered' | 'muted';\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function LoadingState({\n  title = 'Loading content',\n  description,\n  mode = 'spinner',\n  progress,\n  size = 'md',\n  surface = 'bordered',\n  className,\n  ...rest\n}: LoadingStateProps) {\n  return (\n    <div\n      role=\"status\"\n      aria-busy=\"true\"\n      aria-live=\"polite\"\n      className={cx(\n        'ts-state-view ts-loading-state',\n        `ts-state-view--${size}`,\n        `ts-state-view--${surface}`,\n        className,\n      )}\n      {...rest}\n    >\n      {mode === 'skeleton' ? (\n        <div className=\"ts-loading-skeleton-stack\">\n          <SkeletonCard lines={2} />\n          <SkeletonText lines={2} />\n        </div>\n      ) : (\n        <>\n          <Spinner size={size === 'sm' ? 'md' : 'lg'} label={title} />\n          <div className=\"ts-state-view-copy\">\n            <h3 className=\"ts-state-view-title\">{title}</h3>\n            {description && <p className=\"ts-state-view-desc\">{description}</p>}\n          </div>\n          {typeof progress === 'number' && (\n            <div className=\"ts-loading-progress-wrap\">\n              <Progress value={progress} showValue size=\"sm\" />\n            </div>\n          )}\n        </>\n      )}\n    </div>\n  );\n}\n\nexport interface ErrorStateProps extends HTMLAttributes<HTMLDivElement> {\n  title?: string;\n  description?: string;\n  code?: string;\n  details?: string;\n  onRetry?: () => void;\n  retrying?: boolean;\n  retryLabel?: string;\n  secondaryAction?: ReactNode;\n  size?: 'sm' | 'md' | 'lg';\n  surface?: 'plain' | 'bordered' | 'muted';\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function ErrorState({\n  title = 'Something went wrong',\n  description = 'An unexpected error interrupted this request. You can try again below.',\n  code,\n  details,\n  onRetry,\n  retrying = false,\n  retryLabel = 'Try again',\n  secondaryAction,\n  size = 'md',\n  surface = 'bordered',\n  className,\n  ...rest\n}: ErrorStateProps) {\n  const [showDetails, setShowDetails] = useState(false);\n\n  return (\n    <div\n      role=\"alert\"\n      className={cx(\n        'ts-state-view ts-error-state',\n        `ts-state-view--${size}`,\n        `ts-state-view--${surface}`,\n        className,\n      )}\n      {...rest}\n    >\n      <div className=\"ts-state-view-icon ts-state-view-icon--danger\" aria-hidden=\"true\">\n        <AlertCircleIcon size={22} />\n      </div>\n      <div className=\"ts-state-view-copy\">\n        <h3 className=\"ts-state-view-title\">\n          {title}\n          {code ? <span className=\"ts-error-code\"> ({code})</span> : null}\n        </h3>\n        {description && <p className=\"ts-state-view-desc\">{description}</p>}\n      </div>\n      {details && (\n        <div className=\"ts-error-details-wrap\">\n          <button\n            type=\"button\"\n            aria-expanded={showDetails}\n            className=\"ts-notification-link\"\n            onClick={() => setShowDetails((s) => !s)}\n          >\n            {showDetails ? 'Hide technical details' : 'Show technical details'}\n          </button>\n          {showDetails && <pre className=\"ts-error-details\">{details}</pre>}\n        </div>\n      )}\n      {(onRetry || secondaryAction) && (\n        <div className=\"ts-state-view-actions\">\n          {onRetry && (\n            <Button\n              size=\"sm\"\n              variant=\"outline\"\n              loading={retrying}\n              leadingIcon={<RefreshIcon size={14} />}\n              onClick={onRetry}\n            >\n              {retryLabel}\n            </Button>\n          )}\n          {secondaryAction}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "7007db2ecdafde87666eb21c2f460c54ee37c410356518507999ffd8507a346c",
+      "size": 5334,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "button",
+    "icons",
+    "progress",
+    "skeleton",
+    "spinner",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add state-views",
+    "Import from '@/components/ui/state-views'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "ffc981b97cc361a04ae53ea6545b8ccad296ff66263a20f071bd16a1db783a0f"
+}

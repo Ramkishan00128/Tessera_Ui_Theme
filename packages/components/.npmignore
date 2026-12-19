@@ -1,0 +1,5 @@
+src/
+tests/
+tsconfig.json
+tsdown.config.ts
+*.tsbuildinfo

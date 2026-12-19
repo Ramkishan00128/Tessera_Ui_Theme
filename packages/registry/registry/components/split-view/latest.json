@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "split-view",
+  "name": "SplitView",
+  "description": "Collapsible dual-pane master-detail view with draggable/keyboard splitter.",
+  "category": "advanced-interactions",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "split"
+  ],
+  "exports": [
+    "SplitView",
+    "SplitViewProps"
+  ],
+  "files": [
+    {
+      "path": "components/split-view/split-view.tsx",
+      "target": "components/ui/split-view.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useEffect,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type PointerEvent as ReactPointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { ChevronLeftIcon, ChevronRightIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface SplitViewProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  primary: ReactNode;\n  secondary: ReactNode;\n  ratio?: number;\n  defaultRatio?: number;\n  onRatioChange?: (ratio: number) => void;\n  minRatio?: number;\n  maxRatio?: number;\n  collapsible?: boolean;\n  defaultCollapsed?: boolean;\n  primaryTitle?: string;\n  secondaryTitle?: string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function SplitView({\n  primary,\n  secondary,\n  ratio: controlledRatio,\n  defaultRatio = 36,\n  onRatioChange,\n  minRatio = 20,\n  maxRatio = 65,\n  collapsible = true,\n  defaultCollapsed = false,\n  primaryTitle = 'Index',\n  secondaryTitle = 'Inspector',\n  className,\n  ref,\n  ...rest\n}: SplitViewProps) {\n  const [uncontrolledRatio, setUncontrolledRatio] = useState(defaultRatio);\n  const [collapsed, setCollapsed] = useState(defaultCollapsed);\n  const [mobilePane, setMobilePane] = useState<'primary' | 'secondary'>('primary');\n  const containerRef = useRef<HTMLDivElement | null>(null);\n  const cleanupRef = useRef<(() => void) | null>(null);\n\n  const ratio = controlledRatio ?? uncontrolledRatio;\n\n  const updateRatio = useCallback(\n    (next: number) => {\n      const clamped = Math.max(minRatio, Math.min(maxRatio, Math.round(next)));\n      if (controlledRatio === undefined) setUncontrolledRatio(clamped);\n      onRatioChange?.(clamped);\n    },\n    [controlledRatio, maxRatio, minRatio, onRatioChange],\n  );\n\n  useEffect(() => {\n    return () => {\n      cleanupRef.current?.();\n      cleanupRef.current = null;\n    };\n  }, []);\n\n  const handlePointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {\n    event.preventDefault();\n    const container = containerRef.current;\n    if (!container) return;\n\n    const onMove = (e: PointerEvent) => {\n      const rect = container.getBoundingClientRect();\n      if (rect.width <= 0) return;\n      const next = ((e.clientX - rect.left) / rect.width) * 100;\n      updateRatio(next);\n    };\n    const cleanup = () => {\n      window.removeEventListener('pointermove', onMove);\n      window.removeEventListener('pointerup', cleanup);\n      cleanupRef.current = null;\n    };\n    cleanupRef.current?.();\n    cleanupRef.current = cleanup;\n    window.addEventListener('pointermove', onMove);\n    window.addEventListener('pointerup', cleanup);\n  };\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {\n    if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      updateRatio(ratio - 4);\n    } else if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      updateRatio(ratio + 4);\n    } else if (event.key === 'Home') {\n      event.preventDefault();\n      updateRatio(minRatio);\n    } else if (event.key === 'End') {\n      event.preventDefault();\n      updateRatio(maxRatio);\n    }\n  };\n\n  return (\n    <div\n      ref={(node) => {\n        containerRef.current = node;\n        if (typeof ref === 'function') ref(node);\n        else if (ref && typeof ref === 'object') {\n          (ref as { current: HTMLDivElement | null }).current = node;\n        }\n      }}\n      data-collapsed={collapsed ? 'true' : undefined}\n      data-mobile-pane={mobilePane}\n      className={cx('ts-split-view', collapsed && 'ts-split-view--collapsed', className)}\n      {...rest}\n    >\n      <div className=\"ts-split-view-mobile-bar\">\n        <button\n          type=\"button\"\n          aria-pressed={mobilePane === 'primary'}\n          className={cx(\n            'ts-split-view-mobile-tab',\n            mobilePane === 'primary' && 'ts-split-view-mobile-tab--active',\n          )}\n          onClick={() => setMobilePane('primary')}\n        >\n          {primaryTitle}\n        </button>\n        <button\n          type=\"button\"\n          aria-pressed={mobilePane === 'secondary'}\n          className={cx(\n            'ts-split-view-mobile-tab',\n            mobilePane === 'secondary' && 'ts-split-view-mobile-tab--active',\n          )}\n          onClick={() => setMobilePane('secondary')}\n        >\n          {secondaryTitle}\n        </button>\n      </div>\n\n      {!collapsed && (\n        <section\n          aria-label={primaryTitle}\n          className={cx(\n            'ts-split-view-primary',\n            mobilePane !== 'primary' && 'ts-split-view-pane--mobile-hidden',\n          )}\n          style={{ flexBasis: `${ratio}%` }}\n        >\n          {primary}\n        </section>\n      )}\n\n      <div className=\"ts-split-view-divider-wrap\">\n        {!collapsed && (\n          <button\n            type=\"button\"\n            role=\"separator\"\n            aria-orientation=\"vertical\"\n            aria-label=\"Resize split panels\"\n            aria-valuenow={ratio}\n            aria-valuemin={minRatio}\n            aria-valuemax={maxRatio}\n            className=\"ts-split-view-handle\"\n            onPointerDown={handlePointerDown}\n            onKeyDown={handleKeyDown}\n          />\n        )}\n        {collapsible && (\n          <button\n            type=\"button\"\n            aria-label={\n              collapsed ? `Expand ${primaryTitle} panel` : `Collapse ${primaryTitle} panel`\n            }\n            aria-expanded={!collapsed}\n            className=\"ts-split-view-collapse\"\n            onClick={() => setCollapsed((prev) => !prev)}\n          >\n            {collapsed ? <ChevronRightIcon size={13} /> : <ChevronLeftIcon size={13} />}\n          </button>\n        )}\n      </div>\n\n      <section\n        aria-label={secondaryTitle}\n        className={cx(\n          'ts-split-view-secondary',\n          mobilePane !== 'secondary' && 'ts-split-view-pane--mobile-hidden',\n        )}\n      >\n        {secondary}\n      </section>\n    </div>\n  );\n}\n",
+      "sha256": "975f75049db47a26d5036341aadd6f509b56462c6c0aee3b751a44f3802fde55",
+      "size": 5921,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add split-view",
+    "Import from '@/components/ui/split-view'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "4c1e8a3926ebbd69716e38b3761345eeaebe1a1d20407ee09d11a473e1d5ad75"
+}

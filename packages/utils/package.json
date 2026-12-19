@@ -1,0 +1,65 @@
+{
+  "name": "@tessera-ui/utils",
+  "version": "0.1.0",
+  "description": "Zero-bloat runtime utilities, class variance helper, ref composition, and prop merging for Tessera UI.",
+  "license": "Apache-2.0",
+  "author": "Tessera UI Contributors",
+  "homepage": "https://tessera-ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tessera-ui/tessera-ui.git",
+    "directory": "packages/utils"
+  },
+  "bugs": {
+    "url": "https://github.com/tessera-ui/tessera-ui/issues"
+  },
+  "keywords": [
+    "tessera-ui",
+    "react",
+    "utilities",
+    "tailwind",
+    "classnames",
+    "aria"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "publint": "publint",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "react": "^19.0.1"
+  }
+}

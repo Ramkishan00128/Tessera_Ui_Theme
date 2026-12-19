@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "spinner",
+  "name": "Spinner",
+  "description": "Accessible live status indicator in ring, dots, and bars variants.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "loading",
+    "status"
+  ],
+  "exports": [
+    "Spinner",
+    "SpinnerProps"
+  ],
+  "files": [
+    {
+      "path": "components/spinner/spinner.tsx",
+      "target": "components/ui/spinner.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type HTMLAttributes, type Ref } from 'react';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {\n  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';\n  tone?: 'current' | 'accent' | 'muted' | 'onAccent';\n  variant?: 'ring' | 'dots' | 'bars';\n  label?: string;\n  ref?: Ref<HTMLSpanElement>;\n}\n\nexport function Spinner({\n  size = 'md',\n  tone = 'accent',\n  variant = 'ring',\n  label = 'Loading',\n  className,\n  ref,\n  ...rest\n}: SpinnerProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const isStatic = reducedMotion || !enabled;\n\n  return (\n    <span\n      ref={ref}\n      role=\"status\"\n      aria-label={label}\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx(\n        'ts-spinner',\n        `ts-spinner--${size}`,\n        `ts-spinner--${tone}`,\n        `ts-spinner--${variant}`,\n        isStatic && 'ts-spinner--static',\n        className,\n      )}\n      {...rest}\n    >\n      {variant === 'dots' && (\n        <>\n          <span className=\"ts-spinner-dot\" aria-hidden=\"true\" />\n          <span className=\"ts-spinner-dot\" aria-hidden=\"true\" />\n          <span className=\"ts-spinner-dot\" aria-hidden=\"true\" />\n        </>\n      )}\n      {variant === 'bars' && (\n        <>\n          <span className=\"ts-spinner-bar\" aria-hidden=\"true\" />\n          <span className=\"ts-spinner-bar\" aria-hidden=\"true\" />\n          <span className=\"ts-spinner-bar\" aria-hidden=\"true\" />\n          <span className=\"ts-spinner-bar\" aria-hidden=\"true\" />\n        </>\n      )}\n      <span className=\"ts-sr-only\">{label}</span>\n    </span>\n  );\n}\n",
+      "sha256": "e9f0c42d0c2710d0957ce1d1f9013271730bca3170c8809d39f49b110bfbb960",
+      "size": 1697,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add spinner",
+    "Import from '@/components/ui/spinner'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "18fccd7296e076c711a86d08837a5a3c5ab16929c4b627b4168687f780cd07cc"
+}

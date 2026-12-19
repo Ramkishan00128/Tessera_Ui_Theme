@@ -1,0 +1,202 @@
+<testsuites id="" name="" tests="8" failures="2" skipped="0" errors="1" time="32.895965">
+<testsuite name="accessibility.spec.ts" timestamp="2026-12-19T06:31:05.914Z" hostname="chromium" tests="1" failures="1" skipped="0" time="2.802" errors="0">
+<testcase name="Phase 11 Browser Verification — Accessibility &amp; Reduced Motion › passes Playwright axe-core scans, keyboard/focus visibility, dialog behavior, and reduced-motion tokens" classname="accessibility.spec.ts" time="2.802">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/error-context.md]]
+
+[[ATTACHMENT|artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="Critical/serious axe violations on overview: [&quot;label-content-name-mismatch&quot;]" type="expect.toEqual">
+<![CDATA[  [chromium] › accessibility.spec.ts:6:3 › Phase 11 Browser Verification — Accessibility & Reduced Motion › passes Playwright axe-core scans, keyboard/focus visibility, dialog behavior, and reduced-motion tokens 
+
+    Error: Critical/serious axe violations on overview: ["label-content-name-mismatch"]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 40
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+    +     "help": "Elements must have their visible text as part of their accessible name",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+    +     "id": "label-content-name-mismatch",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "label-content-name-mismatch",
+    +             "impact": "serious",
+    +             "message": "Text inside the element is not included in the accessible name",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Text inside the element is not included in the accessible name",
+    +         "html": "<button type=\"button\" data-motion-preset=\"tactilePress\" data-feedback=\"idle\" class=\"ts-button ts-button--outline ts-button--sm\" aria-label=\"Search documentation\" style=\"--ts-motion-duration-active: 200ms; --ts-motion-delay-active: 0ms; --ts-motion-ease-active: cubic-bezier(0.16, 1, 0.3, 1);\">",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-label=\"Search documentation\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.semantics",
+    +       "wcag21a",
+    +       "wcag253",
+    +       "EN-301-549",
+    +       "EN-9.2.5.3",
+    +       "RGAAv4",
+    +       "RGAA-6.1.5",
+    +     ],
+    +   },
+    + ]
+
+      26 |         criticalOrSerious,
+      27 |         `Critical/serious axe violations on ${routeName}: ${JSON.stringify(criticalOrSerious.map((v) => v.id))}`,
+    > 28 |       ).toEqual([]);
+         |         ^
+      29 |     };
+      30 |
+      31 |     // Overview landmarks & heading hierarchy
+        at runAxeAudit (/app/applet/tests/e2e/phase11/accessibility.spec.ts:28:9)
+        at /app/applet/tests/e2e/phase11/accessibility.spec.ts:35:5
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../test-results/phase11/artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../test-results/phase11/artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../test-results/phase11/artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../test-results/phase11/artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="playground.spec.ts" timestamp="2026-12-19T06:31:05.914Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.784" errors="0">
+<testcase name="Phase 11 Browser Verification — Interactive Playground &amp; Real Sandbox › switches presets, edits props/code, toggles viewports/themes, and blocks unsafe JSX execution" classname="playground.spec.ts" time="3.784">
+</testcase>
+</testsuite>
+<testsuite name="portal.spec.ts" timestamp="2026-12-19T06:31:05.914Z" hostname="chromium" tests="1" failures="0" skipped="0" time="7.083" errors="0">
+<testcase name="Phase 11 Browser Verification — Documentation Portal › loads homepage, navigates all top routes and Ecosystem tabs, searches docs, and inspects component APIs" classname="portal.spec.ts" time="7.083">
+</testcase>
+</testsuite>
+<testsuite name="responsive.spec.ts" timestamp="2026-12-19T06:31:05.914Z" hostname="chromium" tests="4" failures="1" skipped="0" time="11.031" errors="0">
+<testcase name="Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 1440x900 (desktop)" classname="responsive.spec.ts" time="3.121">
+</testcase>
+<testcase name="Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 1024x768 (compact-desktop)" classname="responsive.spec.ts" time="2.601">
+</testcase>
+<testcase name="Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 768x1024 (tablet)" classname="responsive.spec.ts" time="2.886">
+</testcase>
+<testcase name="Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 390x844 (mobile)" classname="responsive.spec.ts" time="2.423">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/error-context.md]]
+
+[[ATTACHMENT|artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="Horizontal overflow on theme-studio at mobile: scrollWidth=454, innerWidth=390" type="expect.toBeLessThanOrEqual">
+<![CDATA[  [chromium] › responsive.spec.ts:15:5 › Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 390x844 (mobile) 
+
+    Error: Horizontal overflow on theme-studio at mobile: scrollWidth=454, innerWidth=390
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 391
+    Received:    454
+
+      50 |           overflow.scrollWidth,
+      51 |           `Horizontal overflow on ${routeSlug} at ${vp.name}: scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth}`,
+    > 52 |         ).toBeLessThanOrEqual(overflow.innerWidth + 1);
+         |           ^
+      53 |
+      54 |         await page.screenshot({
+      55 |           path: path.join(screenshotDir, `${vp.name}-${vp.width}x${vp.height}-${routeSlug}.png`),
+        at checkNoOverflowAndCapture (/app/applet/tests/e2e/phase11/responsive.spec.ts:52:11)
+        at /app/applet/tests/e2e/phase11/responsive.spec.ts:87:7
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../test-results/phase11/artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../test-results/phase11/artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../test-results/phase11/artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../test-results/phase11/artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+<testsuite name="theme-studio.spec.ts" timestamp="2026-12-19T06:31:05.914Z" hostname="chromium" tests="1" failures="0" skipped="0" time="2.402" errors="1">
+<testcase name="Phase 11 Browser Verification — Theme Studio &amp; Persistence › switches built-in themes, customizes colors, tests undo/redo, rejects unsafe imports, exports, and persists across reload" classname="theme-studio.spec.ts" time="2.402">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/error-context.md]]
+
+[[ATTACHMENT|artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/trace.zip]]
+]]>
+</system-out>
+<error message="locator.click: Error: strict mode violation: getByRole(&apos;button&apos;, { name: &apos;dark&apos;, exact: true }) resolved to 2 elements:" type="Error">
+<![CDATA[  [chromium] › theme-studio.spec.ts:5:3 › Phase 11 Browser Verification — Theme Studio & Persistence › switches built-in themes, customizes colors, tests undo/redo, rejects unsafe imports, exports, and persists across reload 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'dark', exact: true }) resolved to 2 elements:
+        1) <button type="button" aria-pressed="false" class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-[calc(var(--ts-radius-control)-2px)] px-2 py-1 text-xs font-medium capitalize transition-colors text-ink-secondary hover:text-ink-primary">…</button> aka getByRole('button', { name: 'dark' }).nth(1)
+        2) <button type="button" aria-pressed="false" class="whitespace-nowrap shrink-0 rounded-[calc(var(--ts-radius-control)-2px)] px-2 py-1 text-[11px] font-medium capitalize transition-colors text-ink-secondary hover:text-ink-primary">dark</button> aka getByRole('region', { name: 'Real-Time Component Playground' }).getByRole('button', { name: 'dark' })
+
+    Call log:
+      - waiting for getByRole('button', { name: 'dark', exact: true })
+
+
+      24 |     await expect(page.locator('html')).toHaveAttribute('data-theme', 'ocean');
+      25 |
+    > 26 |     await page.getByRole('button', { name: 'dark', exact: true }).click();
+         |                                                                   ^
+      27 |     await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');
+      28 |     await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+      29 |
+        at /app/applet/tests/e2e/phase11/theme-studio.spec.ts:26:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../test-results/phase11/artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../test-results/phase11/artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../test-results/phase11/artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../test-results/phase11/artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

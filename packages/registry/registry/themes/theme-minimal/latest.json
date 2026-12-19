@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "theme-minimal",
+  "name": "Minimal Theme",
+  "description": "Cool slate neutrals, crisp 1px borders, restrained flat surfaces, and cobalt signal accents.",
+  "category": "themes",
+  "type": "theme",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "minimal"
+  ],
+  "tags": [
+    "theme",
+    "light",
+    "light",
+    "clean",
+    "default"
+  ],
+  "exports": [],
+  "files": [
+    {
+      "path": "themes/minimal/theme.css",
+      "target": "styles/themes/minimal.css",
+      "type": "style",
+      "content": "/* Tessera UI Theme CSS Configuration — Minimal (2.0.0) */\n:root, [data-theme=\"minimal\"] {\n  --ts-density-scale: 1;\n  --ts-radius-control: var(--ts-radius-sm);\n  --ts-radius-surface: var(--ts-radius-md);\n  --ts-border-width-control: 1px;\n  --ts-border-width-surface: 1px;\n  --ts-elevation-raised: var(--ts-shadow-xs);\n  --ts-elevation-overlay: var(--ts-shadow-md);\n  --ts-backdrop-blur: 0px;\n  --ts-font-display: 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif;\n  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-bg-canvas: oklch(0.985 0.003 255);\n  --ts-bg-surface: oklch(1 0 0);\n  --ts-bg-elevated: oklch(0.996 0.002 255);\n  --ts-bg-muted: oklch(0.955 0.006 255);\n  --ts-bg-glass: oklch(0.99 0.004 255 / 0.76);\n  --ts-bg-overlay: oklch(0.14 0.015 260 / 0.56);\n  --ts-ink-primary: oklch(0.18 0.014 260);\n  --ts-ink-secondary: oklch(0.4 0.015 258);\n  --ts-ink-muted: oklch(0.51 0.012 258);\n  --ts-ink-on-accent: oklch(0.99 0.002 255);\n  --ts-border-subtle: oklch(0.91 0.008 255);\n  --ts-border-default: oklch(0.84 0.01 255);\n  --ts-border-strong: oklch(0.68 0.014 255);\n  --ts-border-glass: oklch(0.86 0.01 255 / 0.65);\n  --ts-input-bg: oklch(1 0 0);\n  --ts-input-border: oklch(0.84 0.01 255);\n  --ts-focus-ring: oklch(0.5 0.21 258);\n  --ts-accent-solid: oklch(0.49 0.21 258);\n  --ts-accent-hover: oklch(0.43 0.21 258);\n  --ts-accent-soft: oklch(0.94 0.035 258);\n  --ts-accent-ink: oklch(0.41 0.2 258);\n  --ts-secondary-solid: oklch(0.47 0.15 215);\n  --ts-secondary-hover: oklch(0.41 0.15 215);\n  --ts-secondary-soft: oklch(0.94 0.03 215);\n  --ts-secondary-ink: oklch(0.38 0.14 215);\n  --ts-danger-solid: oklch(0.51 0.22 24);\n  --ts-danger-soft: oklch(0.95 0.03 24);\n  --ts-danger-ink: oklch(0.41 0.2 24);\n  --ts-success-solid: oklch(0.51 0.17 155);\n  --ts-success-soft: oklch(0.95 0.03 155);\n  --ts-success-ink: oklch(0.37 0.15 155);\n  --ts-warning-solid: oklch(0.71 0.17 75);\n  --ts-warning-soft: oklch(0.96 0.04 75);\n  --ts-warning-ink: oklch(0.42 0.14 65);\n  --ts-info-solid: oklch(0.52 0.16 225);\n  --ts-info-soft: oklch(0.95 0.03 225);\n  --ts-info-ink: oklch(0.4 0.15 225);\n  --ts-chart-1: oklch(0.49 0.21 258);\n  --ts-chart-2: oklch(0.52 0.16 225);\n  --ts-chart-3: oklch(0.51 0.17 155);\n  --ts-chart-4: oklch(0.68 0.17 75);\n  --ts-chart-5: oklch(0.53 0.21 24);\n  --ts-highlight-inset: oklch(1 0 0 / 0.22);\n  --ts-motion-duration-scale: 1;\n}\n\n:root[data-color-scheme=\"dark\"], .dark [data-theme=\"minimal\"], [data-theme=\"minimal\"][data-color-scheme=\"dark\"] {\n  --ts-radius-control: var(--ts-radius-sm);\n  --ts-radius-surface: var(--ts-radius-md);\n  --ts-border-width-control: 1px;\n  --ts-border-width-surface: 1px;\n  --ts-elevation-raised: var(--ts-shadow-xs);\n  --ts-elevation-overlay: var(--ts-shadow-md);\n  --ts-backdrop-blur: 0px;\n  --ts-font-display: 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif;\n  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-bg-canvas: oklch(0.14 0.012 262);\n  --ts-bg-surface: oklch(0.18 0.014 262);\n  --ts-bg-elevated: oklch(0.22 0.016 262);\n  --ts-bg-muted: oklch(0.24 0.014 262);\n  --ts-bg-glass: oklch(0.2 0.018 262 / 0.72);\n  --ts-bg-overlay: oklch(0.08 0.01 262 / 0.74);\n  --ts-ink-primary: oklch(0.96 0.005 255);\n  --ts-ink-secondary: oklch(0.76 0.01 258);\n  --ts-ink-muted: oklch(0.63 0.012 258);\n  --ts-ink-on-accent: oklch(0.99 0.002 255);\n  --ts-border-subtle: oklch(0.27 0.014 262);\n  --ts-border-default: oklch(0.34 0.016 262);\n  --ts-border-strong: oklch(0.46 0.018 262);\n  --ts-border-glass: oklch(0.42 0.018 262 / 0.45);\n  --ts-input-bg: oklch(0.16 0.013 262);\n  --ts-input-border: oklch(0.34 0.016 262);\n  --ts-focus-ring: oklch(0.71 0.18 258);\n  --ts-accent-solid: oklch(0.56 0.21 258);\n  --ts-accent-hover: oklch(0.62 0.21 258);\n  --ts-accent-soft: oklch(0.27 0.06 258);\n  --ts-accent-ink: oklch(0.78 0.16 258);\n  --ts-secondary-solid: oklch(0.58 0.15 215);\n  --ts-secondary-hover: oklch(0.64 0.15 215);\n  --ts-secondary-soft: oklch(0.26 0.05 215);\n  --ts-secondary-ink: oklch(0.8 0.13 215);\n  --ts-danger-solid: oklch(0.56 0.21 24);\n  --ts-danger-soft: oklch(0.27 0.07 24);\n  --ts-danger-ink: oklch(0.8 0.15 24);\n  --ts-success-solid: oklch(0.61 0.17 155);\n  --ts-success-soft: oklch(0.26 0.05 155);\n  --ts-success-ink: oklch(0.78 0.14 155);\n  --ts-warning-solid: oklch(0.76 0.16 75);\n  --ts-warning-soft: oklch(0.28 0.06 75);\n  --ts-warning-ink: oklch(0.84 0.14 75);\n  --ts-info-solid: oklch(0.62 0.15 225);\n  --ts-info-soft: oklch(0.26 0.05 225);\n  --ts-info-ink: oklch(0.8 0.13 225);\n  --ts-chart-1: oklch(0.49 0.21 258);\n  --ts-chart-2: oklch(0.52 0.16 225);\n  --ts-chart-3: oklch(0.51 0.17 155);\n  --ts-chart-4: oklch(0.68 0.17 75);\n  --ts-chart-5: oklch(0.53 0.21 24);\n  --ts-highlight-inset: oklch(1 0 0 / 0.1);\n  --ts-motion-duration-scale: 1;\n}",
+      "sha256": "268ad77f535912db2f2ee965ac81d4af0484887260cf0c068004af1eb76b29eb",
+      "size": 4839,
+      "executable": false
+    },
+    {
+      "path": "themes/minimal/theme.json",
+      "target": "styles/themes/minimal.json",
+      "type": "theme",
+      "content": "{\n  \"id\": \"minimal\",\n  \"label\": \"Minimal\",\n  \"direction\": \"Refined Minimal\",\n  \"description\": \"Cool slate neutrals, crisp 1px borders, restrained flat surfaces, and cobalt signal accents.\",\n  \"defaultColorScheme\": \"light\",\n  \"config\": {\n    \"radiusControl\": \"var(--ts-radius-sm)\",\n    \"radiusSurface\": \"var(--ts-radius-md)\",\n    \"borderWidth\": \"1px\",\n    \"elevationRaised\": \"var(--ts-shadow-xs)\",\n    \"elevationOverlay\": \"var(--ts-shadow-md)\",\n    \"backdropBlur\": \"0px\",\n    \"fontDisplay\": \"'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif\",\n    \"fontSans\": \"'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"density\": \"comfortable\"\n  },\n  \"lightOverrides\": {},\n  \"darkOverrides\": {},\n  \"version\": \"2.0.0\",\n  \"builtIn\": true,\n  \"tags\": [\n    \"light\",\n    \"clean\",\n    \"default\"\n  ],\n  \"chartPalette\": [\n    \"oklch(0.49 0.21 258)\",\n    \"oklch(0.52 0.16 225)\",\n    \"oklch(0.51 0.17 155)\",\n    \"oklch(0.68 0.17 75)\",\n    \"oklch(0.53 0.21 24)\"\n  ],\n  \"motion\": {\n    \"intensity\": \"normal\",\n    \"preset\": \"smooth\",\n    \"durationScale\": 1,\n    \"easing\": \"expoOut\"\n  }\n}\n",
+      "sha256": "acd54c990fb9b398e0df4f5a44383e06368e01ceabc3db08b9cd4f0724cebdb1",
+      "size": 1109,
+      "executable": false
+    },
+    {
+      "path": "themes/minimal/theme.ts",
+      "target": "styles/themes/minimal.ts",
+      "type": "theme",
+      "content": "import type { ThemeDefinition } from '@tessera-ui/themes';\n\nexport const minimalTheme: ThemeDefinition = {\n  \"id\": \"minimal\",\n  \"label\": \"Minimal\",\n  \"direction\": \"Refined Minimal\",\n  \"description\": \"Cool slate neutrals, crisp 1px borders, restrained flat surfaces, and cobalt signal accents.\",\n  \"defaultColorScheme\": \"light\",\n  \"config\": {\n    \"radiusControl\": \"var(--ts-radius-sm)\",\n    \"radiusSurface\": \"var(--ts-radius-md)\",\n    \"borderWidth\": \"1px\",\n    \"elevationRaised\": \"var(--ts-shadow-xs)\",\n    \"elevationOverlay\": \"var(--ts-shadow-md)\",\n    \"backdropBlur\": \"0px\",\n    \"fontDisplay\": \"'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif\",\n    \"fontSans\": \"'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"density\": \"comfortable\"\n  },\n  \"lightOverrides\": {},\n  \"darkOverrides\": {},\n  \"version\": \"2.0.0\",\n  \"builtIn\": true,\n  \"tags\": [\n    \"light\",\n    \"clean\",\n    \"default\"\n  ],\n  \"chartPalette\": [\n    \"oklch(0.49 0.21 258)\",\n    \"oklch(0.52 0.16 225)\",\n    \"oklch(0.51 0.17 155)\",\n    \"oklch(0.68 0.17 75)\",\n    \"oklch(0.53 0.21 24)\"\n  ],\n  \"motion\": {\n    \"intensity\": \"normal\",\n    \"preset\": \"smooth\",\n    \"durationScale\": 1,\n    \"easing\": \"expoOut\"\n  }\n};\n",
+      "sha256": "de9b35a9e68761198da40c73ff98012e2652a3419a1a84e51919e2fcc6da8128",
+      "size": 1215,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/themes/minimal.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-canvas",
+    "--ts-accent-solid"
+  ],
+  "requiredThemes": [
+    "minimal"
+  ],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [
+    {
+      "title": "Activate Theme",
+      "description": "Apply Minimal in HTML or CSS",
+      "code": "<html data-theme=\"minimal\" data-color-scheme=\"light\">",
+      "language": "tsx"
+    }
+  ],
+  "installInstructions": [
+    "npx tessera-ui add theme-minimal",
+    "Set data-theme=\"minimal\" on document.documentElement or TesseraProvider"
+  ],
+  "accessibilityNotes": [
+    "Validated against WCAG AA/AAA foreground-background token pairings."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "6d8b1052e1d804f42de70e01217104bd89914abdac27829924530859929e348c"
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "morphing-container",
+  "name": "MorphingContainer",
+  "description": "Layout-animated geometry and state-transitioning container powered by Motion.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "animation",
+    "morph"
+  ],
+  "exports": [
+    "MorphingContainer",
+    "MorphingContainerProps"
+  ],
+  "files": [
+    {
+      "path": "components/morphing-container/morphing-container.tsx",
+      "target": "components/ui/morphing-container.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useEffect,\n  useState,\n  type ComponentType,\n  type HTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport { cx, isBrowser } from '@tessera-ui/utils';\n\ntype MotionDivComponent = ComponentType<Record<string, unknown>>;\n\nexport interface MorphingContainerProps extends HTMLAttributes<HTMLDivElement> {\n  stateKey: string;\n  shape?: 'rounded' | 'card' | 'expanded';\n  disableMotion?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function MorphingContainer({\n  stateKey,\n  shape = 'card',\n  disableMotion = false,\n  className,\n  children,\n  ref,\n  ...rest\n}: MorphingContainerProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const staticMode = disableMotion || reducedMotion || !enabled;\n  const [MotionDiv, setMotionDiv] = useState<MotionDivComponent | null>(null);\n\n  useEffect(() => {\n    if (staticMode || !isBrowser) return;\n    let cancelled = false;\n    void import('motion/react')\n      .then((mod) => {\n        if (!cancelled && mod?.motion?.div) {\n          setMotionDiv(() => mod.motion.div as unknown as MotionDivComponent);\n        }\n      })\n      .catch(() => {\n        // Optional `motion` peer is absent: gracefully remain in CSS-first morph mode.\n      });\n    return () => {\n      cancelled = true;\n    };\n  }, [staticMode]);\n\n  if (staticMode || !MotionDiv) {\n    return (\n      <div\n        ref={ref}\n        data-morph-state={stateKey}\n        data-shape={shape}\n        data-motion-mode={staticMode ? 'static' : 'css'}\n        className={cx('ts-morph-container', `ts-morph-container--${shape}`, className)}\n        {...rest}\n      >\n        <div key={stateKey} className=\"ts-morph-container-inner\">\n          {children}\n        </div>\n      </div>\n    );\n  }\n\n  return (\n    <MotionDiv\n      ref={ref}\n      layout\n      transition={{ type: 'spring', stiffness: 320, damping: 28, mass: 0.9 }}\n      data-morph-state={stateKey}\n      data-shape={shape}\n      data-motion-mode=\"framer\"\n      className={cx('ts-morph-container', `ts-morph-container--${shape}`, className)}\n      {...(rest as Record<string, unknown>)}\n    >\n      <MotionDiv\n        key={stateKey}\n        initial={{ opacity: 0, y: 6 }}\n        animate={{ opacity: 1, y: 0 }}\n        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}\n      >\n        {children}\n      </MotionDiv>\n    </MotionDiv>\n  );\n}\n",
+      "sha256": "c00d8a09135f712be4469401149183af19a81920a9690383102edcb6a57298d7",
+      "size": 2431,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "spring"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "spring",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add morphing-container",
+    "Import from '@/components/ui/morphing-container'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "97127b60dc3079213549f54444cd653ce669b04d9d27e35e6868aa5e89fe64db"
+}

@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-19T07:08:03.605Z",
+  "origin": "https://ais-dev-44cw2wt3jjq62dejjgiyze-963791892992.asia-northeast1.run.app",
+  "authUsed": false,
+  "classification": "BLOCKED_AUTH",
+  "summaryReason": "Origin enforced authentication gate (HTTP 302 -> /__cookie_check.html)",
+  "rootProbe": {
+    "status": 302,
+    "locationPath": "/__cookie_check.html",
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+      "content-length": "200",
+      "content-security-policy": "frame-ancestors 'self' https://aistudio.google.com https://makersuite.google.com https://aistudio.corp.google.com https://aistudio-prod.corp.google.com https://aistudio-preprod.corp.google.com https://aistudio-staging.corp.google.com https://aistudio-autopush.corp.google.com https://aistudio-dev.corp.google.com https://aistudio-internal.corp.google.com https://aistudio-preprod-internal.corp.google.com https://aistudio-staging-internal.corp.google.com https://aistudio-autopush-internal.corp.google.com https://aistudio-dev-internal.corp.google.com https://localhost.corp.google.com:26001;",
+      "content-type": "text/html",
+      "date": "Sat, 19 Dec 2026 07:08:03 GMT",
+      "location": "/__cookie_check.html?return_url=https%3A%2F%2Fais-dev-44cw2wt3jjq62dejjgiyze-963791892992.asia-northeast1.run.app%2F",
+      "server": "Google Frontend",
+      "set-cookie": "[REDACTED]",
+      "x-cloud-trace-context": "d9c74c47447685cf9b1f2936c0152120"
+    }
+  },
+  "healthProbe": {
+    "status": 302,
+    "validJson": false,
+    "payload": null,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+      "content-length": "200",
+      "content-security-policy": "frame-ancestors 'self' https://aistudio.google.com https://makersuite.google.com https://aistudio.corp.google.com https://aistudio-prod.corp.google.com https://aistudio-preprod.corp.google.com https://aistudio-staging.corp.google.com https://aistudio-autopush.corp.google.com https://aistudio-dev.corp.google.com https://aistudio-internal.corp.google.com https://aistudio-preprod-internal.corp.google.com https://aistudio-staging-internal.corp.google.com https://aistudio-autopush-internal.corp.google.com https://aistudio-dev-internal.corp.google.com https://localhost.corp.google.com:26001;",
+      "content-type": "text/html",
+      "date": "Sat, 19 Dec 2026 07:08:03 GMT",
+      "location": "/__cookie_check.html?return_url=https%3A%2F%2Fais-dev-44cw2wt3jjq62dejjgiyze-963791892992.asia-northeast1.run.app%2Fhealth.json",
+      "server": "Google Frontend",
+      "set-cookie": "[REDACTED]",
+      "x-cloud-trace-context": "3545e556da1de5dd053b0ae2c25b81d6"
+    }
+  },
+  "assetProbe": null,
+  "httpRedirectProbe": {
+    "status": 302,
+    "locationPath": "https://ais-dev-44cw2wt3jjq62dejjgiyze-963791892992.asia-northeast1.run.app/"
+  },
+  "headerAudit": {
+    "content-security-policy": "frame-ancestors 'self' https://aistudio.google.com https://makersuite.google.com https://aistudio.corp.google.com https://aistudio-prod.corp.google.com https://aistudio-preprod.corp.google.com https://aistudio-staging.corp.google.com https://aistudio-autopush.corp.google.com https://aistudio-dev.corp.google.com https://aistudio-internal.corp.google.com https://aistudio-preprod-internal.corp.google.com https://aistudio-staging-internal.corp.google.com https://aistudio-autopush-internal.corp.google.com https://aistudio-dev-internal.corp.google.com https://localhost.corp.google.com:26001;",
+    "strict-transport-security": null,
+    "x-content-type-options": null,
+    "referrer-policy": null,
+    "permissions-policy": null,
+    "cache-control-root": null,
+    "cache-control-health": null,
+    "cache-control-asset": null,
+    "access-control-allow-origin": null
+  }
+}

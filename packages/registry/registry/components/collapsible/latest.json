@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "collapsible",
+  "name": "Collapsible",
+  "description": "Controlled or uncontrolled disclosure section.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "disclosure"
+  ],
+  "exports": [
+    "Collapsible",
+    "CollapsibleTrigger",
+    "CollapsibleContent"
+  ],
+  "files": [
+    {
+      "path": "components/collapsible/collapsible.tsx",
+      "target": "components/ui/collapsible.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useContext,\n  useMemo,\n  type ButtonHTMLAttributes,\n  type HTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useControllableState, useId } from '@tessera-ui/hooks';\nimport { ChevronDownIcon } from '@tessera-ui/icons';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport { cx } from '@tessera-ui/utils';\n\ninterface CollapsibleContextValue {\n  open: boolean;\n  setOpen: (next: boolean) => void;\n  disabled: boolean;\n  triggerId: string;\n  contentId: string;\n}\n\nconst CollapsibleContext = createContext<CollapsibleContextValue | null>(null);\n\nexport interface CollapsibleProps extends HTMLAttributes<HTMLDivElement> {\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  disabled?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function Collapsible({\n  open,\n  defaultOpen = false,\n  onOpenChange,\n  disabled = false,\n  className,\n  children,\n  ref,\n  ...rest\n}: CollapsibleProps) {\n  const [isOpen, setIsOpen] = useControllableState({\n    prop: open,\n    defaultProp: defaultOpen,\n    onChange: onOpenChange,\n  });\n  const triggerId = useId();\n  const contentId = useId();\n\n  const ctx = useMemo<CollapsibleContextValue>(\n    () => ({\n      open: isOpen,\n      setOpen: setIsOpen,\n      disabled,\n      triggerId,\n      contentId,\n    }),\n    [isOpen, setIsOpen, disabled, triggerId, contentId],\n  );\n\n  return (\n    <CollapsibleContext.Provider value={ctx}>\n      <div\n        ref={ref}\n        data-state={isOpen ? 'open' : 'closed'}\n        data-disabled={disabled ? '' : undefined}\n        className={cx('ts-collapsible', className)}\n        {...rest}\n      >\n        {children}\n      </div>\n    </CollapsibleContext.Provider>\n  );\n}\n\nexport interface CollapsibleTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  showChevron?: boolean;\n  ref?: Ref<HTMLButtonElement>;\n  children: ReactNode;\n}\n\nexport function CollapsibleTrigger({\n  showChevron = true,\n  className,\n  onClick,\n  children,\n  ref,\n  ...rest\n}: CollapsibleTriggerProps) {\n  const ctx = useContext(CollapsibleContext);\n  if (!ctx) throw new Error('CollapsibleTrigger must be used inside Collapsible');\n\n  return (\n    <button\n      ref={ref}\n      id={ctx.triggerId}\n      type=\"button\"\n      disabled={ctx.disabled}\n      aria-expanded={ctx.open}\n      aria-controls={ctx.contentId}\n      data-state={ctx.open ? 'open' : 'closed'}\n      className={cx('ts-collapsible-trigger', className)}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented && !ctx.disabled) {\n          ctx.setOpen(!ctx.open);\n        }\n      }}\n      {...rest}\n    >\n      <span className=\"ts-collapsible-trigger-label\">{children}</span>\n      {showChevron && (\n        <ChevronDownIcon size={16} className=\"ts-collapsible-chevron\" aria-hidden=\"true\" />\n      )}\n    </button>\n  );\n}\n\nexport interface CollapsibleContentProps extends HTMLAttributes<HTMLDivElement> {\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function CollapsibleContent({\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: CollapsibleContentProps) {\n  const ctx = useContext(CollapsibleContext);\n  if (!ctx) throw new Error('CollapsibleContent must be used inside Collapsible');\n\n  const motionCtx = useMotionConfig();\n  const resolved = motionCtx.resolvePreset('accordionExpand');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  return (\n    <div\n      ref={ref}\n      id={ctx.contentId}\n      role=\"region\"\n      aria-labelledby={ctx.triggerId}\n      aria-hidden={!ctx.open}\n      data-state={ctx.open ? 'open' : 'closed'}\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx(\n        'ts-collapsible-content',\n        ctx.open && 'ts-collapsible-content--open',\n        className,\n      )}\n      style={{\n        ...(isStatic ? undefined : toMotionCssVars(resolved)),\n        ...style,\n      }}\n      {...rest}\n    >\n      <div className=\"ts-collapsible-inner\">{children}</div>\n    </div>\n  );\n}\n",
+      "sha256": "8da83b1f4d2c8de834999ab05e90d803c4f4658527c410596b3e4c8610271eaf",
+      "size": 4058,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "hooks",
+    "icons",
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "accordionExpand"
+  ],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "tier-1-css",
+  "motionPreset": "accordionExpand",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add collapsible",
+    "Import from '@/components/ui/collapsible'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "39ba7a99c6a1396d8fdc2edcec12fb9f8b1b5ff4b9560f6520135872a151585b"
+}

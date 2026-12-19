@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "alert",
+  "name": "Alert",
+  "description": "Inline semantic banner with hairline framing, actions, and dismiss trigger.",
+  "category": "feedback",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "feedback",
+    "banner"
+  ],
+  "exports": [
+    "Alert",
+    "AlertTitle",
+    "AlertDescription",
+    "AlertActions"
+  ],
+  "files": [
+    {
+      "path": "components/alert/alert.tsx",
+      "target": "components/ui/alert.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport {\n  AlertCircleIcon,\n  AlertTriangleIcon,\n  CheckCircleIcon,\n  CloseIcon,\n  InfoIcon,\n} from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\n\nexport type AlertTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';\nexport type AlertVariant = 'subtle' | 'outline' | 'solid';\n\nexport interface AlertProps extends HTMLAttributes<HTMLDivElement> {\n  tone?: AlertTone;\n  variant?: AlertVariant;\n  icon?: ReactNode | false;\n  dismissible?: boolean;\n  onDismiss?: () => void;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nconst DEFAULT_ICONS: Record<AlertTone, ReactNode> = {\n  neutral: <InfoIcon size={17} />,\n  info: <InfoIcon size={17} />,\n  success: <CheckCircleIcon size={17} />,\n  warning: <AlertTriangleIcon size={17} />,\n  danger: <AlertCircleIcon size={17} />,\n};\n\nexport function Alert({\n  tone = 'info',\n  variant = 'subtle',\n  icon,\n  dismissible = false,\n  onDismiss,\n  className,\n  children,\n  ref,\n  ...rest\n}: AlertProps) {\n  const renderedIcon = icon === false ? null : (icon ?? DEFAULT_ICONS[tone]);\n\n  return (\n    <div\n      ref={ref}\n      role={tone === 'danger' || tone === 'warning' ? 'alert' : 'status'}\n      className={cx('ts-alert', `ts-alert--${tone}`, `ts-alert--${variant}`, className)}\n      {...rest}\n    >\n      {renderedIcon && (\n        <span className=\"ts-alert-icon\" aria-hidden=\"true\">\n          {renderedIcon}\n        </span>\n      )}\n      <div className=\"ts-alert-body\">{children}</div>\n      {dismissible && (\n        <button\n          type=\"button\"\n          aria-label=\"Dismiss alert\"\n          className=\"ts-alert-dismiss\"\n          onClick={onDismiss}\n        >\n          <CloseIcon size={14} />\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport function AlertTitle({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div ref={ref} className={cx('ts-alert-title', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n\nexport function AlertDescription({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div ref={ref} className={cx('ts-alert-description', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n\nexport function AlertActions({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div ref={ref} className={cx('ts-alert-actions', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n",
+      "sha256": "0ca1991fd833eea4697040b1eb21144721e3ddd2c85d5c869ca4ca4d8ad0a121",
+      "size": 2601,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add alert",
+    "Import from '@/components/ui/alert'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "80cb5bc513aaa369f0a8672e76220fe16072c0805788b1143aa1217f99374b37"
+}

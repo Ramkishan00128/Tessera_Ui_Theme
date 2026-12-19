@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "particle-canvas",
+  "name": "ParticleCanvas",
+  "description": "Token-colored HTML5 canvas constellation with Visibility API pause and ResizeObserver scaling.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "animation",
+    "canvas",
+    "particles"
+  ],
+  "exports": [
+    "ParticleCanvas",
+    "ParticleCanvasProps"
+  ],
+  "files": [
+    {
+      "path": "components/particle-canvas/particle-canvas.tsx",
+      "target": "components/ui/particle-canvas.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface ParticleCanvasProps extends HTMLAttributes<HTMLDivElement> {\n  density?: number;\n  maxLinkDistance?: number;\n  interactive?: boolean;\n  paused?: boolean;\n  height?: number;\n  disableMotion?: boolean;\n  children?: ReactNode;\n  ref?: Ref<HTMLDivElement>;\n}\n\ninterface ParticleNode {\n  x: number;\n  y: number;\n  vx: number;\n  vy: number;\n  r: number;\n}\n\nexport function ParticleCanvas({\n  density = 36,\n  maxLinkDistance = 95,\n  interactive = true,\n  paused = false,\n  height = 240,\n  disableMotion = false,\n  className,\n  children,\n  ref,\n  ...rest\n}: ParticleCanvasProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const staticMode = disableMotion || paused || reducedMotion || !enabled;\n\n  const canvasRef = useRef<HTMLCanvasElement | null>(null);\n  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({\n    x: 0,\n    y: 0,\n    active: false,\n  });\n  const [hiddenByVisibility, setHiddenByVisibility] = useState(false);\n\n  useEffect(() => {\n    const onVisibilityChange = () => {\n      setHiddenByVisibility(document.visibilityState === 'hidden');\n    };\n    document.addEventListener('visibilitychange', onVisibilityChange);\n    return () => document.removeEventListener('visibilitychange', onVisibilityChange);\n  }, []);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext('2d');\n    if (!ctx) return;\n\n    const count = Math.max(8, Math.min(90, density));\n    const nodes: ParticleNode[] = Array.from({ length: count }, (_, idx) => {\n      const angle = (idx / count) * Math.PI * 2;\n      const speed = 0.25 + (idx % 4) * 0.1;\n      return {\n        x: ((idx * 73) % 100) / 100,\n        y: ((idx * 47) % 100) / 100,\n        vx: Math.cos(angle) * speed,\n        vy: Math.sin(angle) * speed,\n        r: 1.5 + (idx % 3) * 0.6,\n      };\n    });\n\n    const readTokenColors = () => {\n      const styles = window.getComputedStyle(canvas);\n      const accent =\n        styles.getPropertyValue('--ts-accent-solid').trim() || styles.color || 'currentColor';\n      const inkMuted = styles.getPropertyValue('--ts-ink-muted').trim() || accent;\n      return { accent, inkMuted };\n    };\n\n    const resize = () => {\n      const rect = canvas.getBoundingClientRect();\n      const dpr = Math.min(2, window.devicePixelRatio || 1);\n      const w = Math.max(1, rect.width || 480);\n      const h = Math.max(1, rect.height || height);\n      canvas.width = Math.round(w * dpr);\n      canvas.height = Math.round(h * dpr);\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      return { w, h };\n    };\n\n    let dims = resize();\n    const scaled = nodes.map((n) => ({\n      ...n,\n      x: n.x * dims.w,\n      y: n.y * dims.h,\n    }));\n\n    const obs =\n      typeof ResizeObserver !== 'undefined'\n        ? new ResizeObserver(() => {\n            dims = resize();\n          })\n        : null;\n    obs?.observe(canvas);\n\n    let rafId = 0;\n\n    const drawFrame = (advance: boolean) => {\n      const { accent, inkMuted } = readTokenColors();\n      const { w, h } = dims;\n      ctx.clearRect(0, 0, w, h);\n\n      for (let i = 0; i < scaled.length; i += 1) {\n        const p = scaled[i]!;\n        if (advance) {\n          p.x += p.vx;\n          p.y += p.vy;\n          if (p.x < 0 || p.x > w) p.vx *= -1;\n          if (p.y < 0 || p.y > h) p.vy *= -1;\n          p.x = Math.max(0, Math.min(w, p.x));\n          p.y = Math.max(0, Math.min(h, p.y));\n\n          if (interactive && pointerRef.current.active) {\n            const dx = pointerRef.current.x - p.x;\n            const dy = pointerRef.current.y - p.y;\n            const dist = Math.hypot(dx, dy);\n            if (dist > 0 && dist < 110) {\n              p.x += (dx / dist) * 0.35;\n              p.y += (dy / dist) * 0.35;\n            }\n          }\n        }\n\n        ctx.beginPath();\n        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);\n        ctx.fillStyle = accent;\n        ctx.globalAlpha = 0.72;\n        ctx.fill();\n\n        for (let j = i + 1; j < scaled.length; j += 1) {\n          const q = scaled[j]!;\n          const dist = Math.hypot(p.x - q.x, p.y - q.y);\n          if (dist < maxLinkDistance) {\n            ctx.beginPath();\n            ctx.moveTo(p.x, p.y);\n            ctx.lineTo(q.x, q.y);\n            ctx.strokeStyle = inkMuted;\n            ctx.globalAlpha = (1 - dist / maxLinkDistance) * 0.28;\n            ctx.lineWidth = 1;\n            ctx.stroke();\n          }\n        }\n      }\n      ctx.globalAlpha = 1;\n    };\n\n    if (staticMode || hiddenByVisibility) {\n      drawFrame(false);\n    } else {\n      const loop = () => {\n        drawFrame(true);\n        rafId = window.requestAnimationFrame(loop);\n      };\n      rafId = window.requestAnimationFrame(loop);\n    }\n\n    return () => {\n      if (rafId) window.cancelAnimationFrame(rafId);\n      obs?.disconnect();\n    };\n  }, [density, height, hiddenByVisibility, interactive, maxLinkDistance, staticMode]);\n\n  return (\n    <div\n      ref={ref}\n      data-motion-reduced={staticMode ? 'true' : undefined}\n      className={cx('ts-particle-canvas-wrap', className)}\n      style={{ minHeight: `${height}px` }}\n      onPointerMove={(e) => {\n        if (!interactive || !canvasRef.current) return;\n        const rect = canvasRef.current.getBoundingClientRect();\n        pointerRef.current = {\n          x: e.clientX - rect.left,\n          y: e.clientY - rect.top,\n          active: true,\n        };\n      }}\n      onPointerLeave={() => {\n        pointerRef.current.active = false;\n      }}\n      {...rest}\n    >\n      <canvas ref={canvasRef} className=\"ts-particle-canvas\" aria-hidden=\"true\" />\n      {children && <div className=\"ts-particle-canvas-overlay\">{children}</div>}\n    </div>\n  );\n}\n",
+      "sha256": "9abe7cfcb82b154bcec622c63bcbffb15aad1031671c8c26018616cf4dcdd3f5",
+      "size": 5898,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "cinematic"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "cinematic",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add particle-canvas",
+    "Import from '@/components/ui/particle-canvas'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "3768b2a684555259cf7f673d9917c1352ed2677252192de7dc80f4c6693d1c6e"
+}

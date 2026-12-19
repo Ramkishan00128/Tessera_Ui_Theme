@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "animated-gradient-border",
+  "name": "AnimatedGradientBorder",
+  "description": "Token-tinted animated gradient perimeter with static reduced-motion fallback.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "animation",
+    "border"
+  ],
+  "exports": [
+    "AnimatedGradientBorder",
+    "AnimatedGradientBorderProps"
+  ],
+  "files": [
+    {
+      "path": "components/animated-gradient-border/animated-gradient-border.tsx",
+      "target": "components/ui/animated-gradient-border.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface AnimatedGradientBorderProps extends HTMLAttributes<HTMLDivElement> {\n  thickness?: number;\n  speed?: 'slow' | 'normal' | 'fast';\n  paused?: boolean;\n  tone?: 'accent' | 'spectrum' | 'semantic';\n  disableMotion?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function AnimatedGradientBorder({\n  thickness = 1.5,\n  speed = 'normal',\n  paused = false,\n  tone = 'accent',\n  disableMotion = false,\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: AnimatedGradientBorderProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const staticMode = disableMotion || paused || reducedMotion || !enabled;\n\n  const durationMs = speed === 'fast' ? 2400 : speed === 'slow' ? 7200 : 4400;\n\n  return (\n    <div\n      ref={ref}\n      data-paused={staticMode ? 'true' : undefined}\n      className={cx(\n        'ts-animated-border',\n        `ts-animated-border--${tone}`,\n        staticMode && 'ts-animated-border--static',\n        className,\n      )}\n      style={\n        {\n          '--ts-grad-border-width': `${thickness}px`,\n          '--ts-grad-border-duration': `${durationMs}ms`,\n          ...style,\n        } as CSSProperties\n      }\n      {...rest}\n    >\n      <div className=\"ts-animated-border-content\">{children}</div>\n    </div>\n  );\n}\n",
+      "sha256": "8d49be7a246a1d9c312fe3f5c02216762e3458dc81022a45b365507c08ef1156",
+      "size": 1474,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "smooth"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-1-css",
+  "motionPreset": "smooth",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add animated-gradient-border",
+    "Import from '@/components/ui/animated-gradient-border'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "300071476c31c242e766678b926df249e5e029d6145a9c6f98aa1006f8032b91"
+}

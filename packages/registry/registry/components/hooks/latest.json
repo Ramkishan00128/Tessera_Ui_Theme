@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "hooks",
+  "name": "Tessera Hooks",
+  "description": "Accessible React hooks including useControllableState, useId, useReducedMotion, and useMediaQuery.",
+  "category": "core",
+  "type": "hook",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "hooks",
+    "a11y"
+  ],
+  "exports": [
+    "useControllableState",
+    "useId",
+    "useReducedMotion",
+    "useFocusReturn"
+  ],
+  "files": [
+    {
+      "path": "hooks/index.ts",
+      "target": "hooks/use-tessera.ts",
+      "type": "hook",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useEffect,\n  useId as useReactId,\n  useLayoutEffect,\n  useRef,\n  useState,\n  useSyncExternalStore,\n  type RefCallback,\n  type RefObject,\n} from 'react';\nimport {\n  BREAKPOINT_QUERIES,\n  composeRefs,\n  isBrowser,\n  resolveResponsiveValue,\n  type BreakpointKey,\n  type PossibleRef,\n  type ResponsiveValue,\n} from '@tessera-ui/utils';\n\nexport const useIsomorphicLayoutEffect = isBrowser ? useLayoutEffect : useEffect;\n\nexport function useId(deterministicId?: string): string {\n  const reactId = useReactId();\n  return deterministicId ?? `ts-${reactId}`;\n}\n\nexport interface UseControllableStateOptions<T> {\n  prop?: T;\n  defaultProp: T;\n  onChange?: (value: T) => void;\n}\n\nexport function useControllableState<T>({\n  prop,\n  defaultProp,\n  onChange,\n}: UseControllableStateOptions<T>): [T, (next: T | ((prev: T) => T)) => void] {\n  const [uncontrolled, setUncontrolled] = useState<T>(defaultProp);\n  const isControlled = prop !== undefined;\n  const value = isControlled ? prop : uncontrolled;\n\n  const valueRef = useRef(value);\n  const onChangeRef = useRef(onChange);\n\n  useIsomorphicLayoutEffect(() => {\n    valueRef.current = value;\n    onChangeRef.current = onChange;\n  }, [value, onChange]);\n\n  const setValue = useCallback(\n    (next: T | ((prev: T) => T)) => {\n      const nextValue =\n        typeof next === 'function' ? (next as (prev: T) => T)(valueRef.current) : next;\n\n      if (!Object.is(nextValue, valueRef.current)) {\n        if (!isControlled) {\n          setUncontrolled(nextValue);\n        }\n        onChangeRef.current?.(nextValue);\n      }\n    },\n    [isControlled],\n  );\n\n  return [value, setValue];\n}\n\nexport function useMediaQuery(query: string, fallback = false): boolean {\n  const subscribe = useCallback(\n    (onStoreChange: () => void) => {\n      if (!isBrowser || typeof window.matchMedia !== 'function') {\n        return () => {};\n      }\n      const mql = window.matchMedia(query);\n      mql.addEventListener('change', onStoreChange);\n      return () => mql.removeEventListener('change', onStoreChange);\n    },\n    [query],\n  );\n\n  const getSnapshot = useCallback(() => {\n    if (!isBrowser || typeof window.matchMedia !== 'function') return fallback;\n    return window.matchMedia(query).matches;\n  }, [query, fallback]);\n\n  const getServerSnapshot = useCallback(() => fallback, [fallback]);\n\n  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);\n}\n\nexport function useReducedMotion(): boolean {\n  return useMediaQuery('(prefers-reduced-motion: reduce)', false);\n}\n\nexport function useBreakpoint(): BreakpointKey {\n  const isXs = useMediaQuery(BREAKPOINT_QUERIES.xs, false);\n  const isSm = useMediaQuery(BREAKPOINT_QUERIES.sm, false);\n  const isMd = useMediaQuery(BREAKPOINT_QUERIES.md, false);\n  const isLg = useMediaQuery(BREAKPOINT_QUERIES.lg, false);\n  const isXl = useMediaQuery(BREAKPOINT_QUERIES.xl, false);\n  const is2xl = useMediaQuery(BREAKPOINT_QUERIES['2xl'], false);\n\n  if (is2xl) return '2xl';\n  if (isXl) return 'xl';\n  if (isLg) return 'lg';\n  if (isMd) return 'md';\n  if (isSm) return 'sm';\n  if (isXs) return 'xs';\n  return 'base';\n}\n\nexport function useResponsiveValue<T>(value: ResponsiveValue<T>): T | undefined {\n  const bp = useBreakpoint();\n  return resolveResponsiveValue(value, bp);\n}\n\nexport function usePrevious<T>(value: T): T | undefined {\n  const [state, setState] = useState<{ current: T; previous: T | undefined }>({\n    current: value,\n    previous: undefined,\n  });\n\n  if (!Object.is(state.current, value)) {\n    setState({ current: value, previous: state.current });\n  }\n\n  return state.previous;\n}\n\nexport function useEventListener<K extends keyof WindowEventMap>(\n  target: RefObject<EventTarget | null> | EventTarget | null | undefined,\n  eventName: K,\n  handler: (event: WindowEventMap[K]) => void,\n  options?: AddEventListenerOptions,\n): void {\n  const handlerRef = useRef(handler);\n\n  useIsomorphicLayoutEffect(() => {\n    handlerRef.current = handler;\n  }, [handler]);\n\n  useEffect(() => {\n    const resolved =\n      target && 'current' in target ? target.current : (target ?? (isBrowser ? window : null));\n    if (!resolved) return;\n\n    const listener = (evt: Event) => handlerRef.current(evt as WindowEventMap[K]);\n    resolved.addEventListener(eventName, listener, options);\n    return () => resolved.removeEventListener(eventName, listener, options);\n  }, [target, eventName, options]);\n}\n\nexport function useComposedRefs<T>(...refs: Array<PossibleRef<T>>): RefCallback<T> {\n  const refsRef = useRef(refs);\n\n  useIsomorphicLayoutEffect(() => {\n    refsRef.current = refs;\n  });\n\n  return useCallback((node: T | null) => composeRefs(...refsRef.current)(node), []);\n}\n\nexport function useOutsideClick(\n  ref: RefObject<HTMLElement | null>,\n  handler: (event: PointerEvent) => void,\n  enabled = true,\n): void {\n  const handlerRef = useRef(handler);\n\n  useIsomorphicLayoutEffect(() => {\n    handlerRef.current = handler;\n  }, [handler]);\n\n  useEffect(() => {\n    if (!enabled || !isBrowser) return;\n\n    const listener = (event: PointerEvent) => {\n      const root = ref.current;\n      if (!root || !(event.target instanceof Node)) return;\n      if (!root.contains(event.target)) {\n        handlerRef.current(event);\n      }\n    };\n\n    document.addEventListener('pointerdown', listener, true);\n    return () => document.removeEventListener('pointerdown', listener, true);\n  }, [ref, enabled]);\n}\n\nlet activeScrollLocks = 0;\nlet savedBodyOverflow = '';\nlet savedBodyPaddingRight = '';\n\nexport function useScrollLock(locked: boolean): void {\n  useIsomorphicLayoutEffect(() => {\n    if (!locked || !isBrowser) return;\n\n    if (activeScrollLocks === 0) {\n      savedBodyOverflow = document.body.style.overflow;\n      savedBodyPaddingRight = document.body.style.paddingRight;\n      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;\n      document.body.style.overflow = 'hidden';\n      if (scrollbarWidth > 0) {\n        const computedPadding = Number.parseFloat(\n          window.getComputedStyle(document.body).paddingRight || '0',\n        );\n        document.body.style.paddingRight = `${computedPadding + scrollbarWidth}px`;\n      }\n    }\n\n    activeScrollLocks += 1;\n    return () => {\n      activeScrollLocks = Math.max(0, activeScrollLocks - 1);\n      if (activeScrollLocks === 0) {\n        document.body.style.overflow = savedBodyOverflow;\n        document.body.style.paddingRight = savedBodyPaddingRight;\n      }\n    };\n  }, [locked]);\n}\n\nexport function useFocusReturn(\n  active: boolean,\n  restoreTarget?: RefObject<HTMLElement | null>,\n): void {\n  const previousFocusRef = useRef<HTMLElement | null>(null);\n\n  useEffect(() => {\n    if (!active || !isBrowser) return;\n    previousFocusRef.current = document.activeElement as HTMLElement | null;\n    const targetRef = restoreTarget;\n\n    return () => {\n      const target = targetRef?.current ?? previousFocusRef.current;\n      if (target && typeof target.focus === 'function' && target.isConnected) {\n        target.focus();\n      }\n    };\n  }, [active, restoreTarget]);\n}\n\nexport function useTypeahead(resetMs = 500) {\n  const bufferRef = useRef('');\n  const timerRef = useRef<number | undefined>(undefined);\n\n  useEffect(() => {\n    return () => {\n      if (timerRef.current !== undefined && isBrowser) {\n        window.clearTimeout(timerRef.current);\n      }\n    };\n  }, []);\n\n  const pushCharacter = useCallback(\n    (char: string): string => {\n      if (timerRef.current !== undefined && isBrowser) {\n        window.clearTimeout(timerRef.current);\n      }\n      bufferRef.current += char;\n      if (isBrowser) {\n        timerRef.current = window.setTimeout(() => {\n          bufferRef.current = '';\n        }, resetMs);\n      }\n      return bufferRef.current;\n    },\n    [resetMs],\n  );\n\n  const reset = useCallback(() => {\n    bufferRef.current = '';\n    if (timerRef.current !== undefined && isBrowser) {\n      window.clearTimeout(timerRef.current);\n    }\n  }, []);\n\n  return { pushCharacter, reset };\n}\n",
+      "sha256": "82d6a4ae2b6d1c40217cb30bc1baeec559b62528f024f162af6094481ac9c9df",
+      "size": 8029,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "isBrowser"
+  ],
+  "requiredCss": [],
+  "requiredTokens": [],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [],
+  "accessibilityNotes": [],
+  "license": "Apache-2.0",
+  "checksum": "eae1422ebb5855722fe425a75b6a3f6b2991dc7e4c90b170f298e84184ad1a0c"
+}

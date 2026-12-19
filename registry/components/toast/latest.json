@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "toast",
+  "name": "Toast",
+  "description": "Queued live-region toast system with hover/focus timer pause and undo actions.",
+  "category": "feedback",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "feedback",
+    "notification"
+  ],
+  "exports": [
+    "ToastProvider",
+    "Toaster",
+    "useToast"
+  ],
+  "files": [
+    {
+      "path": "components/toast/toast.tsx",
+      "target": "components/ui/toast.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type ReactNode,\n} from 'react';\nimport {\n  AlertCircleIcon,\n  AlertTriangleIcon,\n  CheckCircleIcon,\n  CloseIcon,\n  InfoIcon,\n} from '@tessera-ui/icons';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport { cx, isBrowser } from '@tessera-ui/utils';\n\nexport type ToastTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';\nexport type ToastPosition = 'top-right' | 'bottom-right' | 'top-center' | 'bottom-center';\n\nexport interface ToastOptions {\n  id?: string;\n  title: string;\n  description?: string;\n  tone?: ToastTone;\n  durationMs?: number;\n  action?: {\n    label: string;\n    onClick: () => void;\n  };\n}\n\nexport interface ToastItem extends Required<\n  Pick<ToastOptions, 'id' | 'title' | 'tone' | 'durationMs'>\n> {\n  description?: string;\n  action?: ToastOptions['action'];\n}\n\ninterface ToastContextValue {\n  toasts: ToastItem[];\n  toast: (options: ToastOptions) => string;\n  dismiss: (id: string) => void;\n  dismissAll: () => void;\n}\n\nconst ToastContext = createContext<ToastContextValue | null>(null);\n\nconst TONE_ICONS: Record<ToastTone, ReactNode> = {\n  neutral: <InfoIcon size={16} />,\n  info: <InfoIcon size={16} />,\n  success: <CheckCircleIcon size={16} />,\n  warning: <AlertTriangleIcon size={16} />,\n  danger: <AlertCircleIcon size={16} />,\n};\n\nexport interface ToastProviderProps {\n  position?: ToastPosition;\n  maxVisible?: number;\n  children: ReactNode;\n}\n\nexport function ToastProvider({\n  position = 'bottom-right',\n  maxVisible = 4,\n  children,\n}: ToastProviderProps) {\n  const [toasts, setToasts] = useState<ToastItem[]>([]);\n  const timersRef = useRef<Map<string, number>>(new Map());\n  const counterRef = useRef(0);\n\n  const dismiss = useCallback((id: string) => {\n    const timer = timersRef.current.get(id);\n    if (timer !== undefined && isBrowser) {\n      window.clearTimeout(timer);\n      timersRef.current.delete(id);\n    }\n    setToasts((prev) => prev.filter((item) => item.id !== id));\n  }, []);\n\n  const dismissAll = useCallback(() => {\n    if (isBrowser) {\n      timersRef.current.forEach((timer) => window.clearTimeout(timer));\n    }\n    timersRef.current.clear();\n    setToasts([]);\n  }, []);\n\n  const scheduleAutoDismiss = useCallback(\n    (id: string, durationMs: number) => {\n      if (!isBrowser || durationMs <= 0) return;\n      const existing = timersRef.current.get(id);\n      if (existing !== undefined) window.clearTimeout(existing);\n      const timer = window.setTimeout(() => {\n        dismiss(id);\n      }, durationMs);\n      timersRef.current.set(id, timer);\n    },\n    [dismiss],\n  );\n\n  const toast = useCallback(\n    (options: ToastOptions) => {\n      const id = options.id ?? `ts-toast-${++counterRef.current}`;\n      const durationMs = options.durationMs ?? 4500;\n      const item: ToastItem = {\n        id,\n        title: options.title,\n        description: options.description,\n        tone: options.tone ?? 'neutral',\n        durationMs,\n        action: options.action,\n      };\n      setToasts((prev) => [...prev.filter((t) => t.id !== id), item].slice(-maxVisible));\n      scheduleAutoDismiss(id, durationMs);\n      return id;\n    },\n    [maxVisible, scheduleAutoDismiss],\n  );\n\n  useEffect(() => {\n    const map = timersRef.current;\n    return () => {\n      if (isBrowser) {\n        map.forEach((timer) => window.clearTimeout(timer));\n      }\n      map.clear();\n    };\n  }, []);\n\n  const ctx = useMemo(\n    () => ({ toasts, toast, dismiss, dismissAll }),\n    [toasts, toast, dismiss, dismissAll],\n  );\n\n  return (\n    <ToastContext.Provider value={ctx}>\n      {children}\n      <Toaster\n        toasts={toasts}\n        position={position}\n        onDismiss={dismiss}\n        onPause={(id) => {\n          const timer = timersRef.current.get(id);\n          if (timer !== undefined && isBrowser) {\n            window.clearTimeout(timer);\n            timersRef.current.delete(id);\n          }\n        }}\n        onResume={(item) => scheduleAutoDismiss(item.id, item.durationMs)}\n      />\n    </ToastContext.Provider>\n  );\n}\n\nexport function useToast() {\n  const ctx = useContext(ToastContext);\n  if (!ctx) {\n    throw new Error('useToast must be used within a ToastProvider');\n  }\n  return ctx;\n}\n\nexport interface ToasterProps {\n  toasts: ToastItem[];\n  position?: ToastPosition;\n  onDismiss: (id: string) => void;\n  onPause?: (id: string) => void;\n  onResume?: (item: ToastItem) => void;\n}\n\nexport function Toaster({\n  toasts,\n  position = 'bottom-right',\n  onDismiss,\n  onPause,\n  onResume,\n}: ToasterProps) {\n  const motionCtx = useMotionConfig();\n  const resolved = motionCtx.resolvePreset('toastSlide');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  return (\n    <div\n      role=\"region\"\n      aria-label=\"Notifications\"\n      aria-live=\"polite\"\n      className={cx('ts-toaster', `ts-toaster--${position}`)}\n    >\n      {toasts.map((item) => (\n        <div\n          key={item.id}\n          role=\"status\"\n          data-motion-preset={isStatic ? undefined : 'toastSlide'}\n          data-motion-reduced={isStatic ? 'true' : undefined}\n          className={cx('ts-toast', `ts-toast--${item.tone}`)}\n          style={isStatic ? undefined : toMotionCssVars(resolved)}\n          onMouseEnter={() => onPause?.(item.id)}\n          onMouseLeave={() => onResume?.(item)}\n          onFocus={() => onPause?.(item.id)}\n          onBlur={() => onResume?.(item)}\n        >\n          <span className=\"ts-toast-icon\" aria-hidden=\"true\">\n            {TONE_ICONS[item.tone]}\n          </span>\n          <div className=\"ts-toast-body\">\n            <div className=\"ts-toast-title\">{item.title}</div>\n            {item.description && <div className=\"ts-toast-desc\">{item.description}</div>}\n          </div>\n          {item.action && (\n            <button\n              type=\"button\"\n              className=\"ts-toast-action\"\n              onClick={() => {\n                item.action?.onClick();\n                onDismiss(item.id);\n              }}\n            >\n              {item.action.label}\n            </button>\n          )}\n          <button\n            type=\"button\"\n            aria-label={`Close ${item.title}`}\n            className=\"ts-toast-dismiss\"\n            onClick={() => onDismiss(item.id)}\n          >\n            <CloseIcon size={14} />\n          </button>\n        </div>\n      ))}\n    </div>\n  );\n}\n",
+      "sha256": "bea3dea4562730a16667d0a686330e94b782455ec5b5a6aca0ee089939953d4b",
+      "size": 6434,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "toastSlide"
+  ],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "tier-1-css",
+  "motionPreset": "toastSlide",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add toast",
+    "Import from '@/components/ui/toast'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "2ce66e9a9a6ed8c34dda92d7f2a2f86bcef11e883fbfb91ace49b58a87325814"
+}

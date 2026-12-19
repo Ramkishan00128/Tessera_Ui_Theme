@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "interactive-background",
+  "name": "InteractiveBackground",
+  "description": "Grid, dot-matrix, and aurora ambient surfaces with subtle pointer aura.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "animation",
+    "background"
+  ],
+  "exports": [
+    "InteractiveBackground",
+    "InteractiveBackgroundProps"
+  ],
+  "files": [
+    {
+      "path": "components/interactive-background/interactive-background.tsx",
+      "target": "components/ui/interactive-background.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useRef,\n  type HTMLAttributes,\n  type PointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useMotionConfig, useSafeAnimationFrame } from '@tessera-ui/motion';\nimport { composeRefs, cx } from '@tessera-ui/utils';\n\nexport type InteractiveBackgroundVariant = 'grid' | 'dots' | 'aurora';\n\nexport interface InteractiveBackgroundProps extends HTMLAttributes<HTMLDivElement> {\n  variant?: InteractiveBackgroundVariant;\n  disableMotion?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function InteractiveBackground({\n  variant = 'grid',\n  disableMotion = false,\n  className,\n  onPointerMove,\n  onPointerLeave,\n  children,\n  ref,\n  ...rest\n}: InteractiveBackgroundProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const motionSuppressed = disableMotion || reducedMotion || !enabled;\n  const bgRef = useRef<HTMLDivElement | null>(null);\n  const { schedule, cancel } = useSafeAnimationFrame();\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerMove?.(event);\n      if (motionSuppressed || !bgRef.current) return;\n      const rect = bgRef.current.getBoundingClientRect();\n      const x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;\n      const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;\n      schedule(() => {\n        const el = bgRef.current;\n        if (!el) return;\n        el.style.setProperty('--ts-bg-px', `${x.toFixed(1)}%`);\n        el.style.setProperty('--ts-bg-py', `${y.toFixed(1)}%`);\n      });\n    },\n    [motionSuppressed, onPointerMove, schedule],\n  );\n\n  const handlePointerLeave = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerLeave?.(event);\n      cancel();\n      if (bgRef.current) {\n        bgRef.current.style.setProperty('--ts-bg-px', '50%');\n        bgRef.current.style.setProperty('--ts-bg-py', '50%');\n      }\n    },\n    [cancel, onPointerLeave],\n  );\n\n  return (\n    <div\n      ref={composeRefs(ref, bgRef)}\n      data-variant={variant}\n      data-motion-reduced={motionSuppressed ? 'true' : undefined}\n      className={cx('ts-interactive-bg', `ts-interactive-bg--${variant}`, className)}\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      {...rest}\n    >\n      <div className=\"ts-interactive-bg-pattern\" aria-hidden=\"true\" />\n      {!motionSuppressed && <div className=\"ts-interactive-bg-aura\" aria-hidden=\"true\" />}\n      <div className=\"ts-interactive-bg-content\">{children}</div>\n    </div>\n  );\n}\n",
+      "sha256": "e047486d085808007aadbea072122fe1dd2a110fa4657b7a843db9bd460ef611",
+      "size": 2578,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "subtle"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "subtle",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add interactive-background",
+    "Import from '@/components/ui/interactive-background'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "2327984965fb0aecc227aa1a774c66c425c6168ef959d72baf6355a6c600e6fe"
+}

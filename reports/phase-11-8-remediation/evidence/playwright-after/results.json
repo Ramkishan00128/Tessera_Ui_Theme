@@ -1,0 +1,587 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/app/applet/node_modules/.bin/playwright",
+      "test",
+      "--config=playwright.config.ts"
+    ],
+    "configFile": "/app/applet/playwright.config.ts",
+    "rootDir": "/app/applet/tests/e2e/phase11",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/app/applet/test-results/phase11/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/app/applet/tests/e2e/phase11",
+        "testIgnore": [],
+        "testMatch": ["**/*.@(spec|test).?(c|m)[jt]s?(x)"],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/app/applet/test-results/phase11/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/app/applet/tests/e2e/phase11",
+        "snapshotDir": "/app/applet/tests/e2e/phase11",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "headless": true,
+          "ignoreHTTPSErrors": false,
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "launchOptions": {
+            "executablePath": "/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-linux64/chrome-headless-shell"
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      ["list", null],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report/phase11",
+          "open": "never"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "test-results/phase11/junit.xml"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/phase11/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4173 --host 127.0.0.1 --strictPort",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "accessibility.spec.ts",
+      "file": "accessibility.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Accessibility & Reduced Motion",
+          "file": "accessibility.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "passes Playwright axe-core scans, keyboard/focus visibility, dialog behavior, and reduced-motion tokens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "axe-scanner-csp-preload",
+                      "description": "7 connect-src 'self' notices originated inside @axe-core/playwright stylesheet preload during analyze()"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17839,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:55:40.602Z",
+                      "annotations": [
+                        {
+                          "type": "axe-scanner-csp-preload",
+                          "description": "7 connect-src 'self' notices originated inside @axe-core/playwright stylesheet preload during analyze()"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "axe-overview.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-guides.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-components.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-components-dark-preview.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-playground.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-registry.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "axe-theme-studio.json",
+                          "contentType": "application/json",
+                          "body": "W10="
+                        },
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAicGFzc2VzIFBsYXl3cmlnaHQgYXhlLWNvcmUgc2NhbnMsIGtleWJvYXJkL2ZvY3VzIHZpc2liaWxpdHksIGRpYWxvZyBiZWhhdmlvciwgYW5kIHJlZHVjZWQtbW90aW9uIHRva2VucyIsCiAgInRhcmdldE9yaWdpbiI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMiLAogICJjb25zb2xlRXJyb3JzIjogW10sCiAgInBhZ2VFcnJvcnMiOiBbXSwKICAibmV0d29ya0ZhaWx1cmVzIjogW10sCiAgImV4dGVybmFsRm9udEhvc3RzIjogWwogICAgImZvbnRzLmdvb2dsZWFwaXMuY29tIiwKICAgICJmb250cy5nc3RhdGljLmNvbSIKICBdLAogICJ1bmV4cGVjdGVkRXh0ZXJuYWxIb3N0cyI6IFtdCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ddd864604af8a6a0198f-2d02f9340ec26788c9e1",
+              "file": "accessibility.spec.ts",
+              "line": 6,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "playground.spec.ts",
+      "file": "playground.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Interactive Playground & Real Sandbox",
+          "file": "playground.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "switches presets, edits props/code, toggles viewports/themes, and blocks unsafe JSX execution",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3317,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:55:58.709Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAic3dpdGNoZXMgcHJlc2V0cywgZWRpdHMgcHJvcHMvY29kZSwgdG9nZ2xlcyB2aWV3cG9ydHMvdGhlbWVzLCBhbmQgYmxvY2tzIHVuc2FmZSBKU1ggZXhlY3V0aW9uIiwKICAidGFyZ2V0T3JpZ2luIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3MyIsCiAgImNvbnNvbGVFcnJvcnMiOiBbXSwKICAicGFnZUVycm9ycyI6IFtdLAogICJuZXR3b3JrRmFpbHVyZXMiOiBbXSwKICAiZXh0ZXJuYWxGb250SG9zdHMiOiBbCiAgICAiZm9udHMuZ29vZ2xlYXBpcy5jb20iLAogICAgImZvbnRzLmdzdGF0aWMuY29tIgogIF0sCiAgInVuZXhwZWN0ZWRFeHRlcm5hbEhvc3RzIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2c5f0fbdc32fe75ec670-e4bd652f634fff8b865f",
+              "file": "playground.spec.ts",
+              "line": 11,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "portal.spec.ts",
+      "file": "portal.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Documentation Portal",
+          "file": "portal.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "loads homepage, navigates all top routes and Ecosystem tabs, searches docs, and inspects component APIs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6020,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:56:02.056Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAibG9hZHMgaG9tZXBhZ2UsIG5hdmlnYXRlcyBhbGwgdG9wIHJvdXRlcyBhbmQgRWNvc3lzdGVtIHRhYnMsIHNlYXJjaGVzIGRvY3MsIGFuZCBpbnNwZWN0cyBjb21wb25lbnQgQVBJcyIsCiAgInRhcmdldE9yaWdpbiI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMiLAogICJjb25zb2xlRXJyb3JzIjogW10sCiAgInBhZ2VFcnJvcnMiOiBbXSwKICAibmV0d29ya0ZhaWx1cmVzIjogW10sCiAgImV4dGVybmFsRm9udEhvc3RzIjogWwogICAgImZvbnRzLmdvb2dsZWFwaXMuY29tIiwKICAgICJmb250cy5nc3RhdGljLmNvbSIKICBdLAogICJ1bmV4cGVjdGVkRXh0ZXJuYWxIb3N0cyI6IFtdCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "291f6c0e7fe47579f0c2-724670e06af3f614a8d9",
+              "file": "portal.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "responsive.spec.ts",
+      "file": "responsive.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Responsive Viewports",
+          "file": "responsive.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "renders Overview, Components, Playground, and Theme Studio cleanly at 1440x900 (desktop)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3494,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:56:08.093Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAicmVuZGVycyBPdmVydmlldywgQ29tcG9uZW50cywgUGxheWdyb3VuZCwgYW5kIFRoZW1lIFN0dWRpbyBjbGVhbmx5IGF0IDE0NDB4OTAwIChkZXNrdG9wKSIsCiAgInRhcmdldE9yaWdpbiI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMiLAogICJjb25zb2xlRXJyb3JzIjogW10sCiAgInBhZ2VFcnJvcnMiOiBbXSwKICAibmV0d29ya0ZhaWx1cmVzIjogW10sCiAgImV4dGVybmFsRm9udEhvc3RzIjogWwogICAgImZvbnRzLmdvb2dsZWFwaXMuY29tIiwKICAgICJmb250cy5nc3RhdGljLmNvbSIKICBdLAogICJ1bmV4cGVjdGVkRXh0ZXJuYWxIb3N0cyI6IFtdCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e0223b006feb3d306446-079dee078a2f8442133d",
+              "file": "responsive.spec.ts",
+              "line": 15,
+              "column": 5
+            },
+            {
+              "title": "renders Overview, Components, Playground, and Theme Studio cleanly at 1024x768 (compact-desktop)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3225,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:56:11.592Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAicmVuZGVycyBPdmVydmlldywgQ29tcG9uZW50cywgUGxheWdyb3VuZCwgYW5kIFRoZW1lIFN0dWRpbyBjbGVhbmx5IGF0IDEwMjR4NzY4IChjb21wYWN0LWRlc2t0b3ApIiwKICAidGFyZ2V0T3JpZ2luIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3MyIsCiAgImNvbnNvbGVFcnJvcnMiOiBbXSwKICAicGFnZUVycm9ycyI6IFtdLAogICJuZXR3b3JrRmFpbHVyZXMiOiBbXSwKICAiZXh0ZXJuYWxGb250SG9zdHMiOiBbCiAgICAiZm9udHMuZ29vZ2xlYXBpcy5jb20iLAogICAgImZvbnRzLmdzdGF0aWMuY29tIgogIF0sCiAgInVuZXhwZWN0ZWRFeHRlcm5hbEhvc3RzIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e0223b006feb3d306446-63df816deea51f70a548",
+              "file": "responsive.spec.ts",
+              "line": 15,
+              "column": 5
+            },
+            {
+              "title": "renders Overview, Components, Playground, and Theme Studio cleanly at 768x1024 (tablet)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2907,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:56:14.822Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAicmVuZGVycyBPdmVydmlldywgQ29tcG9uZW50cywgUGxheWdyb3VuZCwgYW5kIFRoZW1lIFN0dWRpbyBjbGVhbmx5IGF0IDc2OHgxMDI0ICh0YWJsZXQpIiwKICAidGFyZ2V0T3JpZ2luIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3MyIsCiAgImNvbnNvbGVFcnJvcnMiOiBbXSwKICAicGFnZUVycm9ycyI6IFtdLAogICJuZXR3b3JrRmFpbHVyZXMiOiBbXSwKICAiZXh0ZXJuYWxGb250SG9zdHMiOiBbCiAgICAiZm9udHMuZ29vZ2xlYXBpcy5jb20iLAogICAgImZvbnRzLmdzdGF0aWMuY29tIgogIF0sCiAgInVuZXhwZWN0ZWRFeHRlcm5hbEhvc3RzIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e0223b006feb3d306446-cef2861c4ac0654fea18",
+              "file": "responsive.spec.ts",
+              "line": 15,
+              "column": 5
+            },
+            {
+              "title": "renders Overview, Components, Playground, and Theme Studio cleanly at 390x844 (mobile)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2846,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:56:17.734Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAicmVuZGVycyBPdmVydmlldywgQ29tcG9uZW50cywgUGxheWdyb3VuZCwgYW5kIFRoZW1lIFN0dWRpbyBjbGVhbmx5IGF0IDM5MHg4NDQgKG1vYmlsZSkiLAogICJ0YXJnZXRPcmlnaW4iOiAiaHR0cDovLzEyNy4wLjAuMTo0MTczIiwKICAiY29uc29sZUVycm9ycyI6IFtdLAogICJwYWdlRXJyb3JzIjogW10sCiAgIm5ldHdvcmtGYWlsdXJlcyI6IFtdLAogICJleHRlcm5hbEZvbnRIb3N0cyI6IFsKICAgICJmb250cy5nb29nbGVhcGlzLmNvbSIsCiAgICAiZm9udHMuZ3N0YXRpYy5jb20iCiAgXSwKICAidW5leHBlY3RlZEV4dGVybmFsSG9zdHMiOiBbXQp9"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e0223b006feb3d306446-f6a935a81b6b588c6f4c",
+              "file": "responsive.spec.ts",
+              "line": 15,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "theme-studio.spec.ts",
+      "file": "theme-studio.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Theme Studio & Persistence",
+          "file": "theme-studio.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "switches built-in themes, customizes colors, tests undo/redo, rejects unsafe imports, exports, and persists across reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5521,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:56:20.604Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAic3dpdGNoZXMgYnVpbHQtaW4gdGhlbWVzLCBjdXN0b21pemVzIGNvbG9ycywgdGVzdHMgdW5kby9yZWRvLCByZWplY3RzIHVuc2FmZSBpbXBvcnRzLCBleHBvcnRzLCBhbmQgcGVyc2lzdHMgYWNyb3NzIHJlbG9hZCIsCiAgInRhcmdldE9yaWdpbiI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMiLAogICJjb25zb2xlRXJyb3JzIjogW10sCiAgInBhZ2VFcnJvcnMiOiBbXSwKICAibmV0d29ya0ZhaWx1cmVzIjogW10sCiAgImV4dGVybmFsRm9udEhvc3RzIjogWwogICAgImZvbnRzLmdvb2dsZWFwaXMuY29tIiwKICAgICJmb250cy5nc3RhdGljLmNvbSIKICBdLAogICJ1bmV4cGVjdGVkRXh0ZXJuYWxIb3N0cyI6IFtdCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "ee4afeef0b284719a3a5-e6cfe77596bb42d57608",
+              "file": "theme-studio.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T06:55:38.232Z",
+    "duration": 47965.066,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

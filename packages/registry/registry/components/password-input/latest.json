@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "password-input",
+  "name": "PasswordInput",
+  "description": "Secret input with visibility toggle and optional live 4-segment strength meter.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "auth",
+    "security"
+  ],
+  "exports": [
+    "PasswordInput",
+    "PasswordInputProps"
+  ],
+  "files": [
+    {
+      "path": "components/password-input/password-input.tsx",
+      "target": "components/ui/password-input.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useState, type ChangeEvent, type InputHTMLAttributes, type Ref } from 'react';\nimport { useControllableState } from '@tessera-ui/hooks';\nimport { EyeIcon, EyeOffIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport interface PasswordInputProps extends Omit<\n  InputHTMLAttributes<HTMLInputElement>,\n  'size' | 'type'\n> {\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  variant?: 'outline' | 'filled' | 'ghost';\n  size?: 'sm' | 'md' | 'lg';\n  invalid?: boolean;\n  showStrength?: boolean;\n  ref?: Ref<HTMLInputElement>;\n}\n\nfunction getPasswordStrength(value: string): {\n  score: 0 | 1 | 2 | 3 | 4;\n  label: string;\n  tone: 'neutral' | 'danger' | 'warning' | 'info' | 'success';\n} {\n  if (!value) return { score: 0, label: 'Enter password', tone: 'neutral' };\n  let score = 0;\n  if (value.length >= 8) score += 1;\n  if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score += 1;\n  if (/\\d/.test(value)) score += 1;\n  if (/[^A-Za-z0-9]/.test(value) || value.length >= 14) score += 1;\n  if (score <= 1) return { score: 1, label: 'Weak', tone: 'danger' };\n  if (score === 2) return { score: 2, label: 'Fair', tone: 'warning' };\n  if (score === 3) return { score: 3, label: 'Good', tone: 'info' };\n  return { score: 4, label: 'Strong', tone: 'success' };\n}\n\nexport function PasswordInput({\n  value,\n  defaultValue = '',\n  onValueChange,\n  onChange,\n  variant = 'outline',\n  size = 'md',\n  invalid,\n  disabled,\n  required,\n  showStrength = false,\n  id,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  ref,\n  ...rest\n}: PasswordInputProps) {\n  const field = useFormFieldContext();\n  const [visible, setVisible] = useState(false);\n  const [currentValue, setCurrentValue] = useControllableState({\n    prop: value,\n    defaultProp: defaultValue,\n    onChange: onValueChange,\n  });\n\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? false);\n  const isRequired = Boolean(required ?? field?.required ?? false);\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  const strength = showStrength ? getPasswordStrength(currentValue) : null;\n\n  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {\n    setCurrentValue(event.target.value);\n    onChange?.(event);\n  };\n\n  return (\n    <div className={cx('ts-password-wrap', className)}>\n      <div\n        data-invalid={isInvalid ? 'true' : undefined}\n        data-disabled={isDisabled ? '' : undefined}\n        className={cx(\n          'ts-input-wrap',\n          `ts-input-wrap--${variant}`,\n          `ts-input-wrap--${size}`,\n          isInvalid && 'ts-input-wrap--invalid',\n          isDisabled && 'ts-input-wrap--disabled',\n        )}\n      >\n        <input\n          ref={ref}\n          id={id ?? field?.id}\n          type={visible ? 'text' : 'password'}\n          value={currentValue}\n          disabled={isDisabled}\n          required={isRequired}\n          aria-invalid={isInvalid || undefined}\n          aria-describedby={describedBy}\n          className=\"ts-input-inner\"\n          onChange={handleChange}\n          {...rest}\n        />\n        <button\n          type=\"button\"\n          disabled={isDisabled}\n          aria-pressed={visible}\n          aria-label={visible ? 'Hide password' : 'Show password'}\n          className=\"ts-input-clear ts-password-toggle\"\n          onClick={() => setVisible((prev) => !prev)}\n        >\n          {visible ? <EyeOffIcon size={15} /> : <EyeIcon size={15} />}\n        </button>\n      </div>\n\n      {strength && (\n        <div className=\"ts-password-strength\" aria-live=\"polite\">\n          <div className=\"ts-password-strength-bars\" aria-hidden=\"true\">\n            {[1, 2, 3, 4].map((step) => (\n              <span\n                key={step}\n                className={cx(\n                  'ts-password-strength-bar',\n                  step <= strength.score && `ts-password-strength-bar--${strength.tone}`,\n                )}\n              />\n            ))}\n          </div>\n          <span className={cx('ts-password-strength-label', `ts-tone--${strength.tone}`)}>\n            {strength.label}\n          </span>\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "fdbd72faafbbeac5b0a5cbffbb3e32d3e57bbba651a92cd6fab19ca8dbd27c1f",
+      "size": 4306,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add password-input",
+    "Import from '@/components/ui/password-input'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "847437c76d201e45e34a429288b2c16744e908880f06661a212684c427ddf499"
+}

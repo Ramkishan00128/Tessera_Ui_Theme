@@ -1,0 +1,275 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Visual & CSS Theme Contract Tests > includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards > theme-css-editorial 1`] = `
+"[data-theme="editorial"] {
+  --ts-radius-control: var(--ts-radius-xs);
+  --ts-radius-surface: var(--ts-radius-sm);
+  --ts-border-width-control: 1px;
+  --ts-border-width-surface: 1px;
+  --ts-elevation-raised: var(--ts-shadow-none);
+  --ts-elevation-overlay: var(--ts-shadow-md);
+  --ts-backdrop-blur: 0px;
+  --ts-font-display: 'Fraunces', 'Georgia', ui-serif, serif;
+  --ts-font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-bg-canvas: oklch(0.978 0.006 75);
+  --ts-bg-surface: oklch(0.995 0.003 75);
+  --ts-bg-muted: oklch(0.945 0.008 75);
+  --ts-border-subtle: oklch(0.89 0.01 75);
+  --ts-border-default: oklch(0.81 0.012 75);
+  --ts-accent-solid: oklch(0.48 0.18 28);
+  --ts-accent-hover: oklch(0.42 0.18 28);
+  --ts-accent-soft: oklch(0.94 0.03 28);
+  --ts-accent-ink: oklch(0.4 0.17 28);
+  --ts-focus-ring: oklch(0.48 0.18 28);
+}
+
+[data-theme="editorial"][data-color-scheme="dark"],
+.dark [data-theme="editorial"],
+[data-theme="editorial"].dark {
+  --ts-bg-canvas: oklch(0.15 0.008 55);
+  --ts-bg-surface: oklch(0.19 0.01 55);
+  --ts-accent-solid: oklch(0.52 0.19 28);
+  --ts-accent-hover: oklch(0.58 0.19 28);
+  --ts-accent-soft: oklch(0.28 0.06 28);
+  --ts-accent-ink: oklch(0.8 0.14 28);
+  --ts-focus-ring: oklch(0.68 0.18 28);
+}"
+`;
+
+exports[`Visual & CSS Theme Contract Tests > includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards > theme-css-expressive 1`] = `
+"[data-theme="expressive"] {
+  --ts-radius-control: var(--ts-radius-md);
+  --ts-radius-surface: var(--ts-radius-lg);
+  --ts-border-width-control: 2px;
+  --ts-border-width-surface: 2px;
+  --ts-elevation-raised: var(--ts-shadow-sm);
+  --ts-elevation-overlay: var(--ts-shadow-md);
+  --ts-backdrop-blur: 0px;
+  --ts-font-display: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-border-subtle: oklch(0.84 0.012 260);
+  --ts-border-default: oklch(0.24 0.016 260);
+  --ts-accent-solid: oklch(0.51 0.24 12);
+  --ts-accent-hover: oklch(0.45 0.24 12);
+  --ts-accent-soft: oklch(0.94 0.04 12);
+  --ts-accent-ink: oklch(0.42 0.22 12);
+  --ts-focus-ring: oklch(0.51 0.24 12);
+}
+
+[data-theme="expressive"][data-color-scheme="dark"],
+.dark [data-theme="expressive"],
+[data-theme="expressive"].dark {
+  --ts-bg-canvas: oklch(0.12 0.014 265);
+  --ts-bg-surface: oklch(0.17 0.016 265);
+  --ts-border-subtle: oklch(0.34 0.02 265);
+  --ts-border-default: oklch(0.55 0.02 265);
+  --ts-accent-solid: oklch(0.53 0.24 12);
+  --ts-accent-hover: oklch(0.59 0.24 12);
+  --ts-accent-soft: oklch(0.27 0.08 12);
+  --ts-accent-ink: oklch(0.82 0.18 12);
+  --ts-focus-ring: oklch(0.68 0.24 12);
+}"
+`;
+
+exports[`Visual & CSS Theme Contract Tests > includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards > theme-css-futuristic 1`] = `
+"[data-theme="futuristic"] {
+  --ts-radius-control: var(--ts-radius-xs);
+  --ts-radius-surface: var(--ts-radius-sm);
+  --ts-border-width-control: 1px;
+  --ts-border-width-surface: 1px;
+  --ts-elevation-raised: var(--ts-shadow-xs);
+  --ts-elevation-overlay: var(--ts-shadow-md);
+  --ts-backdrop-blur: 0px;
+  --ts-font-display: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-accent-solid: oklch(0.46 0.16 204);
+  --ts-accent-hover: oklch(0.4 0.16 204);
+  --ts-accent-soft: oklch(0.94 0.035 204);
+  --ts-accent-ink: oklch(0.36 0.15 204);
+  --ts-focus-ring: oklch(0.48 0.16 204);
+}
+
+[data-theme="futuristic"][data-color-scheme="dark"],
+.dark [data-theme="futuristic"],
+[data-theme="futuristic"].dark {
+  --ts-bg-canvas: oklch(0.115 0.015 230);
+  --ts-bg-surface: oklch(0.155 0.018 230);
+  --ts-bg-elevated: oklch(0.195 0.02 230);
+  --ts-border-subtle: oklch(0.28 0.022 220);
+  --ts-border-default: oklch(0.36 0.025 220);
+  --ts-accent-solid: oklch(0.68 0.16 204);
+  --ts-accent-hover: oklch(0.74 0.16 204);
+  --ts-accent-soft: oklch(0.25 0.06 204);
+  --ts-accent-ink: oklch(0.84 0.13 204);
+  --ts-ink-on-accent: oklch(0.12 0.02 230);
+  --ts-focus-ring: oklch(0.72 0.16 204);
+}"
+`;
+
+exports[`Visual & CSS Theme Contract Tests > includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards > theme-css-glass 1`] = `
+"[data-theme="glass"] {
+  --ts-radius-control: var(--ts-radius-lg);
+  --ts-radius-surface: var(--ts-radius-xl);
+  --ts-border-width-control: 1px;
+  --ts-border-width-surface: 1px;
+  --ts-elevation-raised: var(--ts-shadow-sm);
+  --ts-elevation-overlay: var(--ts-shadow-md);
+  --ts-backdrop-blur: 16px;
+  --ts-font-display: 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-bg-canvas: oklch(0.96 0.012 235);
+  --ts-bg-surface: oklch(0.99 0.004 235 / 0.78);
+  --ts-bg-elevated: oklch(0.995 0.003 235 / 0.88);
+  --ts-border-subtle: oklch(0.85 0.015 235 / 0.7);
+  --ts-accent-solid: oklch(0.49 0.19 244);
+  --ts-accent-hover: oklch(0.43 0.19 244);
+  --ts-accent-soft: oklch(0.94 0.04 244);
+  --ts-accent-ink: oklch(0.39 0.18 244);
+  --ts-focus-ring: oklch(0.49 0.19 244);
+}
+
+[data-theme="glass"][data-color-scheme="dark"],
+.dark [data-theme="glass"],
+[data-theme="glass"].dark {
+  --ts-bg-canvas: oklch(0.13 0.02 245);
+  --ts-bg-surface: oklch(0.2 0.022 245 / 0.72);
+  --ts-bg-elevated: oklch(0.24 0.024 245 / 0.82);
+  --ts-border-subtle: oklch(0.45 0.02 245 / 0.38);
+  --ts-accent-solid: oklch(0.51 0.19 244);
+  --ts-accent-hover: oklch(0.57 0.19 244);
+  --ts-accent-soft: oklch(0.28 0.07 244);
+  --ts-accent-ink: oklch(0.82 0.15 244);
+  --ts-focus-ring: oklch(0.68 0.19 244);
+}"
+`;
+
+exports[`Visual & CSS Theme Contract Tests > includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards > theme-css-high-contrast 1`] = `
+"[data-theme="high-contrast"] {
+  --ts-radius-control: var(--ts-radius-xs);
+  --ts-radius-surface: var(--ts-radius-sm);
+  --ts-border-width-control: 2px;
+  --ts-border-width-surface: 2px;
+  --ts-elevation-raised: var(--ts-shadow-none);
+  --ts-elevation-overlay: var(--ts-shadow-md);
+  --ts-backdrop-blur: 0px;
+  --ts-font-display: 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-bg-canvas: oklch(1 0 0);
+  --ts-bg-surface: oklch(1 0 0);
+  --ts-bg-elevated: oklch(1 0 0);
+  --ts-bg-muted: oklch(0.94 0 0);
+  --ts-ink-primary: oklch(0 0 0);
+  --ts-ink-secondary: oklch(0.14 0 0);
+  --ts-ink-muted: oklch(0.26 0 0);
+  --ts-border-subtle: oklch(0.28 0 0);
+  --ts-border-default: oklch(0.15 0 0);
+  --ts-accent-solid: oklch(0.35 0.21 258);
+  --ts-accent-hover: oklch(0.28 0.21 258);
+  --ts-focus-ring: oklch(0 0 0);
+}
+
+[data-theme="high-contrast"][data-color-scheme="dark"],
+.dark [data-theme="high-contrast"],
+[data-theme="high-contrast"].dark {
+  --ts-bg-canvas: oklch(0 0 0);
+  --ts-bg-surface: oklch(0.06 0 0);
+  --ts-bg-elevated: oklch(0.1 0 0);
+  --ts-bg-muted: oklch(0.14 0 0);
+  --ts-ink-primary: oklch(1 0 0);
+  --ts-ink-secondary: oklch(0.92 0 0);
+  --ts-ink-muted: oklch(0.82 0 0);
+  --ts-border-subtle: oklch(0.72 0 0);
+  --ts-border-default: oklch(0.9 0 0);
+  --ts-accent-solid: oklch(0.76 0.18 258);
+  --ts-accent-hover: oklch(0.84 0.18 258);
+  --ts-ink-on-accent: oklch(0 0 0);
+  --ts-focus-ring: oklch(1 0 0);
+}"
+`;
+
+exports[`Visual & CSS Theme Contract Tests > includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards > theme-css-luxury 1`] = `
+"[data-theme="luxury"] {
+  --ts-radius-control: var(--ts-radius-xs);
+  --ts-radius-surface: var(--ts-radius-sm);
+  --ts-border-width-control: 1px;
+  --ts-border-width-surface: 1px;
+  --ts-elevation-raised: var(--ts-shadow-xs);
+  --ts-elevation-overlay: var(--ts-shadow-md);
+  --ts-backdrop-blur: 0px;
+  --ts-font-display: 'Fraunces', 'Georgia', ui-serif, serif;
+  --ts-font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-bg-canvas: oklch(0.975 0.008 82);
+  --ts-bg-surface: oklch(0.994 0.004 82);
+  --ts-ink-primary: oklch(0.17 0.01 65);
+  --ts-accent-solid: oklch(0.46 0.11 78);
+  --ts-accent-hover: oklch(0.4 0.11 78);
+  --ts-accent-soft: oklch(0.94 0.025 78);
+  --ts-accent-ink: oklch(0.38 0.11 78);
+  --ts-focus-ring: oklch(0.46 0.11 78);
+}
+
+[data-theme="luxury"][data-color-scheme="dark"],
+.dark [data-theme="luxury"],
+[data-theme="luxury"].dark {
+  --ts-bg-canvas: oklch(0.13 0.008 75);
+  --ts-bg-surface: oklch(0.175 0.01 75);
+  --ts-bg-elevated: oklch(0.215 0.012 75);
+  --ts-ink-primary: oklch(0.955 0.01 85);
+  --ts-border-subtle: oklch(0.27 0.014 78);
+  --ts-accent-solid: oklch(0.72 0.12 82);
+  --ts-accent-hover: oklch(0.78 0.12 82);
+  --ts-ink-on-accent: oklch(0.14 0.01 75);
+  --ts-accent-soft: oklch(0.27 0.04 82);
+  --ts-accent-ink: oklch(0.84 0.1 82);
+  --ts-focus-ring: oklch(0.74 0.12 82);
+}"
+`;
+
+exports[`Visual & CSS Theme Contract Tests > includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards > theme-css-minimal 1`] = `
+"[data-theme="minimal"] {
+  --ts-radius-control: var(--ts-radius-sm);
+  --ts-radius-surface: var(--ts-radius-md);
+  --ts-border-width-control: 1px;
+  --ts-border-width-surface: 1px;
+  --ts-elevation-raised: var(--ts-shadow-xs);
+  --ts-elevation-overlay: var(--ts-shadow-md);
+  --ts-backdrop-blur: 0px;
+  --ts-font-display: 'Plus Jakarta Sans', 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}"
+`;
+
+exports[`Visual & CSS Theme Contract Tests > includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards > theme-css-soft 1`] = `
+"[data-theme="soft"] {
+  --ts-radius-control: var(--ts-radius-lg);
+  --ts-radius-surface: var(--ts-radius-xl);
+  --ts-border-width-control: 1px;
+  --ts-border-width-surface: 1px;
+  --ts-elevation-raised: var(--ts-shadow-sm);
+  --ts-elevation-overlay: var(--ts-shadow-lg);
+  --ts-backdrop-blur: 0px;
+  --ts-font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ts-bg-canvas: oklch(0.968 0.008 270);
+  --ts-bg-surface: oklch(0.996 0.003 270);
+  --ts-bg-muted: oklch(0.935 0.012 270);
+  --ts-border-subtle: oklch(0.92 0.01 270);
+  --ts-accent-solid: oklch(0.5 0.19 284);
+  --ts-accent-hover: oklch(0.44 0.19 284);
+  --ts-accent-soft: oklch(0.94 0.04 284);
+  --ts-accent-ink: oklch(0.41 0.18 284);
+  --ts-focus-ring: oklch(0.5 0.19 284);
+}
+
+[data-theme="soft"][data-color-scheme="dark"],
+.dark [data-theme="soft"],
+[data-theme="soft"].dark {
+  --ts-bg-canvas: oklch(0.155 0.016 278);
+  --ts-bg-surface: oklch(0.2 0.018 278);
+  --ts-accent-solid: oklch(0.52 0.19 284);
+  --ts-accent-hover: oklch(0.58 0.19 284);
+  --ts-accent-soft: oklch(0.28 0.07 284);
+  --ts-accent-ink: oklch(0.81 0.15 284);
+  --ts-focus-ring: oklch(0.68 0.19 284);
+}"
+`;

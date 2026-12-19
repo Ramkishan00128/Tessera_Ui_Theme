@@ -1,0 +1,555 @@
+{
+  "capturedAt": "2026-12-19T06:48:05.928Z",
+  "a11yBaseline": {
+    "overview": {
+      "violationCount": 1,
+      "seriousOrCritical": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            {
+              "target": ["button[aria-label=\"Search documentation\"]"],
+              "html": "<button type=\"button\" data-motion-preset=\"tactilePress\" data-feedback=\"idle\" class=\"ts-button ts-button--outline ts-button--sm\" aria-label=\"Search documentation\" style=\"--ts-motion-duration-active: 200ms; --ts-motion-del",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    "guides": {
+      "violationCount": 2,
+      "seriousOrCritical": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            {
+              "target": [".ts-button--outline"],
+              "html": "<button type=\"button\" data-motion-preset=\"tactilePress\" data-feedback=\"idle\" class=\"ts-button ts-button--outline ts-button--sm\" aria-label=\"Search documentation\" style=\"--ts-motion-duration-active: 200ms; --ts-motion-del",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "help": "Scrollable region must have keyboard access",
+          "nodes": [
+            {
+              "target": [
+                "section:nth-child(1) > .overflow-hidden.rounded-\\[var\\(--ts-radius-lg\\)\\].border > .overflow-x-auto.p-3\\.5"
+              ],
+              "html": "<div class=\"overflow-x-auto p-3.5\"><pre class=\"m-0 font-mono text-[13px] leading-relaxed text-[var(--ts-ink-primary)]\"><code class=\"whitespace-pre\">npm install @tessera-ui/components @tessera-ui/core @tessera-ui/icons @t",
+              "failureSummary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+            }
+          ]
+        }
+      ]
+    },
+    "components": {
+      "violationCount": 1,
+      "seriousOrCritical": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            {
+              "target": ["button[aria-label=\"Search documentation\"]"],
+              "html": "<button type=\"button\" data-motion-preset=\"tactilePress\" data-feedback=\"idle\" class=\"ts-button ts-button--outline ts-button--sm\" aria-label=\"Search documentation\" style=\"--ts-motion-duration-active: 200ms; --ts-motion-del",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            },
+            {
+              "target": ["button[aria-label=\"Switch preview to dark mode\"]"],
+              "html": "<button type=\"button\" aria-label=\"Switch preview to dark mode\" class=\"inline-flex items-center gap-1 rounded-[var(--ts-radius-sm)] border border-[var(--ts-border-default)] bg-[var(--ts-bg-surface)] px-2 py-1 text-xs text",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    "playground": {
+      "violationCount": 1,
+      "seriousOrCritical": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            {
+              "target": ["button[aria-label=\"Search documentation\"]"],
+              "html": "<button type=\"button\" data-motion-preset=\"tactilePress\" data-feedback=\"idle\" class=\"ts-button ts-button--outline ts-button--sm\" aria-label=\"Search documentation\" style=\"--ts-motion-duration-active: 200ms; --ts-motion-del",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "violationCount": 1,
+      "seriousOrCritical": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            {
+              "target": ["button[aria-label=\"Search documentation\"]"],
+              "html": "<button type=\"button\" data-motion-preset=\"tactilePress\" data-feedback=\"idle\" class=\"ts-button ts-button--outline ts-button--sm\" aria-label=\"Search documentation\" style=\"--ts-motion-duration-active: 200ms; --ts-motion-del",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    "theme-studio": {
+      "violationCount": 1,
+      "seriousOrCritical": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            {
+              "target": ["button[aria-label=\"Search documentation\"]"],
+              "html": "<button type=\"button\" data-motion-preset=\"tactilePress\" data-feedback=\"idle\" class=\"ts-button ts-button--outline ts-button--sm\" aria-label=\"Search documentation\" style=\"--ts-motion-duration-active: 200ms; --ts-motion-del",
+              "failureSummary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "respBaseline": {
+    "1440x900": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "offenderCount": 0,
+      "topOffenders": [],
+      "tabDetails": {
+        "rect": {
+          "x": 58,
+          "y": 1176.65625,
+          "width": 404,
+          "height": 41.5,
+          "top": 1176.65625,
+          "right": 462,
+          "bottom": 1218.15625,
+          "left": 58
+        },
+        "scrollWidth": 402,
+        "clientWidth": 402,
+        "computed": {
+          "display": "inline-flex",
+          "flexWrap": "nowrap",
+          "maxWidth": "none",
+          "width": "404px",
+          "overflowX": "visible",
+          "padding": "4px",
+          "gap": "4px"
+        },
+        "children": [
+          {
+            "text": "Actions & Forms",
+            "width": 127,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          },
+          {
+            "text": "Surfaces & Overlays",
+            "width": 150,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          },
+          {
+            "text": "Data & Charts",
+            "width": 109,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          }
+        ],
+        "parentRect": {
+          "x": 58,
+          "y": 1176.65625,
+          "width": 1324,
+          "height": 227,
+          "top": 1176.65625,
+          "right": 1382,
+          "bottom": 1403.65625,
+          "left": 58
+        },
+        "parentComputed": {
+          "overflowX": "visible",
+          "width": "1324px",
+          "minWidth": "auto"
+        }
+      }
+    },
+    "1024x768": {
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": 0,
+      "offenderCount": 0,
+      "topOffenders": [],
+      "tabDetails": {
+        "rect": {
+          "x": 58,
+          "y": 1264.84375,
+          "width": 404,
+          "height": 41.5,
+          "top": 1264.84375,
+          "right": 462,
+          "bottom": 1306.34375,
+          "left": 58
+        },
+        "scrollWidth": 402,
+        "clientWidth": 402,
+        "computed": {
+          "display": "inline-flex",
+          "flexWrap": "nowrap",
+          "maxWidth": "none",
+          "width": "404px",
+          "overflowX": "visible",
+          "padding": "4px",
+          "gap": "4px"
+        },
+        "children": [
+          {
+            "text": "Actions & Forms",
+            "width": 127,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          },
+          {
+            "text": "Surfaces & Overlays",
+            "width": 150,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          },
+          {
+            "text": "Data & Charts",
+            "width": 109,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          }
+        ],
+        "parentRect": {
+          "x": 58,
+          "y": 1264.84375,
+          "width": 908,
+          "height": 227,
+          "top": 1264.84375,
+          "right": 966,
+          "bottom": 1491.84375,
+          "left": 58
+        },
+        "parentComputed": {
+          "overflowX": "visible",
+          "width": "908px",
+          "minWidth": "auto"
+        }
+      }
+    },
+    "768x1024": {
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": 0,
+      "offenderCount": 4,
+      "topOffenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 718,
+          "right": 821,
+          "width": 103,
+          "scrollWidth": 103,
+          "clientWidth": 103,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 825,
+          "right": 959,
+          "width": 134,
+          "scrollWidth": 134,
+          "clientWidth": 134,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 963,
+          "right": 1070,
+          "width": 107,
+          "scrollWidth": 107,
+          "clientWidth": 107,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 1074,
+          "right": 1203,
+          "width": 129,
+          "scrollWidth": 129,
+          "clientWidth": 129,
+          "overflowX": "visible",
+          "display": "block"
+        }
+      ],
+      "tabDetails": {
+        "rect": {
+          "x": 58,
+          "y": 1568.84375,
+          "width": 404,
+          "height": 41.5,
+          "top": 1568.84375,
+          "right": 462,
+          "bottom": 1610.34375,
+          "left": 58
+        },
+        "scrollWidth": 402,
+        "clientWidth": 402,
+        "computed": {
+          "display": "inline-flex",
+          "flexWrap": "nowrap",
+          "maxWidth": "none",
+          "width": "404px",
+          "overflowX": "visible",
+          "padding": "4px",
+          "gap": "4px"
+        },
+        "children": [
+          {
+            "text": "Actions & Forms",
+            "width": 127,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          },
+          {
+            "text": "Surfaces & Overlays",
+            "width": 150,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          },
+          {
+            "text": "Data & Charts",
+            "width": 109,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          }
+        ],
+        "parentRect": {
+          "x": 58,
+          "y": 1568.84375,
+          "width": 652,
+          "height": 227,
+          "top": 1568.84375,
+          "right": 710,
+          "bottom": 1795.84375,
+          "left": 58
+        },
+        "parentComputed": {
+          "overflowX": "visible",
+          "width": "652px",
+          "minWidth": "auto"
+        }
+      }
+    },
+    "390x844": {
+      "scrollWidth": 454,
+      "innerWidth": 390,
+      "overflow": 64,
+      "offenderCount": 11,
+      "topOffenders": [
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-sm)] px-2.5 py-1 text-xs font-medium transition-colors text-[var(--t",
+          "left": 365,
+          "right": 492,
+          "width": 127,
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-sm)] px-2.5 py-1 text-xs font-medium transition-colors text-[var(--t",
+          "left": 508,
+          "right": 615,
+          "width": 107,
+          "scrollWidth": 107,
+          "clientWidth": 107,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 386,
+          "right": 488,
+          "width": 102,
+          "scrollWidth": 102,
+          "clientWidth": 102,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 492,
+          "right": 592,
+          "width": 100,
+          "scrollWidth": 100,
+          "clientWidth": 100,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 596,
+          "right": 706,
+          "width": 110,
+          "scrollWidth": 110,
+          "clientWidth": 110,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 710,
+          "right": 813,
+          "width": 103,
+          "scrollWidth": 103,
+          "clientWidth": 103,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 817,
+          "right": 951,
+          "width": 134,
+          "scrollWidth": 134,
+          "clientWidth": 134,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 955,
+          "right": 1062,
+          "width": 107,
+          "scrollWidth": 107,
+          "clientWidth": 107,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "whitespace-nowrap shrink-0 rounded-[var(--ts-radius-control)] px-3 py-2 text-left text-xs font-medium transition-colors ",
+          "left": 1066,
+          "right": 1195,
+          "width": 129,
+          "scrollWidth": 129,
+          "clientWidth": 129,
+          "overflowX": "visible",
+          "display": "block"
+        },
+        {
+          "tag": "DIV",
+          "cls": "ts-tabs-list ts-tabs-list--pill",
+          "left": 50,
+          "right": 454,
+          "width": 404,
+          "scrollWidth": 402,
+          "clientWidth": 402,
+          "overflowX": "visible",
+          "display": "inline-flex"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "ts-tabs-trigger",
+          "left": 340,
+          "right": 449,
+          "width": 109,
+          "scrollWidth": 109,
+          "clientWidth": 109,
+          "overflowX": "visible",
+          "display": "flex"
+        }
+      ],
+      "tabDetails": {
+        "rect": {
+          "x": 50,
+          "y": 2508.21875,
+          "width": 404,
+          "height": 41.5,
+          "top": 2508.21875,
+          "right": 454,
+          "bottom": 2549.71875,
+          "left": 50
+        },
+        "scrollWidth": 402,
+        "clientWidth": 402,
+        "computed": {
+          "display": "inline-flex",
+          "flexWrap": "nowrap",
+          "maxWidth": "none",
+          "width": "404px",
+          "overflowX": "visible",
+          "padding": "4px",
+          "gap": "4px"
+        },
+        "children": [
+          {
+            "text": "Actions & Forms",
+            "width": 127,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          },
+          {
+            "text": "Surfaces & Overlays",
+            "width": 150,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          },
+          {
+            "text": "Data & Charts",
+            "width": 109,
+            "whiteSpace": "nowrap",
+            "padding": "6px 12px"
+          }
+        ],
+        "parentRect": {
+          "x": 50,
+          "y": 2508.21875,
+          "width": 290,
+          "height": 411.5,
+          "top": 2508.21875,
+          "right": 340,
+          "bottom": 2919.71875,
+          "left": 50
+        },
+        "parentComputed": {
+          "overflowX": "visible",
+          "width": "290px",
+          "minWidth": "auto"
+        }
+      }
+    }
+  }
+}

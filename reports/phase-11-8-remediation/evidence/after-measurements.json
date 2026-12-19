@@ -1,0 +1,124 @@
+{
+  "capturedAt": "2026-12-19T06:57:11.943Z",
+  "a11yAfter": {
+    "overview": {
+      "violationCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "guides": {
+      "violationCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "components": {
+      "violationCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "components-dark-preview": {
+      "violationCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "playground": {
+      "violationCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "registry": {
+      "violationCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    },
+    "theme-studio": {
+      "violationCount": 0,
+      "seriousOrCriticalCount": 0,
+      "violations": []
+    }
+  },
+  "respAfter": {
+    "1440x900": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "overflow": 0,
+      "tabDetails": {
+        "rect": {
+          "left": 58,
+          "right": 462,
+          "width": 404
+        },
+        "clientWidth": 402,
+        "scrollWidth": 402,
+        "overflowX": "auto",
+        "maxWidth": "100%"
+      }
+    },
+    "1024x768": {
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "overflow": 0,
+      "tabDetails": {
+        "rect": {
+          "left": 58,
+          "right": 462,
+          "width": 404
+        },
+        "clientWidth": 402,
+        "scrollWidth": 402,
+        "overflowX": "auto",
+        "maxWidth": "100%"
+      }
+    },
+    "768x1024": {
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "overflow": 0,
+      "tabDetails": {
+        "rect": {
+          "left": 58,
+          "right": 462,
+          "width": 404
+        },
+        "clientWidth": 402,
+        "scrollWidth": 402,
+        "overflowX": "auto",
+        "maxWidth": "100%"
+      }
+    },
+    "390x844": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "overflow": 0,
+      "tabDetails": {
+        "rect": {
+          "left": 50,
+          "right": 340,
+          "width": 290
+        },
+        "clientWidth": 288,
+        "scrollWidth": 402,
+        "overflowX": "auto",
+        "maxWidth": "100%"
+      }
+    }
+  },
+  "keyboardScrollCheck": [
+    {
+      "scrollWidth": 870,
+      "clientWidth": 852,
+      "isScrollable": true,
+      "tabIndex": "0",
+      "role": "region",
+      "ariaLabel": "bash code snippet"
+    },
+    {
+      "scrollWidth": 852,
+      "clientWidth": 852,
+      "isScrollable": false,
+      "tabIndex": null,
+      "role": null,
+      "ariaLabel": null
+    }
+  ]
+}

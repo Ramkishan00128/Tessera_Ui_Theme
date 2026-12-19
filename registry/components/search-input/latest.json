@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "search-input",
+  "name": "SearchInput",
+  "description": "Search field with Escape-to-clear, shortcut badge hint, and async loading spinner.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "search"
+  ],
+  "exports": [
+    "SearchInput",
+    "SearchInputProps"
+  ],
+  "files": [
+    {
+      "path": "components/search-input/search-input.tsx",
+      "target": "components/ui/search-input.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useRef,\n  type ChangeEvent,\n  type InputHTMLAttributes,\n  type KeyboardEvent,\n  type Ref,\n} from 'react';\nimport { useControllableState } from '@tessera-ui/hooks';\nimport { CloseIcon, SearchIcon } from '@tessera-ui/icons';\nimport { composeRefs, cx, KEYS } from '@tessera-ui/utils';\nimport { Spinner } from '../feedback/Spinner.tsx';\nimport { Kbd } from '../typography/Text.tsx';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport interface SearchInputProps extends Omit<\n  InputHTMLAttributes<HTMLInputElement>,\n  'size' | 'type'\n> {\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  onSearch?: (value: string) => void;\n  onClear?: () => void;\n  variant?: 'outline' | 'filled' | 'ghost';\n  size?: 'sm' | 'md' | 'lg';\n  loading?: boolean;\n  invalid?: boolean;\n  shortcut?: string;\n  ref?: Ref<HTMLInputElement>;\n}\n\nexport function SearchInput({\n  value,\n  defaultValue = '',\n  onValueChange,\n  onSearch,\n  onClear,\n  onChange,\n  onKeyDown,\n  variant = 'outline',\n  size = 'md',\n  loading = false,\n  invalid,\n  disabled,\n  shortcut,\n  placeholder = 'Search...',\n  id,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  ref,\n  ...rest\n}: SearchInputProps) {\n  const field = useFormFieldContext();\n  const inputRef = useRef<HTMLInputElement | null>(null);\n  const [query, setQuery] = useControllableState({\n    prop: value,\n    defaultProp: defaultValue,\n    onChange: onValueChange,\n  });\n\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? false);\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  const handleClear = () => {\n    setQuery('');\n    onClear?.();\n    inputRef.current?.focus();\n  };\n\n  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {\n    setQuery(event.target.value);\n    onChange?.(event);\n  };\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {\n    onKeyDown?.(event);\n    if (event.defaultPrevented) return;\n    if (event.key === KEYS.Escape && query) {\n      event.preventDefault();\n      handleClear();\n    } else if (event.key === KEYS.Enter) {\n      onSearch?.(query);\n    }\n  };\n\n  return (\n    <div\n      data-invalid={isInvalid ? 'true' : undefined}\n      data-disabled={isDisabled ? '' : undefined}\n      className={cx(\n        'ts-input-wrap ts-search-input',\n        `ts-input-wrap--${variant}`,\n        `ts-input-wrap--${size}`,\n        isInvalid && 'ts-input-wrap--invalid',\n        isDisabled && 'ts-input-wrap--disabled',\n        className,\n      )}\n    >\n      <span className=\"ts-input-addon ts-input-addon--leading\" aria-hidden=\"true\">\n        <SearchIcon size={15} />\n      </span>\n      <input\n        ref={composeRefs(ref, inputRef)}\n        id={id ?? field?.id}\n        type=\"search\"\n        value={query}\n        disabled={isDisabled}\n        placeholder={placeholder}\n        aria-invalid={isInvalid || undefined}\n        aria-describedby={describedBy}\n        aria-busy={loading || undefined}\n        className=\"ts-input-inner ts-search-input-field\"\n        onChange={handleChange}\n        onKeyDown={handleKeyDown}\n        {...rest}\n      />\n      {loading && <Spinner size=\"xs\" tone=\"muted\" label=\"Searching\" />}\n      {!loading && query && !isDisabled && (\n        <button\n          type=\"button\"\n          aria-label=\"Clear search\"\n          className=\"ts-input-clear\"\n          onClick={handleClear}\n        >\n          <CloseIcon size={13} />\n        </button>\n      )}\n      {!query && shortcut && <Kbd>{shortcut}</Kbd>}\n    </div>\n  );\n}\n",
+      "sha256": "357abbdf8694efb2b994e9f5efbeb662083214d5eca6c9a36a2b2eca40c42abd",
+      "size": 3612,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "icons",
+    "spinner",
+    "tessera-styles",
+    "typography",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add search-input",
+    "Import from '@/components/ui/search-input'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "f5e3942ec8fdf52959c2a6bd56bdce18cccabca647d9e0c40484ed66e500deff"
+}

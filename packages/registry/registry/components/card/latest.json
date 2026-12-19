@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "card",
+  "name": "Card",
+  "description": "Composable surface container with glass/elevated treatments, 3D tilt, spotlight, border glow, and expandable body.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "surface",
+    "container"
+  ],
+  "exports": [
+    "Card",
+    "CardHeader",
+    "CardTitle",
+    "CardDescription",
+    "CardContent",
+    "CardExpandableContent",
+    "CardFooter"
+  ],
+  "files": [
+    {
+      "path": "components/card/card.tsx",
+      "target": "components/ui/card.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  Children,\n  useCallback,\n  useRef,\n  type CSSProperties,\n  type HTMLAttributes,\n  type PointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport {\n  toMotionCssVars,\n  useInViewObserver,\n  useMotionConfig,\n  useSafeAnimationFrame,\n  type MotionOverrideConfig,\n  type MotionPresetName,\n} from '@tessera-ui/motion';\nimport { composeRefs, cx } from '@tessera-ui/utils';\n\nexport interface CardProps extends HTMLAttributes<HTMLDivElement> {\n  surface?: 'default' | 'elevated' | 'glass' | 'muted';\n  tilt?: boolean | { maxDeg?: number; perspective?: number };\n  hoverElevation?: boolean;\n  spotlight?: boolean;\n  borderGlow?: boolean;\n  reveal?: boolean | MotionPresetName;\n  stagger?: boolean | number;\n  motionConfig?: MotionOverrideConfig;\n  disableMotion?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children?: ReactNode;\n}\n\nexport function Card({\n  surface = 'default',\n  tilt = false,\n  hoverElevation = false,\n  spotlight = false,\n  borderGlow = false,\n  reveal = false,\n  stagger = false,\n  motionConfig,\n  disableMotion = false,\n  className,\n  style,\n  onPointerMove,\n  onPointerLeave,\n  children,\n  ref,\n  ...rest\n}: CardProps) {\n  const ctx = useMotionConfig();\n  const presetName: MotionPresetName = typeof reveal === 'string' ? reveal : 'smooth';\n  const resolved = ctx.resolvePreset(presetName, {\n    ...motionConfig,\n    disabled: disableMotion || motionConfig?.disabled,\n  });\n  const motionSuppressed = resolved.disabled || resolved.reducedMotion;\n\n  const cardRef = useRef<HTMLDivElement | null>(null);\n  const rectRef = useRef<DOMRect | null>(null);\n  const { schedule, cancel } = useSafeAnimationFrame();\n\n  const revealActive = Boolean(reveal) && !motionSuppressed;\n  const { ref: revealObserverRef, inView } = useInViewObserver<HTMLDivElement>({\n    once: true,\n    disabled: !revealActive,\n  });\n\n  const tiltActive = Boolean(tilt) && !motionSuppressed;\n  const spotlightActive = spotlight && !motionSuppressed;\n  const borderGlowActive = borderGlow && !motionSuppressed;\n  const pointerTracking = tiltActive || spotlightActive || borderGlowActive;\n\n  const maxDeg = typeof tilt === 'object' ? (tilt.maxDeg ?? 8) : 8;\n  const perspective = typeof tilt === 'object' ? (tilt.perspective ?? 900) : 900;\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerMove?.(event);\n      if (!pointerTracking || !cardRef.current) return;\n\n      const rect = rectRef.current ?? cardRef.current.getBoundingClientRect();\n      rectRef.current = rect;\n      const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width)));\n      const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / Math.max(1, rect.height)));\n\n      schedule(() => {\n        const el = cardRef.current;\n        if (!el) return;\n        if (spotlightActive || borderGlowActive) {\n          el.style.setProperty('--ts-pointer-x', `${(px * 100).toFixed(1)}%`);\n          el.style.setProperty('--ts-pointer-y', `${(py * 100).toFixed(1)}%`);\n          el.style.setProperty('--ts-pointer-active', '1');\n        }\n        if (tiltActive) {\n          const rotY = (px - 0.5) * 2 * maxDeg;\n          const rotX = (0.5 - py) * 2 * maxDeg;\n          el.style.setProperty('--ts-tilt-x', `${rotX.toFixed(2)}deg`);\n          el.style.setProperty('--ts-tilt-y', `${rotY.toFixed(2)}deg`);\n        }\n      });\n    },\n    [\n      borderGlowActive,\n      maxDeg,\n      onPointerMove,\n      pointerTracking,\n      schedule,\n      spotlightActive,\n      tiltActive,\n    ],\n  );\n\n  const handlePointerLeave = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerLeave?.(event);\n      rectRef.current = null;\n      cancel();\n      const el = cardRef.current;\n      if (!el) return;\n      el.style.setProperty('--ts-pointer-active', '0');\n      el.style.setProperty('--ts-tilt-x', '0deg');\n      el.style.setProperty('--ts-tilt-y', '0deg');\n    },\n    [cancel, onPointerLeave],\n  );\n\n  const staggerStepMs = typeof stagger === 'number' ? stagger : 55;\n  const staggerActive = Boolean(stagger) && !motionSuppressed;\n\n  const cardStyle: CSSProperties = {\n    ...(motionSuppressed ? undefined : toMotionCssVars(resolved)),\n    ...(tiltActive ? ({ '--ts-perspective': `${perspective}px` } as CSSProperties) : undefined),\n    ...(revealActive\n      ? {\n          opacity: inView ? 1 : 0,\n          transform: inView ? undefined : `translate3d(0, ${Math.max(8, resolved.offsetY)}px, 0)`,\n          transition: `opacity ${resolved.effectiveDurationMs}ms ${resolved.cssEasing}, transform ${resolved.effectiveDurationMs}ms ${resolved.cssEasing}`,\n        }\n      : undefined),\n    ...style,\n  };\n\n  const renderedChildren = staggerActive\n    ? Children.map(children, (child, idx) => (\n        <div\n          className=\"ts-card-stagger-slot\"\n          style={{\n            opacity: !revealActive || inView ? 1 : 0,\n            transform: !revealActive || inView ? 'translate3d(0, 0, 0)' : 'translate3d(0, 10px, 0)',\n            transition: `opacity ${resolved.effectiveDurationMs}ms ${resolved.cssEasing} ${idx * staggerStepMs}ms, transform ${resolved.effectiveDurationMs}ms ${resolved.cssEasing} ${idx * staggerStepMs}ms`,\n          }}\n        >\n          {child}\n        </div>\n      ))\n    : children;\n\n  return (\n    <div\n      ref={composeRefs(ref, cardRef, revealObserverRef)}\n      data-motion-reveal={revealActive ? (inView ? 'visible' : 'hidden') : undefined}\n      data-motion-tilt={tiltActive ? 'true' : undefined}\n      data-motion-spotlight={spotlightActive ? 'true' : undefined}\n      data-motion-border-glow={borderGlowActive ? 'true' : undefined}\n      className={cx(\n        'ts-card',\n        surface !== 'default' && `ts-card--${surface}`,\n        hoverElevation && !motionSuppressed && 'ts-card--hover-elevation',\n        tiltActive && 'ts-card--tilt',\n        spotlightActive && 'ts-card--spotlight',\n        borderGlowActive && 'ts-card--border-glow',\n        className,\n      )}\n      style={cardStyle}\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      {...rest}\n    >\n      {spotlightActive && <div className=\"ts-card-spotlight-layer\" aria-hidden=\"true\" />}\n      {borderGlowActive && <div className=\"ts-card-border-glow-layer\" aria-hidden=\"true\" />}\n      {renderedChildren}\n    </div>\n  );\n}\n\nexport interface CardExpandableContentProps extends HTMLAttributes<HTMLDivElement> {\n  expanded: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function CardExpandableContent({\n  expanded,\n  className,\n  children,\n  ref,\n  ...rest\n}: CardExpandableContentProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const isStatic = reducedMotion || !enabled;\n\n  return (\n    <div\n      ref={ref}\n      aria-hidden={!expanded}\n      data-state={expanded ? 'open' : 'closed'}\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx('ts-card-expandable', expanded && 'ts-card-expandable--open', className)}\n      {...rest}\n    >\n      <div className=\"ts-card-expandable-inner\">{children}</div>\n    </div>\n  );\n}\n\nexport function CardHeader({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div ref={ref} className={cx('ts-card-header', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n\nexport function CardTitle({\n  as = 'h3',\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLHeadingElement> & {\n  as?: 'h2' | 'h3' | 'h4';\n  ref?: Ref<HTMLHeadingElement>;\n  children?: ReactNode;\n}) {\n  const Tag = as;\n  return (\n    <Tag ref={ref} className={cx('ts-card-title', className)} {...rest}>\n      {children}\n    </Tag>\n  );\n}\n\nexport function CardDescription({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLParagraphElement> & { ref?: Ref<HTMLParagraphElement> }) {\n  return (\n    <p ref={ref} className={cx('ts-card-description', className)} {...rest}>\n      {children}\n    </p>\n  );\n}\n\nexport function CardContent({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div ref={ref} className={cx('ts-card-content', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n\nexport function CardFooter({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div ref={ref} className={cx('ts-card-footer', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n",
+      "sha256": "95f35fa794b0db31c1c09005c066de3f90497623c307be11730d6402d0a58336",
+      "size": 8510,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "smooth"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-1-css",
+  "motionPreset": "smooth",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add card",
+    "Import from '@/components/ui/card'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "7ac74c183b8af4ba1b294d424ea1bca21b63d22aafdd5cf587da07806329b5a0"
+}

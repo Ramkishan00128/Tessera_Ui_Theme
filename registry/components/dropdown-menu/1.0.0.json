@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "dropdown-menu",
+  "name": "DropdownMenu",
+  "description": "Contextual action menu with checkbox items, radio groups, and keyboard shortcuts.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "menu"
+  ],
+  "exports": [
+    "DropdownMenu",
+    "DropdownMenuTrigger",
+    "DropdownMenuContent",
+    "DropdownMenuItem",
+    "DropdownMenuCheckboxItem",
+    "DropdownMenuRadioGroup",
+    "DropdownMenuRadioItem",
+    "DropdownMenuLabel",
+    "DropdownMenuSeparator",
+    "DropdownMenuShortcut"
+  ],
+  "files": [
+    {
+      "path": "components/dropdown-menu/navigation-menu.tsx",
+      "target": "components/ui/navigation-menu.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type AnchorHTMLAttributes,\n  type ButtonHTMLAttributes,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type MouseEvent,\n  type ReactNode,\n  type Ref,\n  type RefObject,\n} from 'react';\nimport { useControllableState, useId, useIsomorphicLayoutEffect } from '@tessera-ui/hooks';\nimport { CheckIcon, ChevronDownIcon, CloseIcon, MenuIcon } from '@tessera-ui/icons';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport {\n  DismissableLayer,\n  Menu,\n  MenuCheckboxItem,\n  MenuContent,\n  MenuItem,\n  MenuLabel,\n  MenuPortal,\n  MenuRadioGroup,\n  MenuRadioItem,\n  MenuSeparator,\n  MenuTrigger,\n  Slot,\n  type MenuCheckboxItemProps,\n  type MenuContentProps,\n  type MenuItemProps,\n  type MenuProps,\n  type MenuRadioGroupProps,\n  type MenuRadioItemProps,\n  type MenuTriggerProps,\n} from '@tessera-ui/primitives';\nimport { composeRefs, cx, isBrowser, KEYS } from '@tessera-ui/utils';\nimport { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '../overlays/Drawer.tsx';\n\nexport interface MorphingMenuItem {\n  id: string;\n  label: string;\n  description?: string;\n}\n\nexport interface MorphingMenuProps extends Omit<HTMLAttributes<HTMLElement>, 'onSelect'> {\n  items: MorphingMenuItem[];\n  activeId: string;\n  onSelect: (id: string) => void;\n}\n\nexport function MorphingMenu({\n  items,\n  activeId,\n  onSelect,\n  className,\n  style,\n  ...rest\n}: MorphingMenuProps) {\n  const ctx = useMotionConfig();\n  const resolved = ctx.resolvePreset('tabIndicator');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n  const navRef = useRef<HTMLDivElement | null>(null);\n  const indicatorRef = useRef<HTMLSpanElement | null>(null);\n  const [hoveredId, setHoveredId] = useState<string | null>(null);\n  const targetId = hoveredId ?? activeId;\n\n  const syncTarget = useCallback((id: string) => {\n    const nav = navRef.current;\n    const indicator = indicatorRef.current;\n    if (!nav || !indicator) return;\n    const el = nav.querySelector<HTMLElement>(`[data-morph-id=\"${id}\"]`);\n    if (!el) {\n      indicator.style.opacity = '0';\n      return;\n    }\n    indicator.style.opacity = '1';\n    indicator.style.transform = `translate3d(${el.offsetLeft}px, ${el.offsetTop}px, 0)`;\n    indicator.style.width = `${el.offsetWidth}px`;\n    indicator.style.height = `${el.offsetHeight}px`;\n  }, []);\n\n  useIsomorphicLayoutEffect(() => {\n    syncTarget(targetId);\n  });\n\n  useEffect(() => {\n    const nav = navRef.current;\n    if (!nav || !isBrowser || typeof ResizeObserver === 'undefined') return;\n    const ro = new ResizeObserver(() => syncTarget(targetId));\n    ro.observe(nav);\n    return () => ro.disconnect();\n  }, [syncTarget, targetId]);\n\n  const activeItem = items.find((item) => item.id === targetId);\n\n  return (\n    <div className={cx('ts-morph-menu-wrap', className)} style={style}>\n      <nav\n        ref={navRef}\n        aria-label=\"Morphing navigation\"\n        className=\"ts-morph-menu\"\n        style={isStatic ? undefined : toMotionCssVars(resolved)}\n        onMouseLeave={() => setHoveredId(null)}\n        {...rest}\n      >\n        <span\n          ref={indicatorRef}\n          aria-hidden=\"true\"\n          className={cx('ts-morph-indicator', isStatic && 'ts-morph-indicator--static')}\n        />\n        {items.map((item) => {\n          const isActive = item.id === activeId;\n          return (\n            <button\n              key={item.id}\n              type=\"button\"\n              data-morph-id={item.id}\n              aria-current={isActive ? 'page' : undefined}\n              className={cx('ts-morph-item', isActive && 'ts-morph-item--active')}\n              onMouseEnter={() => setHoveredId(item.id)}\n              onFocus={() => setHoveredId(item.id)}\n              onBlur={() => setHoveredId(null)}\n              onClick={() => onSelect(item.id)}\n            >\n              {item.label}\n            </button>\n          );\n        })}\n      </nav>\n      {activeItem?.description && (\n        <div className=\"ts-morph-detail\" aria-live=\"polite\">\n          {activeItem.description}\n        </div>\n      )}\n    </div>\n  );\n}\n\n/* -------------------------------------------------------------------------- */\n/* NavigationMenu (Rich horizontal dropdown panel system)                     */\n/* -------------------------------------------------------------------------- */\n\ninterface NavMenuContextValue {\n  activeValue: string | null;\n  setActiveValue: (value: string | null) => void;\n  rootRef: RefObject<HTMLElement | null>;\n}\n\nconst NavMenuContext = createContext<NavMenuContextValue | null>(null);\n\nfunction useNavMenu(name: string) {\n  const ctx = useContext(NavMenuContext);\n  if (!ctx) throw new Error(`${name} must be rendered inside <NavigationMenu>`);\n  return ctx;\n}\n\ninterface NavMenuItemContextValue {\n  value: string;\n  open: boolean;\n  contentId: string;\n}\n\nconst NavMenuItemContext = createContext<NavMenuItemContextValue | null>(null);\n\nfunction useNavMenuItem(name: string) {\n  const ctx = useContext(NavMenuItemContext);\n  if (!ctx) throw new Error(`${name} must be rendered inside <NavigationMenuItem>`);\n  return ctx;\n}\n\nexport interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, 'defaultValue'> {\n  value?: string | null;\n  defaultValue?: string | null;\n  onValueChange?: (value: string | null) => void;\n  ref?: Ref<HTMLElement>;\n}\n\nexport function NavigationMenu({\n  value,\n  defaultValue = null,\n  onValueChange,\n  className,\n  children,\n  'aria-label': ariaLabel = 'Main navigation',\n  ref,\n  ...rest\n}: NavigationMenuProps) {\n  const [activeValue, setActiveValue] = useControllableState<string | null>({\n    prop: value,\n    defaultProp: defaultValue,\n    onChange: onValueChange,\n  });\n  const rootRef = useRef<HTMLElement | null>(null);\n\n  const ctx = useMemo<NavMenuContextValue>(\n    () => ({ activeValue, setActiveValue, rootRef }),\n    [activeValue, setActiveValue],\n  );\n\n  return (\n    <NavMenuContext.Provider value={ctx}>\n      <nav\n        ref={composeRefs(ref, rootRef)}\n        aria-label={ariaLabel}\n        className={cx('ts-nav-menu', className)}\n        onKeyDown={(e: KeyboardEvent<HTMLElement>) => {\n          if (e.key === KEYS.Escape && activeValue !== null) {\n            e.preventDefault();\n            setActiveValue(null);\n          }\n        }}\n        {...rest}\n      >\n        {children}\n      </nav>\n    </NavMenuContext.Provider>\n  );\n}\n\nexport function NavigationMenuList({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLUListElement> & { ref?: Ref<HTMLUListElement> }) {\n  return <ul ref={ref} className={cx('ts-nav-menu-list', className)} {...rest} />;\n}\n\nexport interface NavigationMenuItemProps extends HTMLAttributes<HTMLLIElement> {\n  value?: string;\n  ref?: Ref<HTMLLIElement>;\n}\n\nexport function NavigationMenuItem({\n  value,\n  className,\n  children,\n  ref,\n  ...rest\n}: NavigationMenuItemProps) {\n  const generatedId = useId();\n  const itemValue = value ?? generatedId;\n  const contentId = useId();\n  const nav = useNavMenu('NavigationMenuItem');\n  const open = nav.activeValue === itemValue;\n\n  const ctx = useMemo<NavMenuItemContextValue>(\n    () => ({ value: itemValue, open, contentId }),\n    [itemValue, open, contentId],\n  );\n\n  return (\n    <NavMenuItemContext.Provider value={ctx}>\n      <li\n        ref={ref}\n        className={cx('ts-nav-menu-item', className)}\n        onMouseLeave={() => {\n          if (open) nav.setActiveValue(null);\n        }}\n        {...rest}\n      >\n        {children}\n      </li>\n    </NavMenuItemContext.Provider>\n  );\n}\n\nexport function NavigationMenuTrigger({\n  className,\n  onClick,\n  onMouseEnter,\n  children,\n  ref,\n  ...rest\n}: ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> }) {\n  const nav = useNavMenu('NavigationMenuTrigger');\n  const item = useNavMenuItem('NavigationMenuTrigger');\n\n  return (\n    <button\n      ref={ref}\n      type=\"button\"\n      aria-expanded={item.open}\n      aria-controls={item.contentId}\n      data-state={item.open ? 'open' : 'closed'}\n      className={cx('ts-nav-menu-trigger', item.open && 'ts-nav-menu-trigger--open', className)}\n      onMouseEnter={(e) => {\n        onMouseEnter?.(e);\n        if (nav.activeValue !== null) {\n          nav.setActiveValue(item.value);\n        }\n      }}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented) {\n          nav.setActiveValue(item.open ? null : item.value);\n        }\n      }}\n      {...rest}\n    >\n      <span>{children}</span>\n      <ChevronDownIcon size={14} className=\"ts-nav-menu-chevron\" />\n    </button>\n  );\n}\n\nexport function NavigationMenuContent({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  const nav = useNavMenu('NavigationMenuContent');\n  const item = useNavMenuItem('NavigationMenuContent');\n  const motionCtx = useMotionConfig();\n  const resolved = motionCtx.resolvePreset('popoverOrigin');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  if (!item.open) return null;\n\n  return (\n    <DismissableLayer onDismiss={() => nav.setActiveValue(null)} ignoredRefs={[nav.rootRef]}>\n      <div\n        ref={ref}\n        id={item.contentId}\n        data-motion-preset={isStatic ? undefined : 'popoverOrigin'}\n        className={cx('ts-nav-menu-content', className)}\n        style={isStatic ? undefined : toMotionCssVars(resolved)}\n        {...rest}\n      >\n        {children}\n      </div>\n    </DismissableLayer>\n  );\n}\n\nexport interface NavigationMenuLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {\n  active?: boolean;\n  asChild?: boolean;\n  ref?: Ref<HTMLAnchorElement>;\n}\n\nexport function NavigationMenuLink({\n  active = false,\n  asChild = false,\n  className,\n  onClick,\n  ref,\n  ...rest\n}: NavigationMenuLinkProps) {\n  const nav = useContext(NavMenuContext);\n  const classes = cx('ts-nav-menu-link', active && 'ts-nav-menu-link--active', className);\n  if (asChild) {\n    return (\n      <Slot\n        ref={ref as Ref<HTMLElement>}\n        aria-current={active ? 'page' : undefined}\n        className={classes}\n        onClick={(e: MouseEvent<HTMLAnchorElement>) => {\n          onClick?.(e);\n          if (!e.defaultPrevented) nav?.setActiveValue(null);\n        }}\n        {...rest}\n      />\n    );\n  }\n  return (\n    <a\n      ref={ref}\n      aria-current={active ? 'page' : undefined}\n      className={classes}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented) nav?.setActiveValue(null);\n      }}\n      {...rest}\n    />\n  );\n}\n\n/* -------------------------------------------------------------------------- */\n/* DropdownMenu                                                               */\n/* -------------------------------------------------------------------------- */\n\nexport function DropdownMenu(props: MenuProps) {\n  return <Menu {...props} />;\n}\n\nexport function DropdownMenuTrigger({ className, ...rest }: MenuTriggerProps) {\n  return <MenuTrigger className={cx('ts-dropdown-trigger', className)} {...rest} />;\n}\n\nexport function DropdownMenuContent({ className, style, ...rest }: MenuContentProps) {\n  const ctx = useMotionConfig();\n  const resolved = ctx.resolvePreset('popoverOrigin');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  return (\n    <MenuPortal>\n      <MenuContent\n        data-motion-preset={isStatic ? undefined : 'popoverOrigin'}\n        className={cx('ts-dropdown-content', className)}\n        style={{\n          ...(isStatic ? undefined : toMotionCssVars(resolved)),\n          ...style,\n        }}\n        {...rest}\n      />\n    </MenuPortal>\n  );\n}\n\nexport function DropdownMenuItem({ className, ...rest }: MenuItemProps) {\n  return <MenuItem className={cx('ts-dropdown-item', className)} {...rest} />;\n}\n\nexport function DropdownMenuCheckboxItem({\n  checked,\n  className,\n  children,\n  ...rest\n}: MenuCheckboxItemProps) {\n  return (\n    <MenuCheckboxItem\n      checked={checked}\n      className={cx('ts-dropdown-item ts-dropdown-item--checkable', className)}\n      {...rest}\n    >\n      <span className=\"ts-dropdown-item-indicator\" aria-hidden=\"true\">\n        {checked ? <CheckIcon size={14} /> : null}\n      </span>\n      <span className=\"ts-dropdown-item-label\">{children}</span>\n    </MenuCheckboxItem>\n  );\n}\n\nexport function DropdownMenuRadioGroup(props: MenuRadioGroupProps) {\n  return <MenuRadioGroup {...props} />;\n}\n\nexport function DropdownMenuRadioItem({ className, children, ...rest }: MenuRadioItemProps) {\n  return (\n    <MenuRadioItem\n      className={cx('ts-dropdown-item ts-dropdown-item--checkable', className)}\n      {...rest}\n    >\n      <span className=\"ts-dropdown-item-indicator\" aria-hidden=\"true\">\n        <span className=\"ts-dropdown-radio-dot\" />\n      </span>\n      <span className=\"ts-dropdown-item-label\">{children}</span>\n    </MenuRadioItem>\n  );\n}\n\nexport function DropdownMenuLabel({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <MenuLabel ref={ref} className={cx('ts-dropdown-label', className)} {...rest} />;\n}\n\nexport function DropdownMenuSeparator({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <MenuSeparator ref={ref} className={cx('ts-dropdown-separator', className)} {...rest} />;\n}\n\nexport function DropdownMenuShortcut({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLSpanElement> & { ref?: Ref<HTMLSpanElement> }) {\n  return <span ref={ref} className={cx('ts-menu-shortcut', className)} {...rest} />;\n}\n\nexport interface MobileNavItem {\n  id: string;\n  label: string;\n  onSelect?: () => void;\n}\n\nexport interface MobileNavProps {\n  items: MobileNavItem[];\n  activeId?: string;\n  title?: string;\n  triggerLabel?: string;\n  open?: boolean;\n  onOpenChange?: (open: boolean) => void;\n}\n\nexport function MobileNav({\n  items,\n  activeId,\n  title = 'Navigation',\n  triggerLabel = 'Open navigation menu',\n  open: controlledOpen,\n  onOpenChange,\n}: MobileNavProps) {\n  const [internalOpen, setInternalOpen] = useState(false);\n  const open = controlledOpen ?? internalOpen;\n  const setOpen = onOpenChange ?? setInternalOpen;\n  const { reducedMotion, enabled } = useMotionConfig();\n  const isStatic = reducedMotion || !enabled;\n\n  return (\n    <>\n      <button\n        type=\"button\"\n        aria-label={triggerLabel}\n        aria-expanded={open}\n        className=\"ts-button ts-button--outline ts-button--sm\"\n        onClick={() => setOpen(true)}\n      >\n        <MenuIcon size={16} />\n        <span>Menu</span>\n      </button>\n\n      <Drawer open={open} onOpenChange={setOpen}>\n        <DrawerContent side=\"left\" aria-label={title}>\n          <DrawerHeader className=\"ts-mobile-nav-header\">\n            <DrawerTitle>{title}</DrawerTitle>\n            <button\n              type=\"button\"\n              aria-label=\"Close navigation menu\"\n              className=\"ts-button ts-button--ghost ts-button--sm\"\n              onClick={() => setOpen(false)}\n            >\n              <CloseIcon size={16} />\n            </button>\n          </DrawerHeader>\n          <nav className=\"ts-mobile-nav-list\" aria-label={title}>\n            {items.map((item, idx) => {\n              const active = item.id === activeId;\n              return (\n                <button\n                  key={item.id}\n                  type=\"button\"\n                  aria-current={active ? 'page' : undefined}\n                  className={cx('ts-mobile-nav-item', active && 'ts-mobile-nav-item--active')}\n                  style={\n                    isStatic\n                      ? undefined\n                      : {\n                          animationDelay: `${idx * 45}ms`,\n                        }\n                  }\n                  onClick={() => {\n                    item.onSelect?.();\n                    setOpen(false);\n                  }}\n                >\n                  {item.label}\n                </button>\n              );\n            })}\n          </nav>\n        </DrawerContent>\n      </Drawer>\n    </>\n  );\n}\n\nexport type { ReactNode };\n",
+      "sha256": "b630c9d70eadd09300a03efa196f8a0763f0dcee25a9ba7ed15271f9a749e740",
+      "size": 16092,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "drawer",
+    "hooks",
+    "icons",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add dropdown-menu",
+    "Import from '@/components/ui/navigation-menu'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "5dba16efddd9bbbe92eaabd326d4df291cdfbb9e5f50f40502498d2ecc54abca"
+}

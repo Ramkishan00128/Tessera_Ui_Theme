@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "animated-nav-indicator",
+  "name": "AnimatedNavIndicator",
+  "description": "Roving-focus navigation bar with underline, pill, and dock sliding indicators.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "animation",
+    "navigation"
+  ],
+  "exports": [
+    "AnimatedNav",
+    "AnimatedNavItem"
+  ],
+  "files": [
+    {
+      "path": "components/animated-nav-indicator/animated-nav-indicator.tsx",
+      "target": "components/ui/animated-nav-indicator.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useEffect,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface AnimatedNavEntry {\n  id: string;\n  label: string;\n  icon?: ReactNode;\n  badge?: ReactNode;\n  disabled?: boolean;\n}\n\nexport interface AnimatedNavProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {\n  items: readonly AnimatedNavEntry[];\n  value?: string;\n  defaultValue?: string;\n  onValueChange?: (id: string) => void;\n  variant?: 'underline' | 'pill' | 'dock';\n  ariaLabel?: string;\n  ref?: Ref<HTMLElement>;\n}\n\nexport function AnimatedNav({\n  items,\n  value: controlledValue,\n  defaultValue,\n  onValueChange,\n  variant = 'pill',\n  ariaLabel = 'Animated navigation',\n  className,\n  ref,\n  ...rest\n}: AnimatedNavProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const staticMode = reducedMotion || !enabled;\n\n  const [uncontrolledValue, setUncontrolledValue] = useState<string>(\n    defaultValue ?? items[0]?.id ?? '',\n  );\n  const activeId = controlledValue ?? uncontrolledValue;\n\n  const itemRefs = useRef<Map<string, HTMLButtonElement>>(new Map());\n  const listRef = useRef<HTMLDivElement | null>(null);\n  const [indicator, setIndicator] = useState<{ left: number; width: number }>({\n    left: 0,\n    width: 0,\n  });\n\n  const measureIndicator = useCallback(() => {\n    const activeEl = itemRefs.current.get(activeId);\n    const listEl = listRef.current;\n    if (!activeEl || !listEl) return;\n    setIndicator({\n      left: activeEl.offsetLeft,\n      width: activeEl.offsetWidth,\n    });\n  }, [activeId]);\n\n  useEffect(() => {\n    measureIndicator();\n    if (typeof ResizeObserver === 'undefined' || !listRef.current) return;\n    const obs = new ResizeObserver(measureIndicator);\n    obs.observe(listRef.current);\n    return () => obs.disconnect();\n  }, [measureIndicator, items]);\n\n  const selectItem = (id: string) => {\n    if (controlledValue === undefined) setUncontrolledValue(id);\n    onValueChange?.(id);\n  };\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    const enabledItems = items.filter((item) => !item.disabled);\n    if (enabledItems.length === 0) return;\n    const currentIdx = enabledItems.findIndex((i) => i.id === activeId);\n\n    if (event.key === 'ArrowRight') {\n      event.preventDefault();\n      const next = enabledItems[(currentIdx + 1) % enabledItems.length]!;\n      selectItem(next.id);\n      itemRefs.current.get(next.id)?.focus();\n    } else if (event.key === 'ArrowLeft') {\n      event.preventDefault();\n      const prev = enabledItems[(currentIdx - 1 + enabledItems.length) % enabledItems.length]!;\n      selectItem(prev.id);\n      itemRefs.current.get(prev.id)?.focus();\n    } else if (event.key === 'Home') {\n      event.preventDefault();\n      const first = enabledItems[0]!;\n      selectItem(first.id);\n      itemRefs.current.get(first.id)?.focus();\n    } else if (event.key === 'End') {\n      event.preventDefault();\n      const last = enabledItems[enabledItems.length - 1]!;\n      selectItem(last.id);\n      itemRefs.current.get(last.id)?.focus();\n    }\n  };\n\n  return (\n    <nav\n      ref={ref}\n      aria-label={ariaLabel}\n      data-variant={variant}\n      data-motion-reduced={staticMode ? 'true' : undefined}\n      className={cx('ts-animated-nav', `ts-animated-nav--${variant}`, className)}\n      {...rest}\n    >\n      <div\n        ref={listRef}\n        role=\"tablist\"\n        aria-label={ariaLabel}\n        className=\"ts-animated-nav-track\"\n        onKeyDown={handleKeyDown}\n      >\n        {indicator.width > 0 && (\n          <span\n            aria-hidden=\"true\"\n            className=\"ts-animated-nav-indicator\"\n            style={{\n              width: `${indicator.width}px`,\n              transform: `translate3d(${indicator.left}px, 0, 0)`,\n            }}\n          />\n        )}\n\n        {items.map((item) => {\n          const isActive = item.id === activeId;\n          return (\n            <AnimatedNavItem\n              key={item.id}\n              ref={(el) => {\n                if (el) itemRefs.current.set(item.id, el);\n                else itemRefs.current.delete(item.id);\n              }}\n              active={isActive}\n              disabled={item.disabled}\n              icon={item.icon}\n              badge={item.badge}\n              onClick={() => selectItem(item.id)}\n            >\n              {item.label}\n            </AnimatedNavItem>\n          );\n        })}\n      </div>\n    </nav>\n  );\n}\n\nexport interface AnimatedNavItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  active?: boolean;\n  icon?: ReactNode;\n  badge?: ReactNode;\n  ref?: Ref<HTMLButtonElement>;\n}\n\nexport function AnimatedNavItem({\n  active = false,\n  icon,\n  badge,\n  className,\n  children,\n  ref,\n  ...rest\n}: AnimatedNavItemProps) {\n  return (\n    <button\n      ref={ref}\n      type=\"button\"\n      role=\"tab\"\n      aria-selected={active}\n      tabIndex={active ? 0 : -1}\n      data-active={active ? 'true' : undefined}\n      className={cx('ts-animated-nav-item', active && 'ts-animated-nav-item--active', className)}\n      {...rest}\n    >\n      {icon && <span className=\"ts-animated-nav-icon\">{icon}</span>}\n      <span>{children}</span>\n      {badge && <span className=\"ts-animated-nav-badge\">{badge}</span>}\n    </button>\n  );\n}\n",
+      "sha256": "5f56447b7999faa2a04761d09467be1d30e37680e2b67e62fa034645a4d15377",
+      "size": 5413,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "spring"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "spring",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add animated-nav-indicator",
+    "Import from '@/components/ui/animated-nav-indicator'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "6645a1f0e128b304eef76fc79c54f17b69d2c15efcbc19162d3b4afd26632339"
+}

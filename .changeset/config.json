@@ -1,0 +1,35 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [],
+  "linked": [
+    [
+      "@tessera-ui/core",
+      "@tessera-ui/primitives",
+      "@tessera-ui/components",
+      "@tessera-ui/motion",
+      "@tessera-ui/themes",
+      "@tessera-ui/hooks",
+      "@tessera-ui/icons",
+      "@tessera-ui/tokens",
+      "@tessera-ui/utils",
+      "@tessera-ui/registry-schema",
+      "@tessera-ui/dependency-resolver",
+      "@tessera-ui/project-detector",
+      "@tessera-ui/registry",
+      "@tessera-ui/installer",
+      "@tessera-ui/cli"
+    ]
+  ],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": [
+    "@tessera-ui/docs",
+    "@tessera-ui/playground",
+    "@tessera-ui/studio",
+    "@tessera-ui/eslint-config",
+    "example-*"
+  ]
+}

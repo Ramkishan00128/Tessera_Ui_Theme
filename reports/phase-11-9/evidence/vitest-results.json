@@ -1,0 +1,2259 @@
+{
+  "numTotalTestSuites": 73,
+  "numPassedTestSuites": 73,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 172,
+  "numPassedTests": 172,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 8,
+    "total": 8,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797664228572,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 9: Real-world packed .tgz tarball consumer acceptance tests"],
+          "fullName": "Phase 9: Real-world packed .tgz tarball consumer acceptance tests A. React + Vite + TypeScript consumes packed tarballs cleanly (tsc + vite build + SSR)",
+          "status": "passed",
+          "title": "A. React + Vite + TypeScript consumes packed tarballs cleanly (tsc + vite build + SSR)",
+          "duration": 1340.992972,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 9: Real-world packed .tgz tarball consumer acceptance tests"],
+          "fullName": "Phase 9: Real-world packed .tgz tarball consumer acceptance tests B. React + Vite + JavaScript (without TS, motion, gsap, or react-hook-form) consumes packed tarballs",
+          "status": "passed",
+          "title": "B. React + Vite + JavaScript (without TS, motion, gsap, or react-hook-form) consumes packed tarballs",
+          "duration": 774.9421240000011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 9: Real-world packed .tgz tarball consumer acceptance tests"],
+          "fullName": "Phase 9: Real-world packed .tgz tarball consumer acceptance tests C. Next.js App Router consumer pattern: RSC-safe subpaths + \"use client\" boundaries + ThemeScript SSR",
+          "status": "passed",
+          "title": "C. Next.js App Router consumer pattern: RSC-safe subpaths + \"use client\" boundaries + ThemeScript SSR",
+          "duration": 1411.9850059999953,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 9: Real-world packed .tgz tarball consumer acceptance tests"],
+          "fullName": "Phase 9: Real-world packed .tgz tarball consumer acceptance tests D. Next.js Pages Router consumer pattern: _app.tsx + CSS imports + pages/index.tsx",
+          "status": "passed",
+          "title": "D. Next.js Pages Router consumer pattern: _app.tsx + CSS imports + pages/index.tsx",
+          "duration": 487.29890599999635,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 9: Real-world packed .tgz tarball consumer acceptance tests"],
+          "fullName": "Phase 9: Real-world packed .tgz tarball consumer acceptance tests E. Tailwind CSS v3 consumer project builds CSS & TSX from packed tarballs without conflicts",
+          "status": "passed",
+          "title": "E. Tailwind CSS v3 consumer project builds CSS & TSX from packed tarballs without conflicts",
+          "duration": 425.47371099999873,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 9: Real-world packed .tgz tarball consumer acceptance tests"],
+          "fullName": "Phase 9: Real-world packed .tgz tarball consumer acceptance tests F. Tailwind CSS v4 consumer project builds with @tailwindcss/vite + @tessera-ui/tokens/tailwind",
+          "status": "passed",
+          "title": "F. Tailwind CSS v4 consumer project builds with @tailwindcss/vite + @tessera-ui/tokens/tailwind",
+          "duration": 1120.2148759999982,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 9: Real-world packed .tgz tarball consumer acceptance tests"],
+          "fullName": "Phase 9: Real-world packed .tgz tarball consumer acceptance tests G. Standalone packed @tessera-ui/cli tarball resolves bundled registry outside the monorepo",
+          "status": "passed",
+          "title": "G. Standalone packed @tessera-ui/cli tarball resolves bundled registry outside the monorepo",
+          "duration": 855.9944890000043,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664258913,
+      "endTime": 1797664265329.9944,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/acceptance/npm-tarballs.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 11 Packed .tgz Tarball Consumer & Framework Verification"],
+          "fullName": "Phase 11 Packed .tgz Tarball Consumer & Framework Verification installs packed .tgz tarballs into an isolated consumer and verifies exports, Tailwind v4 tokens, and use-client directives",
+          "status": "passed",
+          "title": "installs packed .tgz tarballs into an isolated consumer and verifies exports, Tailwind v4 tokens, and use-client directives",
+          "duration": 3.798640000000887,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 11 Packed .tgz Tarball Consumer & Framework Verification"],
+          "fullName": "Phase 11 Packed .tgz Tarball Consumer & Framework Verification bundles and renders a TypeScript + Vite style consumer from real .tgz tarballs without optional motion/rhf peers",
+          "status": "passed",
+          "title": "bundles and renders a TypeScript + Vite style consumer from real .tgz tarballs without optional motion/rhf peers",
+          "duration": 420.8337419999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 11 Packed .tgz Tarball Consumer & Framework Verification"],
+          "fullName": "Phase 11 Packed .tgz Tarball Consumer & Framework Verification bundles and renders a plain JavaScript (.jsx) consumer from real .tgz tarballs",
+          "status": "passed",
+          "title": "bundles and renders a plain JavaScript (.jsx) consumer from real .tgz tarballs",
+          "duration": 343.5566600000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 11 Packed .tgz Tarball Consumer & Framework Verification"],
+          "fullName": "Phase 11 Packed .tgz Tarball Consumer & Framework Verification verifies RSC-safe token/theme utilities execute cleanly on Next.js App Router server environments without DOM globals",
+          "status": "passed",
+          "title": "verifies RSC-safe token/theme utilities execute cleanly on Next.js App Router server environments without DOM globals",
+          "duration": 323.85385399999905,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664318739,
+      "endTime": 1797664319830.8538,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/acceptance/phase11-tarball-frameworks.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 8 Acceptance — 6 Real-World Sample Projects"],
+          "fullName": "Phase 8 Acceptance — 6 Real-World Sample Projects Project A: React + Vite + TypeScript",
+          "status": "passed",
+          "title": "Project A: React + Vite + TypeScript",
+          "duration": 3882.4524099999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 8 Acceptance — 6 Real-World Sample Projects"],
+          "fullName": "Phase 8 Acceptance — 6 Real-World Sample Projects Project B: React + Vite + JavaScript",
+          "status": "passed",
+          "title": "Project B: React + Vite + JavaScript",
+          "duration": 2509.4894109999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 8 Acceptance — 6 Real-World Sample Projects"],
+          "fullName": "Phase 8 Acceptance — 6 Real-World Sample Projects Project C: Next.js App Router + TypeScript",
+          "status": "passed",
+          "title": "Project C: Next.js App Router + TypeScript",
+          "duration": 2752.2358330000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 8 Acceptance — 6 Real-World Sample Projects"],
+          "fullName": "Phase 8 Acceptance — 6 Real-World Sample Projects Project D: Next.js Pages Router",
+          "status": "passed",
+          "title": "Project D: Next.js Pages Router",
+          "duration": 2639.878199999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 8 Acceptance — 6 Real-World Sample Projects"],
+          "fullName": "Phase 8 Acceptance — 6 Real-World Sample Projects Project E: React + Vite + Tailwind CSS v4",
+          "status": "passed",
+          "title": "Project E: React + Vite + Tailwind CSS v4",
+          "duration": 3622.458922,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 8 Acceptance — 6 Real-World Sample Projects"],
+          "fullName": "Phase 8 Acceptance — 6 Real-World Sample Projects Project F: Next.js with Tailwind CSS v3",
+          "status": "passed",
+          "title": "Project F: Next.js with Tailwind CSS v3",
+          "duration": 2594.971254,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664287129,
+      "endTime": 1797664305130.9712,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/acceptance/sample-projects.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Workspace Accessibility Gates"],
+          "fullName": "Workspace Accessibility Gates passes axe-core checks on composed component and typography layout in high-contrast mode",
+          "status": "passed",
+          "title": "passes axe-core checks on composed component and typography layout in high-contrast mode",
+          "duration": 249.13412100000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Workspace Accessibility Gates"],
+          "fullName": "Workspace Accessibility Gates passes axe-core and screen-reader semantic checks across all interactive primitives",
+          "status": "passed",
+          "title": "passes axe-core and screen-reader semantic checks across all interactive primitives",
+          "duration": 148.45903700000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Workspace Accessibility Gates"],
+          "fullName": "Workspace Accessibility Gates guarantees >= 10:1 primary contrast in high-contrast light and dark modes",
+          "status": "passed",
+          "title": "guarantees >= 10:1 primary contrast in high-contrast light and dark modes",
+          "duration": 3.026546999999937,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Workspace Accessibility Gates"],
+          "fullName": "Workspace Accessibility Gates enforces FocusScope reverse Shift+Tab wrapping and Escape layer isolation",
+          "status": "passed",
+          "title": "enforces FocusScope reverse Shift+Tab wrapping and Escape layer isolation",
+          "duration": 26.63716599999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664355063,
+      "endTime": 1797664355490.6372,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/accessibility/a11y.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 11.6 RSK-01 Accessibility Harnesses — Blocks & FormContext"],
+          "fullName": "Phase 11.6 RSK-01 Accessibility Harnesses — Blocks & FormContext passes vitest-axe for Analytics Bento Block in light and dark modes",
+          "status": "passed",
+          "title": "passes vitest-axe for Analytics Bento Block in light and dark modes",
+          "duration": 213.61535400000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 11.6 RSK-01 Accessibility Harnesses — Blocks & FormContext"],
+          "fullName": "Phase 11.6 RSK-01 Accessibility Harnesses — Blocks & FormContext passes vitest-axe and interactive form submission checks for Auth Card Block",
+          "status": "passed",
+          "title": "passes vitest-axe and interactive form submission checks for Auth Card Block",
+          "duration": 140.00634000000036,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 11.6 RSK-01 Accessibility Harnesses — Blocks & FormContext"],
+          "fullName": "Phase 11.6 RSK-01 Accessibility Harnesses — Blocks & FormContext wires FormContext label, description, and error ARIA attributes and passes vitest-axe",
+          "status": "passed",
+          "title": "wires FormContext label, description, and error ARIA attributes and passes vitest-axe",
+          "duration": 54.477190000000064,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664357774,
+      "endTime": 1797664358182.4773,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/accessibility/blocks-and-form-context.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 10 Documentation Website & Playground Integration"],
+          "fullName": "Phase 10 Documentation Website & Playground Integration navigates across Overview, Getting Started guides, Components, Playground, Ecosystem, and Search modal",
+          "status": "passed",
+          "title": "navigates across Overview, Getting Started guides, Components, Playground, Ecosystem, and Search modal",
+          "duration": 4529.855477,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664322359,
+      "endTime": 1797664326888.8555,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/integration/docs-portal.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 7 Theme Studio Integration, Accessibility & SSR"],
+          "fullName": "Phase 7 Theme Studio Integration, Accessibility & SSR propagates component-level overrides via TesseraProvider and ThemeScope without mutating siblings",
+          "status": "passed",
+          "title": "propagates component-level overrides via TesseraProvider and ThemeScope without mutating siblings",
+          "duration": 44.95020099999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 7 Theme Studio Integration, Accessibility & SSR"],
+          "fullName": "Phase 7 Theme Studio Integration, Accessibility & SSR supports SSR renderToString cleanly alongside anti-FOUC init script",
+          "status": "passed",
+          "title": "supports SSR renderToString cleanly alongside anti-FOUC init script",
+          "duration": 9.81181000000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 7 Theme Studio Integration, Accessibility & SSR"],
+          "fullName": "Phase 7 Theme Studio Integration, Accessibility & SSR supports preset switching, theme creation/duplication/deletion, undo/redo, and JSON I/O workflows",
+          "status": "passed",
+          "title": "supports preset switching, theme creation/duplication/deletion, undo/redo, and JSON I/O workflows",
+          "duration": 1455.3770320000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664329446,
+      "endTime": 1797664330956.377,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/integration/theme-studio.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Monorepo Cross-Package Integration"],
+          "fullName": "Monorepo Cross-Package Integration renders themed components and typography inside TesseraProvider + TesseraMotionProvider",
+          "status": "passed",
+          "title": "renders themed components and typography inside TesseraProvider + TesseraMotionProvider",
+          "duration": 166.39681200000018,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Monorepo Cross-Package Integration"],
+          "fullName": "Monorepo Cross-Package Integration supports nested ThemeScope overrides and custom brand JSON export/import round-trips",
+          "status": "passed",
+          "title": "supports nested ThemeScope overrides and custom brand JSON export/import round-trips",
+          "duration": 16.569500999999946,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Monorepo Cross-Package Integration"],
+          "fullName": "Monorepo Cross-Package Integration connects registry DAG resolution with CLI source transformation",
+          "status": "passed",
+          "title": "connects registry DAG resolution with CLI source transformation",
+          "duration": 4.368422999999893,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664376443,
+      "endTime": 1797664376630.3684,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/integration/workspace.integration.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 11 Security Hardening & PoC Verification"],
+          "fullName": "Phase 11 Security Hardening & PoC Verification blocks unsafe JSX sandbox event handlers, URIs, CSS injection, prototype keys, and DoS depths",
+          "status": "passed",
+          "title": "blocks unsafe JSX sandbox event handlers, URIs, CSS injection, prototype keys, and DoS depths",
+          "duration": 149.62012800000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 11 Security Hardening & PoC Verification"],
+          "fullName": "Phase 11 Security Hardening & PoC Verification rejects symlink escapes and path traversal in CLI, installer, and CSS wiring",
+          "status": "passed",
+          "title": "rejects symlink escapes and path traversal in CLI, installer, and CSS wiring",
+          "duration": 15.624045000000024,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 11 Security Hardening & PoC Verification"],
+          "fullName": "Phase 11 Security Hardening & PoC Verification prevents theme CSS breakout and strips prototype-polluting keys from LocalStorageThemeAdapter",
+          "status": "passed",
+          "title": "prevents theme CSS breakout and strips prototype-polluting keys from LocalStorageThemeAdapter",
+          "duration": 12.194282999999814,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 11 Security Hardening & PoC Verification"],
+          "fullName": "Phase 11 Security Hardening & PoC Verification ships security headers, health readiness artifact, and strict production CSP",
+          "status": "passed",
+          "title": "ships security headers, health readiness artifact, and strict production CSP",
+          "duration": 1.3138920000001235,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664374289,
+      "endTime": 1797664374468.314,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/security/phase11-security.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Visual & CSS Theme Contract Tests"],
+          "fullName": "Visual & CSS Theme Contract Tests defines all 17 design foundations in CSS custom properties and DTCG catalog",
+          "status": "passed",
+          "title": "defines all 17 design foundations in CSS custom properties and DTCG catalog",
+          "duration": 3.997524999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Visual & CSS Theme Contract Tests"],
+          "fullName": "Visual & CSS Theme Contract Tests includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards",
+          "status": "passed",
+          "title": "includes all 7 visual directions + high-contrast with reduced-motion & forced-colors safeguards",
+          "duration": 6.421816999999919,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Visual & CSS Theme Contract Tests"],
+          "fullName": "Visual & CSS Theme Contract Tests enforces WCAG AA contrast baselines across all 8 presets in both light and dark modes",
+          "status": "passed",
+          "title": "enforces WCAG AA contrast baselines across all 8 presets in both light and dark modes",
+          "duration": 3.3516769999998814,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Visual & CSS Theme Contract Tests"],
+          "fullName": "Visual & CSS Theme Contract Tests contains zero hardcoded colors inside packages/components/src",
+          "status": "passed",
+          "title": "contains zero hardcoded colors inside packages/components/src",
+          "duration": 9.214311999999836,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Visual & CSS Theme Contract Tests"],
+          "fullName": "Visual & CSS Theme Contract Tests keeps component standalone CSS typography, surfaces, and focus rings aligned with tokens",
+          "status": "passed",
+          "title": "keeps component standalone CSS typography, surfaces, and focus rings aligned with tokens",
+          "duration": 0.8543400000000929,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664388971,
+      "endTime": 1797664388994.8542,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/visual/theme-contract.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/cli"],
+          "fullName": "@tessera-ui/cli detects package managers and formats install commands",
+          "status": "passed",
+          "title": "detects package managers and formats install commands",
+          "duration": 4.456605999999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/cli"],
+          "fullName": "@tessera-ui/cli transforms imports and strips motion attributes based on tessera.json",
+          "status": "passed",
+          "title": "transforms imports and strips motion attributes based on tessera.json",
+          "duration": 4.737015999999926,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/cli"],
+          "fullName": "@tessera-ui/cli tracks file integrity via SHA-256 lock entries",
+          "status": "passed",
+          "title": "tracks file integrity via SHA-256 lock entries",
+          "duration": 1.7824299999999766,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/cli"],
+          "fullName": "@tessera-ui/cli reports missing tessera.json in runDoctorChecks",
+          "status": "passed",
+          "title": "reports missing tessera.json in runDoctorChecks",
+          "duration": 1.4092769999999746,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/cli"],
+          "fullName": "@tessera-ui/cli runs Commander.js init, search, info, list, inspect, add, validate, doctor, and update end-to-end",
+          "status": "passed",
+          "title": "runs Commander.js init, search, info, list, inspect, add, validate, doctor, and update end-to-end",
+          "duration": 424.7451289999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/cli"],
+          "fullName": "@tessera-ui/cli runs migrate in safe dry-run mode by default and applies v1->v2 and RHF codemods with --apply",
+          "status": "passed",
+          "title": "runs migrate in safe dry-run mode by default and applies v1->v2 and RHF codemods with --apply",
+          "duration": 7.235284999999976,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664364601,
+      "endTime": 1797664365045.2354,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/cli/tests/cli.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 5 — Basic Components (11)"],
+          "fullName": "Phase 5 — Basic Components (11) renders IconButton with required accessible label, loading, and variants",
+          "status": "passed",
+          "title": "renders IconButton with required accessible label, loading, and variants",
+          "duration": 111.06890699999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Basic Components (11)"],
+          "fullName": "Phase 5 — Basic Components (11) renders Avatar status, initials fallback, and AvatarGroup overflow counter",
+          "status": "passed",
+          "title": "renders Avatar status, initials fallback, and AvatarGroup overflow counter",
+          "duration": 11.679951999999957,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Basic Components (11)"],
+          "fullName": "Phase 5 — Basic Components (11) renders Separator, Skeleton variants, Spinner, Progress, and Typography elements",
+          "status": "passed",
+          "title": "renders Separator, Skeleton variants, Spinner, Progress, and Typography elements",
+          "duration": 32.4296089999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Basic Components (11)"],
+          "fullName": "Phase 5 — Basic Components (11) honors TesseraMotionProvider reducedMotion across Skeleton, Spinner, and Progress",
+          "status": "passed",
+          "title": "honors TesseraMotionProvider reducedMotion across Skeleton, Spinner, and Progress",
+          "duration": 14.743893000000298,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Basic Components (11)"],
+          "fullName": "Phase 5 — Basic Components (11) passes vitest-axe in both light and dark ThemeScope across all 11 Basic components",
+          "status": "passed",
+          "title": "passes vitest-axe in both light and dark ThemeScope across all 11 Basic components",
+          "duration": 108.98289100000011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664367443,
+      "endTime": 1797664367721.983,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/basic.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components renders accessible Button with variants and asChild support",
+          "status": "passed",
+          "title": "renders accessible Button with variants and asChild support",
+          "duration": 181.06525899999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components marks loading Button aria-busy and disabled",
+          "status": "passed",
+          "title": "marks loading Button aria-busy and disabled",
+          "duration": 8.184717000000092,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components supports Button magnetic hover, ripple cleanup, surface effects, and feedback transitions",
+          "status": "passed",
+          "title": "supports Button magnetic hover, ripple cleanup, surface effects, and feedback transitions",
+          "duration": 55.264300000000276,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components disables Button motion when disableMotion or TesseraMotionProvider enabled={false} is set",
+          "status": "passed",
+          "title": "disables Button motion when disableMotion or TesseraMotionProvider enabled={false} is set",
+          "duration": 13.508074999999735,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components renders Card surfaces and Badge semantic tones cleanly",
+          "status": "passed",
+          "title": "renders Card surfaces and Badge semantic tones cleanly",
+          "duration": 38.10264900000038,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components supports Card 3D tilt, spotlight, borderGlow, stagger, and expandable content",
+          "status": "passed",
+          "title": "supports Card 3D tilt, spotlight, borderGlow, stagger, and expandable content",
+          "duration": 20.033872999999858,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components renders full typography scale including Display, Heading, Code, and Numeric tabular-nums",
+          "status": "passed",
+          "title": "renders full typography scale including Display, Heading, Code, and Numeric tabular-nums",
+          "duration": 37.4204679999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components integrates motion into Tabs, MorphingMenu, DropdownMenu, and MobileNav",
+          "status": "passed",
+          "title": "integrates motion into Tabs, MorphingMenu, DropdownMenu, and MobileNav",
+          "duration": 206.02035999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components integrates motion presets into Dialog, Drawer, Popover, and Tooltip overlays",
+          "status": "passed",
+          "title": "integrates motion presets into Dialog, Drawer, Popover, and Tooltip overlays",
+          "duration": 114.3508539999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/components"],
+          "fullName": "@tessera-ui/components renders integrated motion components safely under SSR renderToString",
+          "status": "passed",
+          "title": "renders integrated motion components safely under SSR renderToString",
+          "duration": 21.37573300000031,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664342320,
+      "endTime": 1797664343016.3757,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/components.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 5 — Feedback (10) & Layout (9) Components"],
+          "fullName": "Phase 5 — Feedback (10) & Layout (9) Components enforces AlertDialog explicit confirmation without outside dismissal",
+          "status": "passed",
+          "title": "enforces AlertDialog explicit confirmation without outside dismissal",
+          "duration": 175.1906280000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Feedback (10) & Layout (9) Components"],
+          "fullName": "Phase 5 — Feedback (10) & Layout (9) Components renders Toast queue, NotificationCenter, dismissible Alert, EmptyState, LoadingState, and ErrorState",
+          "status": "passed",
+          "title": "renders Toast queue, NotificationCenter, dismissible Alert, EmptyState, LoadingState, and ErrorState",
+          "duration": 64.69946900000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Feedback (10) & Layout (9) Components"],
+          "fullName": "Phase 5 — Feedback (10) & Layout (9) Components supports Layout Container sizes, responsive Grid vars, ResizablePanelGroup keyboard resize, Collapsible, and Accordion",
+          "status": "passed",
+          "title": "supports Layout Container sizes, responsive Grid vars, ResizablePanelGroup keyboard resize, Collapsible, and Accordion",
+          "duration": 48.85550999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Feedback (10) & Layout (9) Components"],
+          "fullName": "Phase 5 — Feedback (10) & Layout (9) Components passes vitest-axe in dark ThemeScope and renders cleanly under SSR renderToString",
+          "status": "passed",
+          "title": "passes vitest-axe in dark ThemeScope and renders cleanly under SSR renderToString",
+          "duration": 142.31053599999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664360481,
+      "endTime": 1797664360912.3105,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/feedback-layout.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 5 — Form Components (15) & RHF/Zod"],
+          "fullName": "Phase 5 — Form Components (15) & RHF/Zod supports Input clearable, Textarea character count, SearchInput Escape clear, and PasswordInput visibility toggle",
+          "status": "passed",
+          "title": "supports Input clearable, Textarea character count, SearchInput Escape clear, and PasswordInput visibility toggle",
+          "duration": 156.95954299999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Form Components (15) & RHF/Zod"],
+          "fullName": "Phase 5 — Form Components (15) & RHF/Zod supports InputOTP paste distribution and keyboard arrows",
+          "status": "passed",
+          "title": "supports InputOTP paste distribution and keyboard arrows",
+          "duration": 14.756098000000293,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Form Components (15) & RHF/Zod"],
+          "fullName": "Phase 5 — Form Components (15) & RHF/Zod supports Slider keyboard increments and range clamping",
+          "status": "passed",
+          "title": "supports Slider keyboard increments and range clamping",
+          "duration": 14.179234000000179,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Form Components (15) & RHF/Zod"],
+          "fullName": "Phase 5 — Form Components (15) & RHF/Zod supports Calendar selection and DatePicker popover",
+          "status": "passed",
+          "title": "supports Calendar selection and DatePicker popover",
+          "duration": 26.270136999999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Form Components (15) & RHF/Zod"],
+          "fullName": "Phase 5 — Form Components (15) & RHF/Zod validates and submits FileUpload files while enforcing maxSizeBytes",
+          "status": "passed",
+          "title": "validates and submits FileUpload files while enforcing maxSizeBytes",
+          "duration": 17.942631999999776,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Form Components (15) & RHF/Zod"],
+          "fullName": "Phase 5 — Form Components (15) & RHF/Zod validates Zod schema via createZodResolver + RhfFormField and submits valid values",
+          "status": "passed",
+          "title": "validates Zod schema via createZodResolver + RhfFormField and submits valid values",
+          "duration": 65.06318600000031,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Form Components (15) & RHF/Zod"],
+          "fullName": "Phase 5 — Form Components (15) & RHF/Zod passes vitest-axe across all 15 Form components in dark ThemeScope and horizontal FormField",
+          "status": "passed",
+          "title": "passes vitest-axe across all 15 Form components in dark ThemeScope and horizontal FormField",
+          "duration": 277.5056099999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664349731,
+      "endTime": 1797664350304.5056,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/forms.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 5 Component Inventory Completeness"],
+          "fullName": "Phase 5 Component Inventory Completeness tracks all 55 required components across 5 categories with complete verification",
+          "status": "passed",
+          "title": "tracks all 55 required components across 5 categories with complete verification",
+          "duration": 8.649510999999848,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 Component Inventory Completeness"],
+          "fullName": "Phase 5 Component Inventory Completeness exports every runtime symbol listed in COMPONENT_INVENTORY from @tessera-ui/components (or @tessera-ui/components/rhf for optional RHF)",
+          "status": "passed",
+          "title": "exports every runtime symbol listed in COMPONENT_INVENTORY from @tessera-ui/components (or @tessera-ui/components/rhf for optional RHF)",
+          "duration": 2.6734930000000077,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 Advanced Component Inventory Completeness"],
+          "fullName": "Phase 6 Advanced Component Inventory Completeness tracks all 32 advanced & signature component suites across 4 categories",
+          "status": "passed",
+          "title": "tracks all 32 advanced & signature component suites across 4 categories",
+          "duration": 4.134962000000087,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 Advanced Component Inventory Completeness"],
+          "fullName": "Phase 6 Advanced Component Inventory Completeness exports every runtime symbol listed in ADVANCED_COMPONENT_INVENTORY from @tessera-ui/components",
+          "status": "passed",
+          "title": "exports every runtime symbol listed in ADVANCED_COMPONENT_INVENTORY from @tessera-ui/components",
+          "duration": 3.2947220000000925,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664392537,
+      "endTime": 1797664392556.2947,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/inventory.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 5 — Navigation Components (10)"],
+          "fullName": "Phase 5 — Navigation Components (10) renders Breadcrumb hierarchy and Pagination windowed page controls",
+          "status": "passed",
+          "title": "renders Breadcrumb hierarchy and Pagination windowed page controls",
+          "duration": 151.4148140000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Navigation Components (10)"],
+          "fullName": "Phase 5 — Navigation Components (10) supports Sidebar collapse rail toggle and responsive Navbar mobile drawer",
+          "status": "passed",
+          "title": "supports Sidebar collapse rail toggle and responsive Navbar mobile drawer",
+          "duration": 65.75160099999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Navigation Components (10)"],
+          "fullName": "Phase 5 — Navigation Components (10) supports Menubar keyboard switching, CommandPalette search filtering, and ContextMenu Shift+F10",
+          "status": "passed",
+          "title": "supports Menubar keyboard switching, CommandPalette search filtering, and ContextMenu Shift+F10",
+          "duration": 82.64043300000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 5 — Navigation Components (10)"],
+          "fullName": "Phase 5 — Navigation Components (10) supports DropdownMenu checkbox/radio items, NavigationMenu panels, and CommandDialog in dark mode with axe pass",
+          "status": "passed",
+          "title": "supports DropdownMenu checkbox/radio items, NavigationMenu panels, and CommandDialog in dark mode with axe pass",
+          "duration": 101.80772200000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664363324,
+      "endTime": 1797664363725.8076,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/navigation.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 6 — Data Visualization & Metric Components"],
+          "fullName": "Phase 6 — Data Visualization & Metric Components renders LineChart, AreaChart, and BarChart with interactive legend filtering, focus tooltips, and HTML table toggle",
+          "status": "passed",
+          "title": "renders LineChart, AreaChart, and BarChart with interactive legend filtering, focus tooltips, and HTML table toggle",
+          "duration": 394.9023910000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Data Visualization & Metric Components"],
+          "fullName": "Phase 6 — Data Visualization & Metric Components renders PieChart, DonutChart, Sparkline, MetricCard, unified <Chart />, and loading/error/empty states",
+          "status": "passed",
+          "title": "renders PieChart, DonutChart, Sparkline, MetricCard, unified <Chart />, and loading/error/empty states",
+          "duration": 270.9087300000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664339311,
+      "endTime": 1797664339976.9087,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/phase6-charts.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Data Components"],
+          "fullName": "Phase 6 — Advanced Data Components supports DataTable sorting, global/column filters, resizing, column visibility, selection, pagination, and nested sub-rows",
+          "status": "passed",
+          "title": "supports DataTable sorting, global/column filters, resizing, column visibility, selection, pagination, and nested sub-rows",
+          "duration": 654.8107099999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Data Components"],
+          "fullName": "Phase 6 — Advanced Data Components virtualizes 5,000 rows in VirtualizedList and 2,500 rows in DataGrid with 2D keyboard nav & inline edit",
+          "status": "passed",
+          "title": "virtualizes 5,000 rows in VirtualizedList and 2,500 rows in DataGrid with 2D keyboard nav & inline edit",
+          "duration": 127.36540000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Data Components"],
+          "fullName": "Phase 6 — Advanced Data Components supports TreeView keyboard navigation, search auto-expand, tri-state checkboxes, and lazy loading",
+          "status": "passed",
+          "title": "supports TreeView keyboard navigation, search auto-expand, tri-state checkboxes, and lazy loading",
+          "duration": 57.74158899999975,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Data Components"],
+          "fullName": "Phase 6 — Advanced Data Components handles InfiniteScroll observer, manual Load More, error retry, and dark mode + SSR cleanly",
+          "status": "passed",
+          "title": "handles InfiniteScroll observer, manual Load More, error retry, and dark mode + SSR cleanly",
+          "duration": 75.01697799999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664333177,
+      "endTime": 1797664334092.017,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/phase6-data.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Interaction Components"],
+          "fullName": "Phase 6 — Advanced Interaction Components supports SortableList keyboard reordering and DndProvider drag-drop",
+          "status": "passed",
+          "title": "supports SortableList keyboard reordering and DndProvider drag-drop",
+          "duration": 148.1623279999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Interaction Components"],
+          "fullName": "Phase 6 — Advanced Interaction Components supports KanbanBoard lane transfers and inline card creation",
+          "status": "passed",
+          "title": "supports KanbanBoard lane transfers and inline card creation",
+          "duration": 44.99562100000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Interaction Components"],
+          "fullName": "Phase 6 — Advanced Interaction Components supports CommandCenter scopes, Backspace scope pop, and CommandCenterDialog",
+          "status": "passed",
+          "title": "supports CommandCenter scopes, Backspace scope pop, and CommandCenterDialog",
+          "duration": 66.24913699999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Interaction Components"],
+          "fullName": "Phase 6 — Advanced Interaction Components supports Wizard linear validation, Timeline details, and FileManager navigation",
+          "status": "passed",
+          "title": "supports Wizard linear validation, Timeline details, and FileManager navigation",
+          "duration": 191.5559989999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Advanced Interaction Components"],
+          "fullName": "Phase 6 — Advanced Interaction Components supports MultiSelect, AdvancedCombobox (creatable/async), NestedNavigation, SplitView, ComparisonSlider, dark ThemeScope a11y, and SSR",
+          "status": "passed",
+          "title": "supports MultiSelect, AdvancedCombobox (creatable/async), NestedNavigation, SplitView, ComparisonSlider, dark ThemeScope a11y, and SSR",
+          "duration": 300.1995270000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664336371,
+      "endTime": 1797664337122.1995,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/phase6-interactions.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 6 — Signature Visual Components"],
+          "fullName": "Phase 6 — Signature Visual Components renders all signature surfaces, enforces rAF cleanup on ParticleCanvas, and preserves AnimatedText screen-reader labels",
+          "status": "passed",
+          "title": "renders all signature surfaces, enforces rAF cleanup on ParticleCanvas, and preserves AnimatedText screen-reader labels",
+          "duration": 544.5513700000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 6 — Signature Visual Components"],
+          "fullName": "Phase 6 — Signature Visual Components respects reducedMotion=\"always\", dark ThemeScope a11y, and SSR renderToString",
+          "status": "passed",
+          "title": "respects reducedMotion=\"always\", dark ThemeScope a11y, and SSR renderToString",
+          "duration": 78.84126699999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664346771,
+      "endTime": 1797664347394.8413,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/components/tests/phase6-signature.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/core"],
+          "fullName": "@tessera-ui/core provides sensible defaults when unwrapped",
+          "status": "passed",
+          "title": "provides sensible defaults when unwrapped",
+          "duration": 37.00394600000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/core"],
+          "fullName": "@tessera-ui/core inherits and overrides nested ThemeScope config and custom CSS tokens",
+          "status": "passed",
+          "title": "inherits and overrides nested ThemeScope config and custom CSS tokens",
+          "duration": 18.778458999999884,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664385535,
+      "endTime": 1797664385590.7786,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/core/tests/core.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/dependency-resolver"],
+          "fullName": "@tessera-ui/dependency-resolver evaluates semver comparisons and ranges accurately",
+          "status": "passed",
+          "title": "evaluates semver comparisons and ranges accurately",
+          "duration": 2.8029050000000097,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/dependency-resolver"],
+          "fullName": "@tessera-ui/dependency-resolver resolves transitive DAGs, deduplicates shared nodes, and formats dependency trees",
+          "status": "passed",
+          "title": "resolves transitive DAGs, deduplicates shared nodes, and formats dependency trees",
+          "duration": 11.119502000000011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/dependency-resolver"],
+          "fullName": "@tessera-ui/dependency-resolver detects circular dependencies, missing items, and conflicting version constraints",
+          "status": "passed",
+          "title": "detects circular dependencies, missing items, and conflicting version constraints",
+          "duration": 4.8104990000001635,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664390674,
+      "endTime": 1797664390693.8105,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/dependency-resolver/tests/resolver.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/icons"],
+          "fullName": "@tessera-ui/icons hides decorative icons from screen readers by default and exposes labeled icons",
+          "status": "passed",
+          "title": "hides decorative icons from screen readers by default and exposes labeled icons",
+          "duration": 102.61920400000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/icons"],
+          "fullName": "@tessera-ui/icons inherits size and strokeWidth from IconProvider",
+          "status": "passed",
+          "title": "inherits size and strokeWidth from IconProvider",
+          "duration": 6.279395000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664382024,
+      "endTime": 1797664382132.2793,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/icons/tests/icons.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/installer"],
+          "fullName": "@tessera-ui/installer supports dry-run preview without mutating target filesystem",
+          "status": "passed",
+          "title": "supports dry-run preview without mutating target filesystem",
+          "duration": 104.13436300000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/installer"],
+          "fullName": "@tessera-ui/installer installs components, wires CSS, writes lockfile, validates integrity, and updates cleanly",
+          "status": "passed",
+          "title": "installs components, wires CSS, writes lockfile, validates integrity, and updates cleanly",
+          "duration": 179.365454,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/installer"],
+          "fullName": "@tessera-ui/installer transpiles TypeScript components to valid JSX/ESM for JavaScript projects",
+          "status": "passed",
+          "title": "transpiles TypeScript components to valid JSX/ESM for JavaScript projects",
+          "duration": 294.63756999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/installer"],
+          "fullName": "@tessera-ui/installer detects conflicts on abort and rolls back partial writes cleanly on failure",
+          "status": "passed",
+          "title": "detects conflicts on abort and rolls back partial writes cleanly on failure",
+          "duration": 95.18532299999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664343968,
+      "endTime": 1797664344642.1853,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/installer/tests/installer.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/project-detector"],
+          "fullName": "@tessera-ui/project-detector detects React + Vite + TypeScript + Tailwind v4 with src/ alias",
+          "status": "passed",
+          "title": "detects React + Vite + TypeScript + Tailwind v4 with src/ alias",
+          "duration": 5.71549600000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/project-detector"],
+          "fullName": "@tessera-ui/project-detector detects Next.js App Router + JS + Tailwind v3 without src directory",
+          "status": "passed",
+          "title": "detects Next.js App Router + JS + Tailwind v3 without src directory",
+          "duration": 2.474328999999898,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/project-detector"],
+          "fullName": "@tessera-ui/project-detector detects Next.js Pages Router + CSS standalone",
+          "status": "passed",
+          "title": "detects Next.js Pages Router + CSS standalone",
+          "duration": 2.3810799999998835,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664396082,
+      "endTime": 1797664396092.381,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/project-detector/tests/detector.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/registry"],
+          "fullName": "@tessera-ui/registry resolves transitive registryDependencies in topological order",
+          "status": "passed",
+          "title": "resolves transitive registryDependencies in topological order",
+          "duration": 7.079108000000133,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/registry"],
+          "fullName": "@tessera-ui/registry rejects circular dependencies",
+          "status": "passed",
+          "title": "rejects circular dependencies",
+          "duration": 1.60688899999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/registry"],
+          "fullName": "@tessera-ui/registry builds a valid v1 registry index",
+          "status": "passed",
+          "title": "builds a valid v1 registry index",
+          "duration": 1.4165899999998146,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/registry"],
+          "fullName": "@tessera-ui/registry generates, writes, and loads verified static v2 registry catalogs with aliases and themes",
+          "status": "passed",
+          "title": "generates, writes, and loads verified static v2 registry catalogs with aliases and themes",
+          "duration": 237.38026500000024,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664369641,
+      "endTime": 1797664369888.3804,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/registry/tests/registry.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives merges props and className via Slot",
+          "status": "passed",
+          "title": "merges props and className via Slot",
+          "duration": 105.8164139999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives traps Tab focus inside FocusScope and restores trigger focus",
+          "status": "passed",
+          "title": "traps Tab focus inside FocusScope and restores trigger focus",
+          "duration": 28.01864999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives dismisses only the topmost DismissableLayer on Escape",
+          "status": "passed",
+          "title": "dismisses only the topmost DismissableLayer on Escape",
+          "duration": 6.478994999999941,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives unmounts Presence cleanly when present is false without JS motion",
+          "status": "passed",
+          "title": "unmounts Presence cleanly when present is false without JS motion",
+          "duration": 25.26963599999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives renders VisuallyHidden and LiveRegion screen reader semantics",
+          "status": "passed",
+          "title": "renders VisuallyHidden and LiveRegion screen reader semantics",
+          "duration": 28.367894999999862,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives supports RovingFocusGroup arrow, Home, End, and RTL navigation",
+          "status": "passed",
+          "title": "supports RovingFocusGroup arrow, Home, End, and RTL navigation",
+          "duration": 19.969262999999955,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives manages Dialog ARIA linking, Escape close, and focus restoration",
+          "status": "passed",
+          "title": "manages Dialog ARIA linking, Escape close, and focus restoration",
+          "duration": 40.396085000000085,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives supports Popover and Tooltip triggers, Escape dismissal, and aria-describedby",
+          "status": "passed",
+          "title": "supports Popover and Tooltip triggers, Escape dismissal, and aria-describedby",
+          "duration": 60.61171999999988,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives supports Tabs in automatic and manual activation modes",
+          "status": "passed",
+          "title": "supports Tabs in automatic and manual activation modes",
+          "duration": 12.50329099999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives supports Accordion single/multiple toggling and ArrowUp/Down header navigation",
+          "status": "passed",
+          "title": "supports Accordion single/multiple toggling and ArrowUp/Down header navigation",
+          "duration": 23.36363100000017,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives supports Checkbox (indeterminate), RadioGroup (arrows), and Switch with form submission",
+          "status": "passed",
+          "title": "supports Checkbox (indeterminate), RadioGroup (arrows), and Switch with form submission",
+          "duration": 41.69885300000033,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives supports Menu & Dropdown keyboard navigation, checkbox/radio items, and submenus",
+          "status": "passed",
+          "title": "supports Menu & Dropdown keyboard navigation, checkbox/radio items, and submenus",
+          "duration": 55.10028000000011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives supports Select listbox keyboard selection, typeahead, and form integration",
+          "status": "passed",
+          "title": "supports Select listbox keyboard selection, typeahead, and form integration",
+          "duration": 89.58272299999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives supports Combobox filtering, aria-activedescendant, Enter selection, and Clear",
+          "status": "passed",
+          "title": "supports Combobox filtering, aria-activedescendant, Enter selection, and Clear",
+          "duration": 28.81130200000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/primitives"],
+          "fullName": "@tessera-ui/primitives throws descriptive errors if compound sub-parts render outside root and renders cleanly during SSR",
+          "status": "passed",
+          "title": "throws descriptive errors if compound sub-parts render outside root and renders cleanly during SSR",
+          "duration": 20.2331879999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664352039,
+      "endTime": 1797664352626.2332,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/primitives/tests/primitives.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/themes"],
+          "fullName": "@tessera-ui/themes supports all 8 canonical presets plus all 14 Studio presets with WCAG AA contrast",
+          "status": "passed",
+          "title": "supports all 8 canonical presets plus all 14 Studio presets with WCAG AA contrast",
+          "duration": 19.862739000000147,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/themes"],
+          "fullName": "@tessera-ui/themes supports ThemeRegistry CRUD and cycle-safe inheritsFrom resolution",
+          "status": "passed",
+          "title": "supports ThemeRegistry CRUD and cycle-safe inheritsFrom resolution",
+          "duration": 13.117550999999821,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/themes"],
+          "fullName": "@tessera-ui/themes generates WCAG AA and AAA cohesive themes from seed colors",
+          "status": "passed",
+          "title": "generates WCAG AA and AAA cohesive themes from seed colors",
+          "duration": 4.254918999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/themes"],
+          "fullName": "@tessera-ui/themes extends, exports JSON/CSS/TS, validates, and migrates v1->v2 payloads safely",
+          "status": "passed",
+          "title": "extends, exports JSON/CSS/TS, validates, and migrates v1->v2 payloads safely",
+          "duration": 10.429337999999916,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/themes"],
+          "fullName": "@tessera-ui/themes persists custom themes with storage adapters and supports undo/redo history",
+          "status": "passed",
+          "title": "persists custom themes with storage adapters and supports undo/redo history",
+          "duration": 2.871313999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/themes"],
+          "fullName": "@tessera-ui/themes applies theme, color scheme, and CSS custom properties to documentElement",
+          "status": "passed",
+          "title": "applies theme, color scheme, and CSS custom properties to documentElement",
+          "duration": 40.832631999999876,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/themes"],
+          "fullName": "@tessera-ui/themes generates a compact SSR anti-FOUC inline script",
+          "status": "passed",
+          "title": "generates a compact SSR anti-FOUC inline script",
+          "duration": 0.6239109999999073,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664383826,
+      "endTime": 1797664383918.624,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/themes/tests/themes.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/utils"],
+          "fullName": "@tessera-ui/utils merges class names cleanly with cx",
+          "status": "passed",
+          "title": "merges class names cleanly with cx",
+          "duration": 2.4467659999997977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/utils"],
+          "fullName": "@tessera-ui/utils resolves variants, compoundVariants, and defaults via tv",
+          "status": "passed",
+          "title": "resolves variants, compoundVariants, and defaults via tv",
+          "duration": 0.8578919999999925,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/utils"],
+          "fullName": "@tessera-ui/utils composes callback and object refs and preserves React 19 cleanups",
+          "status": "passed",
+          "title": "composes callback and object refs and preserves React 19 cleanups",
+          "duration": 2.4179599999999937,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/utils"],
+          "fullName": "@tessera-ui/utils chains event handlers and merges styles/classes in mergeProps",
+          "status": "passed",
+          "title": "chains event handlers and merges styles/classes in mergeProps",
+          "duration": 1.0262480000001233,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/utils"],
+          "fullName": "@tessera-ui/utils clamps values and throws descriptive invariants",
+          "status": "passed",
+          "title": "clamps values and throws descriptive invariants",
+          "duration": 1.4919870000001083,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/utils"],
+          "fullName": "@tessera-ui/utils handles keyboard orientation navigation, RTL flipping, typeahead, and wrapping",
+          "status": "passed",
+          "title": "handles keyboard orientation navigation, RTL flipping, typeahead, and wrapping",
+          "duration": 0.6860499999997955,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/utils"],
+          "fullName": "@tessera-ui/utils discovers focusable elements and resolves mobile-first responsive values",
+          "status": "passed",
+          "title": "discovers focusable elements and resolves mobile-first responsive values",
+          "duration": 25.376655000000028,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664387257,
+      "endTime": 1797664387291.3767,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/utils/tests/utils.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Phase 10 Documentation AST & Registry Coverage Verification"],
+          "fullName": "Phase 10 Documentation AST & Registry Coverage Verification indexes all 113 real registry entries matching registry/index.json without fabrication",
+          "status": "passed",
+          "title": "indexes all 113 real registry entries matching registry/index.json without fabrication",
+          "duration": 7.116310999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 10 Documentation AST & Registry Coverage Verification"],
+          "fullName": "Phase 10 Documentation AST & Registry Coverage Verification indexes all 15 workspace packages with AST-extracted symbols and props",
+          "status": "passed",
+          "title": "indexes all 15 workspace packages with AST-extracted symbols and props",
+          "duration": 1.1743330000001606,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Phase 10 Documentation AST & Registry Coverage Verification"],
+          "fullName": "Phase 10 Documentation AST & Registry Coverage Verification safely parses and renders allowlisted Tessera JSX while blocking unsafe constructs",
+          "status": "passed",
+          "title": "safely parses and renders allowlisted Tessera JSX while blocking unsafe constructs",
+          "duration": 139.25934899999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664378518,
+      "endTime": 1797664378665.2593,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/packaging/docs-coverage.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR"
+          ],
+          "fullName": "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR validates all 15 package manifests, SemVer internal deps, and compiled export targets",
+          "status": "passed",
+          "title": "validates all 15 package manifests, SemVer internal deps, and compiled export targets",
+          "duration": 12.866322999999966,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR"
+          ],
+          "fullName": "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR passes release verification script checks (versions, bundle budgets, tarballs)",
+          "status": "passed",
+          "title": "passes release verification script checks (versions, bundle budgets, tarballs)",
+          "duration": 19680.55413,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR"
+          ],
+          "fullName": "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR preserves \"use client\" on interactive entry points while keeping RSC-safe display entries clean",
+          "status": "passed",
+          "title": "preserves \"use client\" on interactive entry points while keeping RSC-safe display entries clean",
+          "duration": 1.4138309999980265,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR"
+          ],
+          "fullName": "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR tree-shakes modular component imports cleanly without pulling unrelated modules or optional peers",
+          "status": "passed",
+          "title": "tree-shakes modular component imports cleanly without pulling unrelated modules or optional peers",
+          "duration": 54.29198600000018,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR"
+          ],
+          "fullName": "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR surfaces clear optional dependency errors and works smoothly without motion/gsap/react-hook-form",
+          "status": "passed",
+          "title": "surfaces clear optional dependency errors and works smoothly without motion/gsap/react-hook-form",
+          "duration": 0.8060109999969427,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": [
+            "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR"
+          ],
+          "fullName": "Phase 9: NPM package ecosystem, exports, tree-shaking, optional peers & SSR renders RSC-safe and interactive built components cleanly in pure Node SSR (window === undefined)",
+          "status": "passed",
+          "title": "renders RSC-safe and interactive built components cleanly in pure Node SSR (window === undefined)",
+          "duration": 366.44407599999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664266266,
+      "endTime": 1797664286382.444,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/tests/packaging/package-ecosystem.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/tokens"],
+          "fullName": "@tessera-ui/tokens passes WCAG AA contrast checks on all light and dark semantic pairings",
+          "status": "passed",
+          "title": "passes WCAG AA contrast checks on all light and dark semantic pairings",
+          "duration": 3.8778450000002067,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/tokens"],
+          "fullName": "@tessera-ui/tokens computes accurate OKLCH contrast ratios and dynamic accent ramps",
+          "status": "passed",
+          "title": "computes accurate OKLCH contrast ratios and dynamic accent ramps",
+          "duration": 0.9067929999998796,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/tokens"],
+          "fullName": "@tessera-ui/tokens supports HEX, RGB, HSL, and OKLCH conversions, harmonies, tonal scales, and contrast repair",
+          "status": "passed",
+          "title": "supports HEX, RGB, HSL, and OKLCH conversions, harmonies, tonal scales, and contrast repair",
+          "duration": 4.30257000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/tokens"],
+          "fullName": "@tessera-ui/tokens exposes all 17 foundation categories and generates CSS/Tailwind/DTCG",
+          "status": "passed",
+          "title": "exposes all 17 foundation categories and generates CSS/Tailwind/DTCG",
+          "duration": 3.186574999999948,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664397733,
+      "endTime": 1797664397745.1865,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/tokens/tests/tokens.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion provides all 6 signature presets with configurable overrides and transitions",
+          "status": "passed",
+          "title": "provides all 6 signature presets with configurable overrides and transitions",
+          "duration": 4.236855000000105,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion renders MotionSlot in CSS-only tier without external animation JS",
+          "status": "passed",
+          "title": "renders MotionSlot in CSS-only tier without external animation JS",
+          "duration": 39.6124420000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion suppresses motion attributes when reducedMotion=\"always\" or global enabled={false}",
+          "status": "passed",
+          "title": "suppresses motion attributes when reducedMotion=\"always\" or global enabled={false}",
+          "duration": 16.743164999999863,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion responds dynamically to OS prefers-reduced-motion changes when policy is user",
+          "status": "passed",
+          "title": "responds dynamically to OS prefers-reduced-motion changes when policy is user",
+          "duration": 11.367164999999659,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion supports framerAdapter via LazyMotion and bypasses it when motion is disabled",
+          "status": "passed",
+          "title": "supports framerAdapter via LazyMotion and bypasses it when motion is disabled",
+          "duration": 19.25722399999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion cancels pending rAF callbacks on unmount and prevents post-unmount execution",
+          "status": "passed",
+          "title": "cancels pending rAF callbacks on unmount and prevents post-unmount execution",
+          "duration": 5.793331999999737,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion cleans up CursorFollower, Parallax, and ParticleBurst listeners/frames under repeated interactions",
+          "status": "passed",
+          "title": "cleans up CursorFollower, Parallax, and ParticleBurst listeners/frames under repeated interactions",
+          "duration": 31.005223000000115,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion handles missing IntersectionObserver and missing Canvas 2D context gracefully",
+          "status": "passed",
+          "title": "handles missing IntersectionObserver and missing Canvas 2D context gracefully",
+          "duration": 15.378345000000081,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion renders SectionTransition, StaggerGroup, TextReveal, AnimatedGradient, AnimatedBorder, and SvgPathDraw",
+          "status": "passed",
+          "title": "renders SectionTransition, StaggerGroup, TextReveal, AnimatedGradient, AnimatedBorder, and SvgPathDraw",
+          "duration": 17.956725000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion lazy-loads GSAP for MorphingShape and reverts GSAP context on unmount",
+          "status": "passed",
+          "title": "lazy-loads GSAP for MorphingShape and reverts GSAP context on unmount",
+          "duration": 33.52090999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/motion"],
+          "fullName": "@tessera-ui/motion renders cleanly in SSR via renderToString without browser globals",
+          "status": "passed",
+          "title": "renders cleanly in SSR via renderToString without browser globals",
+          "duration": 12.580912999999782,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664371991,
+      "endTime": 1797664372198.5808,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/motion/tests/motion.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/hooks"],
+          "fullName": "@tessera-ui/hooks supports uncontrolled and controlled modes in useControllableState",
+          "status": "passed",
+          "title": "supports uncontrolled and controlled modes in useControllableState",
+          "duration": 26.14689599999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/hooks"],
+          "fullName": "@tessera-ui/hooks tracks previous values and deterministic ids",
+          "status": "passed",
+          "title": "tracks previous values and deterministic ids",
+          "duration": 10.330960000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/hooks"],
+          "fullName": "@tessera-ui/hooks evaluates useReducedMotion, useBreakpoint, and useResponsiveValue safely",
+          "status": "passed",
+          "title": "evaluates useReducedMotion, useBreakpoint, and useResponsiveValue safely",
+          "duration": 19.32962899999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/hooks"],
+          "fullName": "@tessera-ui/hooks manages reference-counted useScrollLock for nested modals",
+          "status": "passed",
+          "title": "manages reference-counted useScrollLock for nested modals",
+          "duration": 54.80952199999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/hooks"],
+          "fullName": "@tessera-ui/hooks fires useOutsideClick only for outside events and buffers typeahead",
+          "status": "passed",
+          "title": "fires useOutsideClick only for outside events and buffers typeahead",
+          "duration": 6.216658000000052,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664380286,
+      "endTime": 1797664380403.2166,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/hooks/tests/hooks.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["@tessera-ui/registry-schema"],
+          "fullName": "@tessera-ui/registry-schema validates v2 component manifests and verifies SHA-256 file checksums",
+          "status": "passed",
+          "title": "validates v2 component manifests and verifies SHA-256 file checksums",
+          "duration": 10.583634999999958,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/registry-schema"],
+          "fullName": "@tessera-ui/registry-schema blocks path traversal, unsafe package names, untrusted remote URLs, and unsafe source patterns",
+          "status": "passed",
+          "title": "blocks path traversal, unsafe package names, untrusted remote URLs, and unsafe source patterns",
+          "duration": 3.2226080000000366,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["@tessera-ui/registry-schema"],
+          "fullName": "@tessera-ui/registry-schema migrates v1 registry items and v1 tessera.json configs to v2 cleanly",
+          "status": "passed",
+          "title": "migrates v1 registry items and v1 tessera.json configs to v2 cleanly",
+          "duration": 3.909968999999819,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1797664394327,
+      "endTime": 1797664394344.91,
+      "status": "passed",
+      "message": "",
+      "name": "/app/applet/packages/registry-schema/tests/schema.test.ts"
+    }
+  ]
+}

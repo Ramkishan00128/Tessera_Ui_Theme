@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "form-context",
+  "name": "FormContext",
+  "description": "Shared accessible FormField context and aria-describedby resolver.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "a11y"
+  ],
+  "exports": [
+    "FormFieldContext",
+    "getFormFieldDescribedBy",
+    "useFormFieldContext"
+  ],
+  "files": [
+    {
+      "path": "components/form-context/form-context.ts",
+      "target": "components/ui/form-context.ts",
+      "type": "component",
+      "content": "'use client';\n\nimport { createContext, useContext } from 'react';\n\nexport interface FormFieldContextValue {\n  id: string;\n  labelId: string;\n  descriptionId: string;\n  errorId: string;\n  invalid: boolean;\n  required: boolean;\n  disabled: boolean;\n  hasDescription: boolean;\n  hasError: boolean;\n}\n\nexport const FormFieldContext = createContext<FormFieldContextValue | null>(null);\n\nexport function useFormFieldContext(): FormFieldContextValue | null {\n  return useContext(FormFieldContext);\n}\n\nexport function getFormFieldDescribedBy(\n  field: FormFieldContextValue | null,\n  explicitDescribedBy?: string,\n): string | undefined {\n  const parts: string[] = [];\n  if (explicitDescribedBy) parts.push(explicitDescribedBy);\n  if (field?.hasDescription) parts.push(field.descriptionId);\n  if (field?.hasError) parts.push(field.errorId);\n  return parts.length > 0 ? parts.join(' ') : undefined;\n}\n",
+      "sha256": "1a3c0b9aaa14f6bd3b928c0b04f1518e2e5a0f1d59809529c7bba0622a1de313",
+      "size": 891,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add form-context",
+    "Import from '@/components/ui/form-context'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "22a3a90b1108adb8b9ff089c76bbacd56ecb7d41de3dfbb0cc4c0a8558b58380"
+}

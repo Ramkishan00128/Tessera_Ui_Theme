@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "avatar",
+  "name": "Avatar",
+  "description": "User identity emblem with image fallback initials, status dot, and stacked AvatarGroup.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "identity",
+    "user",
+    "image"
+  ],
+  "exports": [
+    "Avatar",
+    "AvatarImage",
+    "AvatarFallback",
+    "AvatarGroup"
+  ],
+  "files": [
+    {
+      "path": "components/avatar/avatar.tsx",
+      "target": "components/ui/avatar.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  Children,\n  createContext,\n  useCallback,\n  useContext,\n  useState,\n  type HTMLAttributes,\n  type ImgHTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';\nexport type AvatarShape = 'circle' | 'rounded' | 'square';\nexport type AvatarStatus = 'online' | 'offline' | 'busy' | 'away';\n\ntype ImageLoadState = 'idle' | 'loading' | 'loaded' | 'error';\n\ninterface AvatarContextValue {\n  status: ImageLoadState;\n  setStatus: (next: ImageLoadState) => void;\n}\n\nconst AvatarContext = createContext<AvatarContextValue | null>(null);\n\nexport interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {\n  size?: AvatarSize;\n  shape?: AvatarShape;\n  src?: string;\n  alt?: string;\n  name?: string;\n  fallback?: ReactNode;\n  status?: AvatarStatus;\n  bordered?: boolean;\n  ref?: Ref<HTMLSpanElement>;\n  children?: ReactNode;\n}\n\nfunction getInitials(name?: string): string {\n  if (!name) return '?';\n  const parts = name.trim().split(/\\s+/).filter(Boolean);\n  if (parts.length === 0) return '?';\n  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();\n  return `${parts[0]![0] ?? ''}${parts[parts.length - 1]![0] ?? ''}`.toUpperCase();\n}\n\nexport function Avatar({\n  size = 'md',\n  shape = 'circle',\n  src,\n  alt,\n  name,\n  fallback,\n  status,\n  bordered = false,\n  className,\n  children,\n  ref,\n  ...rest\n}: AvatarProps) {\n  const [imgState, setImgState] = useState<{ src?: string; status: ImageLoadState }>({\n    src,\n    status: src ? 'loading' : 'idle',\n  });\n\n  const currentStatus: ImageLoadState =\n    imgState.src === src ? imgState.status : src ? 'loading' : 'idle';\n\n  const setStatus = useCallback(\n    (next: ImageLoadState) => {\n      setImgState({ src, status: next });\n    },\n    [src],\n  );\n\n  const resolvedFallback = fallback ?? getInitials(name ?? alt);\n\n  return (\n    <AvatarContext.Provider value={{ status: currentStatus, setStatus }}>\n      <span\n        ref={ref}\n        className={cx(\n          'ts-avatar',\n          `ts-avatar--${size}`,\n          `ts-avatar--${shape}`,\n          bordered && 'ts-avatar--bordered',\n          className,\n        )}\n        {...rest}\n      >\n        {children ? (\n          children\n        ) : (\n          <>\n            {src && currentStatus !== 'error' && (\n              <AvatarImage src={src} alt={alt ?? name ?? 'User avatar'} />\n            )}\n            {(!src || currentStatus !== 'loaded') && (\n              <AvatarFallback>{resolvedFallback}</AvatarFallback>\n            )}\n          </>\n        )}\n        {status && (\n          <span\n            role=\"img\"\n            className={cx('ts-avatar-status', `ts-avatar-status--${status}`)}\n            aria-label={`Status: ${status}`}\n          />\n        )}\n      </span>\n    </AvatarContext.Provider>\n  );\n}\n\nexport interface AvatarImageProps extends ImgHTMLAttributes<HTMLImageElement> {\n  ref?: Ref<HTMLImageElement>;\n}\n\nexport function AvatarImage({\n  src,\n  alt = '',\n  className,\n  onLoad,\n  onError,\n  ref,\n  ...rest\n}: AvatarImageProps) {\n  const ctx = useContext(AvatarContext);\n  const setStatus = ctx?.setStatus;\n\n  if (!src || ctx?.status === 'error') {\n    return null;\n  }\n\n  return (\n    <img\n      ref={ref}\n      src={src}\n      alt={alt}\n      referrerPolicy=\"no-referrer\"\n      className={cx('ts-avatar-image', className)}\n      onLoad={(e) => {\n        setStatus?.('loaded');\n        onLoad?.(e);\n      }}\n      onError={(e) => {\n        setStatus?.('error');\n        onError?.(e);\n      }}\n      {...rest}\n    />\n  );\n}\n\nexport interface AvatarFallbackProps extends HTMLAttributes<HTMLSpanElement> {\n  ref?: Ref<HTMLSpanElement>;\n  children?: ReactNode;\n}\n\nexport function AvatarFallback({ className, children, ref, ...rest }: AvatarFallbackProps) {\n  const ctx = useContext(AvatarContext);\n  if (ctx && ctx.status === 'loaded') {\n    return null;\n  }\n\n  return (\n    <span ref={ref} className={cx('ts-avatar-fallback', className)} {...rest}>\n      {children}\n    </span>\n  );\n}\n\nexport interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {\n  max?: number;\n  size?: AvatarSize;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function AvatarGroup({\n  max,\n  size = 'md',\n  className,\n  children,\n  ref,\n  ...rest\n}: AvatarGroupProps) {\n  const items = Children.toArray(children);\n  const visible = typeof max === 'number' && max > 0 ? items.slice(0, max) : items;\n  const overflow = typeof max === 'number' && items.length > max ? items.length - max : 0;\n\n  return (\n    <div ref={ref} className={cx('ts-avatar-group', className)} role=\"group\" {...rest}>\n      {visible}\n      {overflow > 0 && (\n        <span\n          className={cx(\n            'ts-avatar ts-avatar--circle ts-avatar--bordered ts-avatar-overflow',\n            `ts-avatar--${size}`,\n          )}\n          aria-label={`${overflow} more members`}\n        >\n          <span className=\"ts-avatar-fallback\">+{overflow}</span>\n        </span>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "eedd1ea93e418c8d4cfbc527d16ecdfefc821e4a29c03b0021b6dd24f017b9e2",
+      "size": 5036,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add avatar",
+    "Import from '@/components/ui/avatar'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "1d14a834c2f76cfb3d4f9290948c145cbf046431985b1d99e15589e1f72b53b7"
+}

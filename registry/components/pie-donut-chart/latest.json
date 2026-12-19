@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "pie-donut-chart",
+  "name": "PieChart",
+  "description": "Accessible radial pie and donut charts with center KPI summary.",
+  "category": "data-visualization",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "chart",
+    "pie",
+    "donut"
+  ],
+  "exports": [
+    "PieChart",
+    "DonutChart"
+  ],
+  "files": [
+    {
+      "path": "components/pie-donut-chart/pie-chart.tsx",
+      "target": "components/ui/pie-chart.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useState, type ReactNode } from 'react';\nimport {\n  AccessibleChartTable,\n  ChartContainer,\n  DataTooltip,\n  InteractiveLegend,\n  resolveSeriesColor,\n} from './ChartPrimitive.tsx';\n\nexport interface PieChartSlice {\n  id: string;\n  label: string;\n  value: number;\n  color?: string;\n}\n\nexport interface PieChartProps {\n  title?: ReactNode;\n  description?: ReactNode;\n  data: readonly PieChartSlice[];\n  size?: number;\n  innerRadiusRatio?: number;\n  centerLabel?: ReactNode;\n  centerValue?: ReactNode;\n  showLegend?: boolean;\n  showTableToggle?: boolean;\n  loading?: boolean;\n  error?: string;\n  onRetry?: () => void;\n  formatValue?: (val: number) => string;\n  className?: string;\n}\n\nfunction describeArcSlice(\n  cx: number,\n  cy: number,\n  outerR: number,\n  innerR: number,\n  startAngle: number,\n  endAngle: number,\n): string {\n  const rad = (deg: number) => ((deg - 90) * Math.PI) / 180;\n  const x1 = cx + outerR * Math.cos(rad(startAngle));\n  const y1 = cy + outerR * Math.sin(rad(startAngle));\n  const x2 = cx + outerR * Math.cos(rad(endAngle));\n  const y2 = cy + outerR * Math.sin(rad(endAngle));\n  const largeArc = endAngle - startAngle > 180 ? 1 : 0;\n\n  if (innerR <= 0) {\n    return `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${outerR} ${outerR} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;\n  }\n\n  const ix1 = cx + innerR * Math.cos(rad(endAngle));\n  const iy1 = cy + innerR * Math.sin(rad(endAngle));\n  const ix2 = cx + innerR * Math.cos(rad(startAngle));\n  const iy2 = cy + innerR * Math.sin(rad(startAngle));\n\n  return [\n    `M ${x1.toFixed(2)} ${y1.toFixed(2)}`,\n    `A ${outerR} ${outerR} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`,\n    `L ${ix1.toFixed(2)} ${iy1.toFixed(2)}`,\n    `A ${innerR} ${innerR} 0 ${largeArc} 0 ${ix2.toFixed(2)} ${iy2.toFixed(2)}`,\n    'Z',\n  ].join(' ');\n}\n\nexport function PieChart({\n  title,\n  description,\n  data,\n  size = 220,\n  innerRadiusRatio = 0,\n  centerLabel,\n  centerValue,\n  showLegend = true,\n  showTableToggle = true,\n  loading = false,\n  error,\n  onRetry,\n  formatValue = (v) => v.toLocaleString(),\n  className,\n}: PieChartProps) {\n  const [hiddenKeys, setHiddenKeys] = useState<string[]>([]);\n  const [activeId, setActiveId] = useState<string | null>(null);\n\n  const visibleSlices = data.filter((s) => !hiddenKeys.includes(s.id) && s.value > 0);\n  const total = visibleSlices.reduce((acc, s) => acc + s.value, 0);\n\n  const toggleKey = (key: string) =>\n    setHiddenKeys((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));\n\n  const activeSlice = data.find((s) => s.id === activeId);\n\n  const computedAngles = visibleSlices.reduce<\n    Array<{\n      slice: PieChartSlice;\n      origIdx: number;\n      startAngle: number;\n      endAngle: number;\n    }>\n  >((acc, slice) => {\n    const prevEnd = acc.length > 0 ? acc[acc.length - 1]!.endAngle : 0;\n    const sweep = total > 0 ? (slice.value / total) * 359.95 : 0;\n    const origIdx = data.findIndex((d) => d.id === slice.id);\n    acc.push({\n      slice,\n      origIdx,\n      startAngle: prevEnd,\n      endAngle: prevEnd + sweep,\n    });\n    return acc;\n  }, []);\n\n  return (\n    <ChartContainer\n      title={title}\n      description={description}\n      loading={loading}\n      error={error}\n      onRetry={onRetry}\n      empty={data.length === 0}\n      showTableToggle={showTableToggle}\n      className={className}\n      accessibleTable={\n        <AccessibleChartTable\n          caption={typeof title === 'string' ? title : 'Pie chart data'}\n          categoryLabel=\"Segment\"\n          categoryKey=\"label\"\n          data={data.map((d) => ({ label: d.label, value: d.value }))}\n          series={[{ key: 'value', label: 'Value' }]}\n          formatValue={formatValue}\n        />\n      }\n      legend={\n        showLegend ? (\n          <InteractiveLegend\n            items={data.map((s, idx) => ({\n              key: s.id,\n              label: s.label,\n              value: formatValue(s.value),\n              color: resolveSeriesColor(idx, s.color),\n            }))}\n            hiddenKeys={hiddenKeys}\n            onToggleKey={toggleKey}\n          />\n        ) : undefined\n      }\n      tooltip={\n        activeSlice ? (\n          <DataTooltip\n            title={activeSlice.label}\n            items={[\n              {\n                key: activeSlice.id,\n                label: 'Share',\n                value: `${formatValue(activeSlice.value)} (${total > 0 ? ((activeSlice.value / total) * 100).toFixed(1) : 0}%)`,\n                color: resolveSeriesColor(\n                  data.findIndex((d) => d.id === activeSlice.id),\n                  activeSlice.color,\n                ),\n              },\n            ]}\n          />\n        ) : undefined\n      }\n    >\n      {() => {\n        const half = size / 2;\n        const outerR = Math.max(40, half - 12);\n        const innerR = outerR * Math.max(0, Math.min(0.82, innerRadiusRatio));\n\n        return (\n          <div className=\"ts-pie-stage\">\n            <svg\n              role=\"group\"\n              aria-label={typeof title === 'string' ? title : 'Pie chart'}\n              width={size}\n              height={size}\n              viewBox={`0 0 ${size} ${size}`}\n              className=\"ts-pie-svg\"\n            >\n              {computedAngles.map(({ slice, origIdx, startAngle, endAngle }) => {\n                const color = resolveSeriesColor(origIdx, slice.color);\n                const d = describeArcSlice(half, half, outerR, innerR, startAngle, endAngle);\n                const pct = total > 0 ? ((slice.value / total) * 100).toFixed(1) : '0';\n                return (\n                  <path\n                    key={slice.id}\n                    d={d}\n                    fill={color}\n                    tabIndex={0}\n                    role=\"button\"\n                    aria-label={`${slice.label}: ${formatValue(slice.value)} (${pct}%)`}\n                    className={cxSlice(activeId === slice.id)}\n                    onFocus={() => setActiveId(slice.id)}\n                    onBlur={() => setActiveId(null)}\n                    onMouseEnter={() => setActiveId(slice.id)}\n                    onMouseLeave={() => setActiveId(null)}\n                  />\n                );\n              })}\n            </svg>\n\n            {innerR > 0 && (centerValue !== undefined || centerLabel !== undefined) && (\n              <div className=\"ts-donut-center\">\n                {centerValue !== undefined && (\n                  <div className=\"ts-donut-center-value ts-numeric\">{centerValue}</div>\n                )}\n                {centerLabel !== undefined && (\n                  <div className=\"ts-donut-center-label\">{centerLabel}</div>\n                )}\n              </div>\n            )}\n          </div>\n        );\n      }}\n    </ChartContainer>\n  );\n}\n\nfunction cxSlice(active: boolean): string {\n  return active ? 'ts-chart-slice ts-chart-slice--active' : 'ts-chart-slice';\n}\n\nexport type DonutChartProps = Omit<PieChartProps, 'innerRadiusRatio'> & {\n  innerRadiusRatio?: number;\n};\n\nexport function DonutChart({ innerRadiusRatio = 0.62, ...rest }: DonutChartProps) {\n  return <PieChart innerRadiusRatio={innerRadiusRatio} {...rest} />;\n}\n",
+      "sha256": "b7524ac69f9da10a9b37b546d05eb9c82254d62a20923e5836b59d8e1a6d9b86",
+      "size": 7182,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "chart-primitive",
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add pie-donut-chart",
+    "Import from '@/components/ui/pie-chart'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "17e982e72e03bcb7ac94fe1f6f3ea305e484d8ec477eaa82afb3419627fee35c"
+}

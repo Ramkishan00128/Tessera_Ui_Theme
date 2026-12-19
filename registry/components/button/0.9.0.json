@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "button",
+  "name": "Button",
+  "description": "Tactile action trigger with variants, magnetic hover, ripple, shimmer, border trace, loading, and feedback states.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "0.9.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "action",
+    "trigger",
+    "interactive",
+    "motion"
+  ],
+  "exports": [
+    "Button",
+    "ButtonProps",
+    "ButtonFeedbackState"
+  ],
+  "files": [
+    {
+      "path": "components/button/button.tsx",
+      "target": "components/ui/button.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useEffect,\n  useRef,\n  useState,\n  type ButtonHTMLAttributes,\n  type CSSProperties,\n  type MouseEvent,\n  type PointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { AlertCircleIcon, CheckIcon } from '@tessera-ui/icons';\nimport {\n  toMotionCssVars,\n  useMotionConfig,\n  useSafeAnimationFrame,\n  type MotionOverrideConfig,\n  type MotionPresetName,\n} from '@tessera-ui/motion';\nimport { Slot } from '@tessera-ui/primitives';\nimport { composeRefs, cx, isBrowser, tv } from '@tessera-ui/utils';\n\nconst buttonVariants = tv({\n  base: 'ts-button',\n  variants: {\n    variant: {\n      solid: 'ts-button--solid',\n      secondary: 'ts-button--secondary',\n      outline: 'ts-button--outline',\n      ghost: 'ts-button--ghost',\n      danger: 'ts-button--danger',\n    },\n    size: {\n      sm: 'ts-button--sm',\n      md: 'ts-button--md',\n      lg: 'ts-button--lg',\n    },\n    effect: {\n      none: '',\n      gradient: 'ts-button--gradient',\n      borderTrace: 'ts-button--border-trace',\n      shimmer: 'ts-button--shimmer',\n    },\n  },\n  defaultVariants: {\n    variant: 'solid',\n    size: 'md',\n    effect: 'none',\n  },\n});\n\nexport type ButtonFeedbackState = 'idle' | 'loading' | 'success' | 'error';\n\nexport interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: 'solid' | 'secondary' | 'outline' | 'ghost' | 'danger';\n  size?: 'sm' | 'md' | 'lg';\n  asChild?: boolean;\n  loading?: boolean;\n  feedback?: ButtonFeedbackState;\n  magnetic?: boolean | { strength?: number };\n  ripple?: boolean;\n  effect?: 'none' | 'gradient' | 'borderTrace' | 'shimmer';\n  leadingIcon?: ReactNode;\n  trailingIcon?: ReactNode;\n  motionPreset?: MotionPresetName;\n  motionConfig?: MotionOverrideConfig;\n  disableMotion?: boolean;\n  ref?: Ref<HTMLButtonElement>;\n  children?: ReactNode;\n}\n\ninterface RippleInstance {\n  id: number;\n  x: number;\n  y: number;\n  size: number;\n}\n\nexport function Button({\n  variant = 'solid',\n  size = 'md',\n  asChild = false,\n  loading = false,\n  feedback,\n  magnetic = false,\n  ripple = false,\n  effect = 'none',\n  leadingIcon,\n  trailingIcon,\n  motionPreset = 'tactilePress',\n  motionConfig,\n  disableMotion = false,\n  disabled,\n  type = 'button',\n  className,\n  style,\n  onClick,\n  onPointerMove,\n  onPointerLeave,\n  children,\n  ref,\n  ...rest\n}: ButtonProps) {\n  const ctx = useMotionConfig();\n  const resolved = ctx.resolvePreset(motionPreset, {\n    ...motionConfig,\n    disabled: disableMotion || motionConfig?.disabled,\n  });\n\n  const resolvedFeedback: ButtonFeedbackState = feedback ?? (loading ? 'loading' : 'idle');\n  const isBusy = resolvedFeedback === 'loading';\n  const isDisabled = Boolean(disabled || isBusy);\n  const motionSuppressed = resolved.disabled || resolved.reducedMotion;\n\n  const buttonRef = useRef<HTMLButtonElement | null>(null);\n  const rectRef = useRef<DOMRect | null>(null);\n  const rippleIdRef = useRef(0);\n  const rippleTimersRef = useRef<Set<number>>(new Set());\n  const { schedule, cancel } = useSafeAnimationFrame();\n  const [ripples, setRipples] = useState<RippleInstance[]>([]);\n\n  useEffect(() => {\n    const timers = rippleTimersRef.current;\n    return () => {\n      if (isBrowser) {\n        timers.forEach((timerId) => window.clearTimeout(timerId));\n      }\n      timers.clear();\n    };\n  }, []);\n\n  const magneticStrength =\n    typeof magnetic === 'object' ? (magnetic.strength ?? 0.28) : magnetic ? 0.28 : 0;\n  const magneticActive = Boolean(magnetic) && !motionSuppressed && !isDisabled;\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLButtonElement>) => {\n      onPointerMove?.(event);\n      if (!magneticActive || !buttonRef.current) return;\n\n      const rect = rectRef.current ?? buttonRef.current.getBoundingClientRect();\n      rectRef.current = rect;\n      const offsetX = (event.clientX - (rect.left + rect.width / 2)) * magneticStrength;\n      const offsetY = (event.clientY - (rect.top + rect.height / 2)) * magneticStrength;\n\n      schedule(() => {\n        const el = buttonRef.current;\n        if (!el) return;\n        el.style.setProperty('--ts-mag-x', `${offsetX.toFixed(2)}px`);\n        el.style.setProperty('--ts-mag-y', `${offsetY.toFixed(2)}px`);\n      });\n    },\n    [magneticActive, magneticStrength, onPointerMove, schedule],\n  );\n\n  const handlePointerLeave = useCallback(\n    (event: PointerEvent<HTMLButtonElement>) => {\n      onPointerLeave?.(event);\n      rectRef.current = null;\n      cancel();\n      if (buttonRef.current) {\n        buttonRef.current.style.setProperty('--ts-mag-x', '0px');\n        buttonRef.current.style.setProperty('--ts-mag-y', '0px');\n      }\n    },\n    [cancel, onPointerLeave],\n  );\n\n  const handleClick = useCallback(\n    (event: MouseEvent<HTMLButtonElement>) => {\n      if (ripple && !motionSuppressed && !isDisabled && buttonRef.current && isBrowser) {\n        const rect = buttonRef.current.getBoundingClientRect();\n        const maxDim = Math.max(rect.width, rect.height, 40) * 1.6;\n        const x = event.clientX ? event.clientX - rect.left : rect.width / 2;\n        const y = event.clientY ? event.clientY - rect.top : rect.height / 2;\n        const id = ++rippleIdRef.current;\n        setRipples((prev) => [...prev.slice(-3), { id, x, y, size: maxDim }]);\n        const timerId = window.setTimeout(() => {\n          rippleTimersRef.current.delete(timerId);\n          setRipples((prev) => prev.filter((item) => item.id !== id));\n        }, 560);\n        rippleTimersRef.current.add(timerId);\n      }\n      onClick?.(event);\n    },\n    [isDisabled, motionSuppressed, onClick, ripple],\n  );\n\n  const classes = cx(\n    buttonVariants({ variant, size, effect: motionSuppressed ? 'none' : effect }),\n    magneticActive && 'ts-button--magnetic',\n    resolvedFeedback !== 'idle' && `ts-button--feedback-${resolvedFeedback}`,\n    className,\n  );\n\n  const motionStyle: CSSProperties = {\n    ...(motionSuppressed ? undefined : toMotionCssVars(resolved)),\n    ...style,\n  };\n\n  if (asChild) {\n    return (\n      <Slot\n        ref={composeRefs(ref as Ref<HTMLElement>, buttonRef as Ref<HTMLElement>)}\n        className={classes}\n        style={motionStyle}\n        data-motion-preset={motionSuppressed ? undefined : resolved.id}\n        data-motion-reduced={resolved.reducedMotion ? 'true' : undefined}\n        aria-disabled={isDisabled || undefined}\n        aria-busy={isBusy || undefined}\n        onClick={handleClick as unknown as ButtonHTMLAttributes<HTMLElement>['onClick']}\n        {...rest}\n      >\n        {children}\n      </Slot>\n    );\n  }\n\n  return (\n    <button\n      ref={composeRefs(ref, buttonRef)}\n      type={type}\n      disabled={isDisabled}\n      aria-busy={isBusy || undefined}\n      data-motion-preset={motionSuppressed ? undefined : resolved.id}\n      data-motion-reduced={resolved.reducedMotion ? 'true' : undefined}\n      data-feedback={resolvedFeedback}\n      className={classes}\n      style={motionStyle}\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      onClick={handleClick}\n      {...rest}\n    >\n      {ripple && !motionSuppressed && ripples.length > 0 && (\n        <span className=\"ts-button-ripple-layer\" aria-hidden=\"true\">\n          {ripples.map((r) => (\n            <span\n              key={r.id}\n              className=\"ts-button-ripple\"\n              style={{\n                width: r.size,\n                height: r.size,\n                left: r.x - r.size / 2,\n                top: r.y - r.size / 2,\n              }}\n            />\n          ))}\n        </span>\n      )}\n\n      {resolvedFeedback === 'loading' && <span className=\"ts-button-spinner\" aria-hidden=\"true\" />}\n      {resolvedFeedback === 'success' && (\n        <span className=\"ts-button-icon ts-button-icon--state\" aria-hidden=\"true\">\n          <CheckIcon size={15} />\n        </span>\n      )}\n      {resolvedFeedback === 'error' && (\n        <span className=\"ts-button-icon ts-button-icon--state\" aria-hidden=\"true\">\n          <AlertCircleIcon size={15} />\n        </span>\n      )}\n      {resolvedFeedback === 'idle' && leadingIcon && (\n        <span className=\"ts-button-icon ts-button-icon--leading\" aria-hidden=\"true\">\n          {leadingIcon}\n        </span>\n      )}\n\n      <span className=\"ts-button-label\">{children}</span>\n\n      {resolvedFeedback === 'idle' && trailingIcon && (\n        <span className=\"ts-button-icon ts-button-icon--trailing\" aria-hidden=\"true\">\n          {trailingIcon}\n        </span>\n      )}\n    </button>\n  );\n}\n",
+      "sha256": "4b1efa0b8b2f9dab56ee4b6ed30a974bed116d5a161a95f4e19551dd0a4ac83f",
+      "size": 8472,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "tactilePress"
+  ],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "tier-1-css",
+  "motionPreset": "tactilePress",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [
+    {
+      "title": "Basic Usage",
+      "description": "Button example",
+      "code": "import { Button } from '@/components/ui/button';\n\nexport function Example() {\n  return <Button variant=\"solid\">Save changes</Button>;\n}",
+      "language": "tsx"
+    }
+  ],
+  "installInstructions": [
+    "npx tessera-ui add button",
+    "Import from '@/components/ui/button'"
+  ],
+  "accessibilityNotes": [
+    "Native <button> semantics with aria-busy during loading and keyboard Enter/Space activation."
+  ],
+  "license": "Apache-2.0",
+  "deprecation": {
+    "deprecated": true,
+    "message": "Button 0.9.0 is superseded by 1.0.0 with enhanced OKLCH token bindings.",
+    "replacement": "button@1.0.0",
+    "removeIn": "2.0.0"
+  },
+  "checksum": "0f10b21bea0b597eb6262dd5a9c834475fa431b3afdd07b8aa97ff0b99489252"
+}

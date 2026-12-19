@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "navbar",
+  "name": "Navbar",
+  "description": "Three-zone sticky header shell with bordered/glass/elevated finishes.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "header"
+  ],
+  "exports": [
+    "Navbar",
+    "NavbarBrand",
+    "NavbarLinks",
+    "NavbarLink",
+    "NavbarActions"
+  ],
+  "files": [
+    {
+      "path": "components/navbar/navbar.tsx",
+      "target": "components/ui/navbar.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useState,\n  type AnchorHTMLAttributes,\n  type HTMLAttributes,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { CloseIcon, MenuIcon } from '@tessera-ui/icons';\nimport { Slot } from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\nimport { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '../overlays/Drawer.tsx';\n\nexport type NavbarVariant = 'bordered' | 'glass' | 'elevated';\n\nexport interface NavbarProps extends HTMLAttributes<HTMLElement> {\n  variant?: NavbarVariant;\n  sticky?: boolean;\n  mobileTitle?: string;\n  mobileDrawerContent?: ReactNode;\n  ref?: Ref<HTMLElement>;\n}\n\nexport function Navbar({\n  variant = 'bordered',\n  sticky = true,\n  mobileTitle = 'Menu',\n  mobileDrawerContent,\n  className,\n  children,\n  ref,\n  ...rest\n}: NavbarProps) {\n  const [drawerOpen, setDrawerOpen] = useState(false);\n\n  return (\n    <header\n      ref={ref}\n      className={cx('ts-navbar', `ts-navbar--${variant}`, sticky && 'ts-navbar--sticky', className)}\n      {...rest}\n    >\n      <div className=\"ts-navbar-inner\">\n        {children}\n        {mobileDrawerContent && (\n          <div className=\"ts-navbar-mobile-trigger\">\n            <button\n              type=\"button\"\n              aria-label={`Open ${mobileTitle}`}\n              aria-expanded={drawerOpen}\n              className=\"ts-icon-button ts-icon-button--outline ts-icon-button--sm ts-icon-button--square\"\n              onClick={() => setDrawerOpen(true)}\n            >\n              <MenuIcon size={16} />\n            </button>\n          </div>\n        )}\n      </div>\n\n      {mobileDrawerContent && (\n        <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>\n          <DrawerContent side=\"right\" aria-label={mobileTitle}>\n            <DrawerHeader className=\"ts-mobile-nav-header\">\n              <DrawerTitle>{mobileTitle}</DrawerTitle>\n              <button\n                type=\"button\"\n                aria-label={`Close ${mobileTitle}`}\n                className=\"ts-icon-button ts-icon-button--ghost ts-icon-button--sm ts-icon-button--square\"\n                onClick={() => setDrawerOpen(false)}\n              >\n                <CloseIcon size={16} />\n              </button>\n            </DrawerHeader>\n            <div className=\"ts-navbar-mobile-body\" onClick={() => setDrawerOpen(false)}>\n              {mobileDrawerContent}\n            </div>\n          </DrawerContent>\n        </Drawer>\n      )}\n    </header>\n  );\n}\n\nexport function NavbarBrand({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <div ref={ref} className={cx('ts-navbar-brand', className)} {...rest} />;\n}\n\nexport function NavbarLinks({\n  className,\n  'aria-label': ariaLabel = 'Primary navigation',\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> }) {\n  return (\n    <nav ref={ref} aria-label={ariaLabel} className={cx('ts-navbar-links', className)} {...rest} />\n  );\n}\n\nexport interface NavbarLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {\n  active?: boolean;\n  asChild?: boolean;\n  ref?: Ref<HTMLAnchorElement>;\n}\n\nexport function NavbarLink({\n  active = false,\n  asChild = false,\n  className,\n  ref,\n  ...rest\n}: NavbarLinkProps) {\n  const classes = cx('ts-navbar-link', active && 'ts-navbar-link--active', className);\n  if (asChild) {\n    return (\n      <Slot\n        ref={ref as Ref<HTMLElement>}\n        aria-current={active ? 'page' : undefined}\n        className={classes}\n        {...rest}\n      />\n    );\n  }\n  return <a ref={ref} aria-current={active ? 'page' : undefined} className={classes} {...rest} />;\n}\n\nexport function NavbarActions({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return <div ref={ref} className={cx('ts-navbar-actions', className)} {...rest} />;\n}\n",
+      "sha256": "2aaae01220c5811c3e585214fc3afb666f412f2e0c7a52c2cdaad3520512220a",
+      "size": 3838,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "drawer",
+    "icons",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add navbar",
+    "Import from '@/components/ui/navbar'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "fc9b891ceefda56b26ada9bf14f7ea9b05a4f0a71669737af1d862a192f0ee04"
+}

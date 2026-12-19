@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "flex",
+  "name": "Flex",
+  "description": "Multi-axis Flexbox container paired with Spacer primitive.",
+  "category": "layout",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "layout",
+    "flex"
+  ],
+  "exports": [
+    "Flex",
+    "Spacer"
+  ],
+  "files": [
+    {
+      "path": "components/flex/flex.tsx",
+      "target": "components/ui/flex.tsx",
+      "type": "component",
+      "content": "import { type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface FlexProps extends HTMLAttributes<HTMLDivElement> {\n  direction?: 'row' | 'row-reverse' | 'column' | 'column-reverse';\n  align?: 'start' | 'center' | 'end' | 'stretch' | 'baseline';\n  justify?: 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly';\n  wrap?: 'nowrap' | 'wrap' | 'wrap-reverse';\n  gap?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';\n  inline?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children?: ReactNode;\n}\n\nconst GAP_MAP = {\n  none: '0px',\n  xs: '0.25rem',\n  sm: '0.5rem',\n  md: '0.75rem',\n  lg: '1.25rem',\n  xl: '2rem',\n} as const;\n\nexport function Flex({\n  direction = 'row',\n  align = 'stretch',\n  justify = 'start',\n  wrap = 'nowrap',\n  gap = 'md',\n  inline = false,\n  className,\n  style,\n  children,\n  ref,\n  ...rest\n}: FlexProps) {\n  const flexStyle: CSSProperties = {\n    ['--ts-flex-gap' as string]: GAP_MAP[gap],\n    ...style,\n  };\n\n  return (\n    <div\n      ref={ref}\n      className={cx(\n        inline ? 'ts-inline-flex' : 'ts-flex',\n        `ts-flex-dir--${direction}`,\n        `ts-align--${align}`,\n        `ts-justify--${justify}`,\n        `ts-flex-wrap--${wrap}`,\n        className,\n      )}\n      style={flexStyle}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport function Spacer({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {\n  return <div aria-hidden=\"true\" className={cx('ts-spacer', className)} {...rest} />;\n}\n",
+      "sha256": "fb2682287ecec48c7f472800bc574fba937caf54eba345f09e4ad73c514fb3db",
+      "size": 1528,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add flex",
+    "Import from '@/components/ui/flex'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "023c37ecb101d8666bd5eea3b3421e9d2c4c890dc937042cc9702c6b30f74849"
+}

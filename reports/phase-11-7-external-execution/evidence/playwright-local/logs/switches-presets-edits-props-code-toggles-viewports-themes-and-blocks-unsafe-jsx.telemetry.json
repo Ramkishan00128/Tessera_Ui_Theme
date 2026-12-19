@@ -1,0 +1,9 @@
+{
+  "testTitle": "switches presets, edits props/code, toggles viewports/themes, and blocks unsafe JSX execution",
+  "targetOrigin": "http://127.0.0.1:4173",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "networkFailures": [],
+  "externalFontHosts": ["fonts.googleapis.com", "fonts.gstatic.com"],
+  "unexpectedExternalHosts": []
+}

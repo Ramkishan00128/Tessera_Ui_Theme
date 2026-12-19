@@ -1,0 +1,87 @@
+{
+  "name": "@tessera-ui/motion",
+  "version": "0.1.0",
+  "description": "Progressive CSS-first animation engine with optional lazy-loaded Motion physics and GSAP adapters for Tessera UI.",
+  "license": "Apache-2.0",
+  "author": "Tessera UI Contributors",
+  "homepage": "https://tessera-ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tessera-ui/tessera-ui.git",
+    "directory": "packages/motion"
+  },
+  "bugs": {
+    "url": "https://github.com/tessera-ui/tessera-ui/issues"
+  },
+  "keywords": [
+    "tessera-ui",
+    "motion",
+    "animation",
+    "springs",
+    "gsap",
+    "react"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./framer": {
+      "types": "./dist/framer.d.mts",
+      "import": "./dist/framer.mjs"
+    },
+    "./gsap": {
+      "types": "./dist/gsap.d.mts",
+      "import": "./dist/gsap.mjs"
+    },
+    "./springs.css": "./dist/springs.css",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown && cp src/springs.css dist/springs.css",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests",
+    "test": "vitest run",
+    "publint": "publint",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@tessera-ui/hooks": "^0.1.0",
+    "@tessera-ui/utils": "^0.1.0"
+  },
+  "peerDependencies": {
+    "gsap": "^3.12.0",
+    "motion": "^12.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "gsap": {
+      "optional": true
+    },
+    "motion": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "gsap": "^3.12.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1"
+  }
+}

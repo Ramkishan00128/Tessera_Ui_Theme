@@ -1,0 +1,15 @@
+{
+  "id": "starter-core",
+  "name": "Starter Core UI",
+  "description": "Essential buttons, inputs, cards, badges, and dialogs.",
+  "items": [
+    "button",
+    "card",
+    "badge",
+    "input",
+    "dialog",
+    "theme-modern-light"
+  ],
+  "theme": "modern-light",
+  "motionMode": "css-only"
+}

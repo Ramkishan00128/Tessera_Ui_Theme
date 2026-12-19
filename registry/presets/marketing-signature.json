@@ -1,0 +1,14 @@
+{
+  "id": "marketing-signature",
+  "name": "Signature Motion Suite",
+  "description": "Spotlight card, magnetic button, perspective card, and aurora theme.",
+  "items": [
+    "spotlight-card",
+    "magnetic-button",
+    "perspective-card",
+    "animated-text",
+    "theme-aurora"
+  ],
+  "theme": "aurora",
+  "motionMode": "motion-full"
+}

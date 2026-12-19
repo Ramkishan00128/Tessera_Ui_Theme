@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "perspective-card",
+  "name": "PerspectiveCard",
+  "description": "Multi-depth 3D tilt container with nested PerspectiveLayer parallax offsets.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "magnetic-card"
+  ],
+  "tags": [
+    "animation",
+    "3d",
+    "card"
+  ],
+  "exports": [
+    "PerspectiveCard",
+    "PerspectiveLayer"
+  ],
+  "files": [
+    {
+      "path": "components/perspective-card/perspective-card.tsx",
+      "target": "components/ui/perspective-card.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useRef,\n  type CSSProperties,\n  type HTMLAttributes,\n  type PointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useMotionConfig, useSafeAnimationFrame } from '@tessera-ui/motion';\nimport { composeRefs, cx } from '@tessera-ui/utils';\n\nexport interface PerspectiveCardProps extends HTMLAttributes<HTMLDivElement> {\n  maxTiltDeg?: number;\n  perspectivePx?: number;\n  disableMotion?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function PerspectiveCard({\n  maxTiltDeg = 10,\n  perspectivePx = 1000,\n  disableMotion = false,\n  className,\n  style,\n  onPointerMove,\n  onPointerLeave,\n  children,\n  ref,\n  ...rest\n}: PerspectiveCardProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const motionSuppressed = disableMotion || reducedMotion || !enabled;\n  const cardRef = useRef<HTMLDivElement | null>(null);\n  const { schedule, cancel } = useSafeAnimationFrame();\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerMove?.(event);\n      if (motionSuppressed || !cardRef.current) return;\n      const rect = cardRef.current.getBoundingClientRect();\n      const nx = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;\n      const ny = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;\n      const rotY = nx * 2 * maxTiltDeg;\n      const rotX = -ny * 2 * maxTiltDeg;\n\n      schedule(() => {\n        const el = cardRef.current;\n        if (!el) return;\n        el.style.setProperty('--ts-pcard-rx', `${rotX.toFixed(2)}deg`);\n        el.style.setProperty('--ts-pcard-ry', `${rotY.toFixed(2)}deg`);\n        el.style.setProperty('--ts-pcard-nx', nx.toFixed(3));\n        el.style.setProperty('--ts-pcard-ny', ny.toFixed(3));\n      });\n    },\n    [maxTiltDeg, motionSuppressed, onPointerMove, schedule],\n  );\n\n  const handlePointerLeave = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerLeave?.(event);\n      cancel();\n      if (cardRef.current) {\n        cardRef.current.style.setProperty('--ts-pcard-rx', '0deg');\n        cardRef.current.style.setProperty('--ts-pcard-ry', '0deg');\n        cardRef.current.style.setProperty('--ts-pcard-nx', '0');\n        cardRef.current.style.setProperty('--ts-pcard-ny', '0');\n      }\n    },\n    [cancel, onPointerLeave],\n  );\n\n  return (\n    <div\n      ref={composeRefs(ref, cardRef)}\n      data-motion-reduced={motionSuppressed ? 'true' : undefined}\n      className={cx('ts-perspective-card', className)}\n      style={\n        {\n          '--ts-pcard-perspective': `${perspectivePx}px`,\n          ...style,\n        } as CSSProperties\n      }\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      {...rest}\n    >\n      <div className=\"ts-perspective-card-stage\">{children}</div>\n    </div>\n  );\n}\n\nexport interface PerspectiveLayerProps extends HTMLAttributes<HTMLDivElement> {\n  depth?: number;\n  children: ReactNode;\n}\n\nexport function PerspectiveLayer({\n  depth = 18,\n  className,\n  style,\n  children,\n  ...rest\n}: PerspectiveLayerProps) {\n  return (\n    <div\n      className={cx('ts-perspective-layer', className)}\n      style={{ '--ts-layer-depth': `${depth}px`, ...style } as CSSProperties}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n",
+      "sha256": "aa6671f9ee36697606b62758650943fc587cf49c0c79b75521277445fd427749",
+      "size": 3307,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "spring"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "spring",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add perspective-card",
+    "Import from '@/components/ui/perspective-card'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "86f81c3aac96552495d04fd9c3feb8e66aa4cb75f6d505dee1c45bfa09c77d8b"
+}

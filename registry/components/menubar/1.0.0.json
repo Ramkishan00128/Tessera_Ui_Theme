@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "menubar",
+  "name": "Menubar",
+  "description": "Desktop application menu bar supporting cross-menu arrow navigation.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "menu"
+  ],
+  "exports": [
+    "Menubar",
+    "MenubarMenu",
+    "MenubarTrigger",
+    "MenubarContent",
+    "MenubarItem",
+    "MenubarSeparator",
+    "MenubarShortcut"
+  ],
+  "files": [
+    {
+      "path": "components/menubar/menubar.tsx",
+      "target": "components/ui/menubar.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type ButtonHTMLAttributes,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type ReactNode,\n  type Ref,\n  type RefObject,\n} from 'react';\nimport { useControllableState, useId, useIsomorphicLayoutEffect } from '@tessera-ui/hooks';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport {\n  DismissableLayer,\n  FocusScope,\n  Portal,\n  Presence,\n  computeFloatingPosition,\n} from '@tessera-ui/primitives';\nimport { composeRefs, cx, isActivationKey, KEYS, wrapIndex } from '@tessera-ui/utils';\n\ninterface MenubarContextValue {\n  activeMenu: string | null;\n  setActiveMenu: (id: string | null) => void;\n  registerTrigger: (id: string, node: HTMLButtonElement) => () => void;\n  moveTriggerFocus: (currentId: string, dir: -1 | 1) => void;\n}\n\nconst MenubarContext = createContext<MenubarContextValue | null>(null);\n\nfunction useMenubarContext(name: string) {\n  const ctx = useContext(MenubarContext);\n  if (!ctx) throw new Error(`${name} must be rendered inside <Menubar>`);\n  return ctx;\n}\n\ninterface MenubarMenuContextValue {\n  id: string;\n  open: boolean;\n  triggerRef: RefObject<HTMLButtonElement | null>;\n  contentId: string;\n}\n\nconst MenubarMenuContext = createContext<MenubarMenuContextValue | null>(null);\n\nfunction useMenubarMenuContext(name: string) {\n  const ctx = useContext(MenubarMenuContext);\n  if (!ctx) throw new Error(`${name} must be rendered inside <MenubarMenu>`);\n  return ctx;\n}\n\nexport interface MenubarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> {\n  value?: string | null;\n  defaultValue?: string | null;\n  onValueChange?: (value: string | null) => void;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Menubar({\n  value,\n  defaultValue = null,\n  onValueChange,\n  className,\n  children,\n  ref,\n  ...rest\n}: MenubarProps) {\n  const [activeMenu, setActiveMenu] = useControllableState<string | null>({\n    prop: value,\n    defaultProp: defaultValue,\n    onChange: onValueChange,\n  });\n\n  const triggersRef = useRef<Array<{ id: string; node: HTMLButtonElement }>>([]);\n\n  const registerTrigger = useCallback((id: string, node: HTMLButtonElement) => {\n    triggersRef.current = [...triggersRef.current.filter((entry) => entry.id !== id), { id, node }];\n    return () => {\n      triggersRef.current = triggersRef.current.filter((entry) => entry.id !== id);\n    };\n  }, []);\n\n  const moveTriggerFocus = useCallback(\n    (currentId: string, dir: -1 | 1) => {\n      const list = triggersRef.current;\n      if (list.length === 0) return;\n      const idx = list.findIndex((item) => item.id === currentId);\n      const next = list[wrapIndex((idx === -1 ? 0 : idx) + dir, list.length, true)];\n      if (!next) return;\n      next.node.focus();\n      if (activeMenu !== null) {\n        setActiveMenu(next.id);\n      }\n    },\n    [activeMenu, setActiveMenu],\n  );\n\n  const ctx = useMemo<MenubarContextValue>(\n    () => ({ activeMenu, setActiveMenu, registerTrigger, moveTriggerFocus }),\n    [activeMenu, setActiveMenu, registerTrigger, moveTriggerFocus],\n  );\n\n  return (\n    <MenubarContext.Provider value={ctx}>\n      <div ref={ref} role=\"menubar\" className={cx('ts-menubar', className)} {...rest}>\n        {children}\n      </div>\n    </MenubarContext.Provider>\n  );\n}\n\nexport interface MenubarMenuProps {\n  value?: string;\n  children: ReactNode;\n}\n\nexport function MenubarMenu({ value, children }: MenubarMenuProps) {\n  const generatedId = useId();\n  const id = value ?? generatedId;\n  const contentId = useId();\n  const menubar = useMenubarContext('MenubarMenu');\n  const triggerRef = useRef<HTMLButtonElement | null>(null);\n  const open = menubar.activeMenu === id;\n\n  const ctx = useMemo<MenubarMenuContextValue>(\n    () => ({ id, open, triggerRef, contentId }),\n    [id, open, contentId],\n  );\n\n  return <MenubarMenuContext.Provider value={ctx}>{children}</MenubarMenuContext.Provider>;\n}\n\nexport function MenubarTrigger({\n  className,\n  onClick,\n  onMouseEnter,\n  onKeyDown,\n  ref,\n  children,\n  ...rest\n}: ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> }) {\n  const menubar = useMenubarContext('MenubarTrigger');\n  const menu = useMenubarMenuContext('MenubarTrigger');\n  const localRef = useRef<HTMLButtonElement | null>(null);\n\n  useIsomorphicLayoutEffect(() => {\n    const node = localRef.current;\n    if (!node) return;\n    return menubar.registerTrigger(menu.id, node);\n  }, [menubar, menu.id]);\n\n  return (\n    <button\n      ref={composeRefs(ref, localRef, menu.triggerRef)}\n      type=\"button\"\n      role=\"menuitem\"\n      aria-haspopup=\"menu\"\n      aria-expanded={menu.open}\n      aria-controls={menu.contentId}\n      data-state={menu.open ? 'open' : 'closed'}\n      className={cx('ts-menubar-trigger', menu.open && 'ts-menubar-trigger--active', className)}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented) {\n          menubar.setActiveMenu(menu.open ? null : menu.id);\n        }\n      }}\n      onMouseEnter={(e) => {\n        onMouseEnter?.(e);\n        if (menubar.activeMenu !== null && menubar.activeMenu !== menu.id) {\n          menubar.setActiveMenu(menu.id);\n        }\n      }}\n      onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => {\n        onKeyDown?.(e);\n        if (e.defaultPrevented) return;\n        if (e.key === KEYS.ArrowRight) {\n          e.preventDefault();\n          menubar.moveTriggerFocus(menu.id, 1);\n        } else if (e.key === KEYS.ArrowLeft) {\n          e.preventDefault();\n          menubar.moveTriggerFocus(menu.id, -1);\n        } else if (e.key === KEYS.ArrowDown || isActivationKey(e.key)) {\n          e.preventDefault();\n          menubar.setActiveMenu(menu.id);\n        } else if (e.key === KEYS.Escape && menu.open) {\n          e.preventDefault();\n          menubar.setActiveMenu(null);\n        }\n      }}\n      {...rest}\n    >\n      {children}\n    </button>\n  );\n}\n\nexport function MenubarContent({\n  className,\n  style,\n  onKeyDown,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  const menubar = useMenubarContext('MenubarContent');\n  const menu = useMenubarMenuContext('MenubarContent');\n  const floatingRef = useRef<HTMLDivElement | null>(null);\n  const ctxMotion = useMotionConfig();\n  const resolved = ctxMotion.resolvePreset('popoverOrigin');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n  const [coords, setCoords] = useState({ x: 0, y: 0 });\n\n  const close = useCallback(() => {\n    menubar.setActiveMenu(null);\n  }, [menubar]);\n\n  useEffect(() => {\n    if (!menu.open) return;\n    const reference = menu.triggerRef.current;\n    const floating = floatingRef.current;\n    if (!reference || !floating) return;\n    let active = true;\n    void computeFloatingPosition(reference, floating, {\n      placement: 'bottom-start',\n      sideOffset: 6,\n    }).then((pos) => {\n      if (active) setCoords({ x: pos.x, y: pos.y });\n    });\n    const raf = window.requestAnimationFrame(() => {\n      const first = floating.querySelector<HTMLElement>(\n        '[role=\"menuitem\"]:not([aria-disabled=\"true\"])',\n      );\n      first?.focus();\n    });\n    return () => {\n      active = false;\n      window.cancelAnimationFrame(raf);\n    };\n  }, [menu.open, menu.triggerRef]);\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    onKeyDown?.(event);\n    if (event.defaultPrevented) return;\n    const panel = floatingRef.current;\n    if (!panel) return;\n    const items = Array.from(\n      panel.querySelectorAll<HTMLElement>('[role=\"menuitem\"]:not([aria-disabled=\"true\"])'),\n    );\n    const currentIdx = items.findIndex((el) => el === document.activeElement);\n\n    if (event.key === KEYS.ArrowDown) {\n      event.preventDefault();\n      items[wrapIndex(currentIdx + 1, items.length, true)]?.focus();\n    } else if (event.key === KEYS.ArrowUp) {\n      event.preventDefault();\n      items[wrapIndex((currentIdx === -1 ? 0 : currentIdx) - 1, items.length, true)]?.focus();\n    } else if (event.key === KEYS.ArrowRight) {\n      event.preventDefault();\n      menubar.moveTriggerFocus(menu.id, 1);\n    } else if (event.key === KEYS.ArrowLeft) {\n      event.preventDefault();\n      menubar.moveTriggerFocus(menu.id, -1);\n    } else if (event.key === KEYS.Home) {\n      event.preventDefault();\n      items[0]?.focus();\n    } else if (event.key === KEYS.End) {\n      event.preventDefault();\n      items[items.length - 1]?.focus();\n    } else if (event.key === KEYS.Escape) {\n      event.preventDefault();\n      close();\n      menu.triggerRef.current?.focus();\n    }\n  };\n\n  return (\n    <Presence present={menu.open}>\n      {({ ref: presenceRef, dataState }) => (\n        <Portal>\n          <DismissableLayer onDismiss={close} ignoredRefs={[menu.triggerRef]}>\n            <FocusScope trapped={false} restoreFocus finalFocusRef={menu.triggerRef}>\n              <div\n                ref={composeRefs(ref, floatingRef, presenceRef as Ref<HTMLDivElement>)}\n                id={menu.contentId}\n                role=\"menu\"\n                data-state={dataState}\n                data-motion-preset={isStatic ? undefined : 'popoverOrigin'}\n                tabIndex={-1}\n                className={cx('ts-dropdown-content ts-menubar-content', className)}\n                style={{\n                  position: 'absolute',\n                  top: 0,\n                  left: 0,\n                  transform: `translate3d(${Math.round(coords.x)}px, ${Math.round(coords.y)}px, 0)`,\n                  ...(isStatic ? undefined : toMotionCssVars(resolved)),\n                  ...style,\n                }}\n                onKeyDown={handleKeyDown}\n                {...rest}\n              >\n                {children}\n              </div>\n            </FocusScope>\n          </DismissableLayer>\n        </Portal>\n      )}\n    </Presence>\n  );\n}\n\nexport interface MenubarItemProps extends HTMLAttributes<HTMLDivElement> {\n  disabled?: boolean;\n  onSelect?: () => void;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function MenubarItem({\n  disabled = false,\n  onSelect,\n  onClick,\n  onKeyDown,\n  className,\n  children,\n  ref,\n  ...rest\n}: MenubarItemProps) {\n  const menubar = useMenubarContext('MenubarItem');\n\n  const activate = () => {\n    if (disabled) return;\n    onSelect?.();\n    menubar.setActiveMenu(null);\n  };\n\n  return (\n    <div\n      ref={ref}\n      role=\"menuitem\"\n      tabIndex={disabled ? undefined : -1}\n      aria-disabled={disabled || undefined}\n      data-disabled={disabled ? '' : undefined}\n      className={cx('ts-dropdown-item', disabled && 'ts-dropdown-item--disabled', className)}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented) activate();\n      }}\n      onKeyDown={(e) => {\n        onKeyDown?.(e);\n        if (!e.defaultPrevented && isActivationKey(e.key)) {\n          e.preventDefault();\n          activate();\n        }\n      }}\n      {...rest}\n    >\n      {children}\n    </div>\n  );\n}\n\nexport function MenubarSeparator({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div\n      ref={ref}\n      role=\"separator\"\n      aria-orientation=\"horizontal\"\n      className={cx('ts-dropdown-separator', className)}\n      {...rest}\n    />\n  );\n}\n\nexport function MenubarShortcut({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLSpanElement> & { ref?: Ref<HTMLSpanElement> }) {\n  return <span ref={ref} className={cx('ts-menu-shortcut', className)} {...rest} />;\n}\n",
+      "sha256": "84cda2ff18c61fc8b36364109b90678fef45d4a514c1e41f63136ae5907c0540",
+      "size": 11499,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "hooks",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add menubar",
+    "Import from '@/components/ui/menubar'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "37b0814c6e96b1459c87007b42133fd05e71662c48f4947fd4bc7fa14511b7a6"
+}

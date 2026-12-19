@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "combobox",
+  "name": "Combobox",
+  "description": "Filterable searchable autocomplete combobox with clear button and empty-state feedback.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "autocomplete"
+  ],
+  "exports": [
+    "Combobox",
+    "ComboboxAnchor",
+    "ComboboxInput",
+    "ComboboxContent",
+    "ComboboxEmpty",
+    "ComboboxGroup",
+    "ComboboxLabel",
+    "ComboboxItem"
+  ],
+  "files": [
+    {
+      "path": "components/combobox/combobox.tsx",
+      "target": "components/ui/combobox.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type HTMLAttributes, type Ref } from 'react';\nimport { CheckIcon, ChevronDownIcon, CloseIcon } from '@tessera-ui/icons';\nimport { toMotionCssVars, useMotionConfig } from '@tessera-ui/motion';\nimport {\n  Combobox as PrimitiveCombobox,\n  ComboboxAnchor as PrimitiveComboboxAnchor,\n  ComboboxClear as PrimitiveComboboxClear,\n  ComboboxContent as PrimitiveComboboxContent,\n  ComboboxEmpty as PrimitiveComboboxEmpty,\n  ComboboxGroup as PrimitiveComboboxGroup,\n  ComboboxInput as PrimitiveComboboxInput,\n  ComboboxItem as PrimitiveComboboxItem,\n  ComboboxItemIndicator as PrimitiveComboboxItemIndicator,\n  ComboboxItemText as PrimitiveComboboxItemText,\n  ComboboxLabel as PrimitiveComboboxLabel,\n  ComboboxPortal as PrimitiveComboboxPortal,\n  ComboboxTrigger as PrimitiveComboboxTrigger,\n  type ComboboxContentProps,\n  type ComboboxInputProps,\n  type ComboboxItemProps,\n  type ComboboxProps,\n} from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport function Combobox({ disabled, required, ...rest }: ComboboxProps) {\n  const field = useFormFieldContext();\n  return (\n    <PrimitiveCombobox\n      disabled={disabled ?? field?.disabled}\n      required={required ?? field?.required}\n      {...rest}\n    />\n  );\n}\n\nexport interface StyledComboboxInputProps extends Omit<ComboboxInputProps, 'size'> {\n  size?: 'sm' | 'md' | 'lg';\n  invalid?: boolean;\n  clearable?: boolean;\n}\n\nexport function ComboboxAnchor({\n  className,\n  children,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <PrimitiveComboboxAnchor ref={ref} className={cx('ts-combobox-anchor', className)} {...rest}>\n      {children}\n    </PrimitiveComboboxAnchor>\n  );\n}\n\nexport function ComboboxInput({\n  size = 'md',\n  invalid,\n  clearable = true,\n  id,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  ...rest\n}: StyledComboboxInputProps) {\n  const field = useFormFieldContext();\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  return (\n    <div\n      data-invalid={isInvalid ? 'true' : undefined}\n      className={cx(\n        'ts-combobox-input-wrap',\n        `ts-combobox-input-wrap--${size}`,\n        isInvalid && 'ts-input-wrap--invalid',\n        className,\n      )}\n    >\n      <PrimitiveComboboxInput\n        id={id ?? field?.id}\n        aria-invalid={isInvalid || undefined}\n        aria-describedby={describedBy}\n        className=\"ts-combobox-input\"\n        {...rest}\n      />\n      {clearable && (\n        <PrimitiveComboboxClear className=\"ts-combobox-clear\" aria-label=\"Clear selection\">\n          <CloseIcon size={13} />\n        </PrimitiveComboboxClear>\n      )}\n      <PrimitiveComboboxTrigger className=\"ts-combobox-trigger\" aria-label=\"Toggle options\">\n        <ChevronDownIcon size={15} />\n      </PrimitiveComboboxTrigger>\n    </div>\n  );\n}\n\nexport function ComboboxContent({ className, style, children, ...rest }: ComboboxContentProps) {\n  const ctx = useMotionConfig();\n  const resolved = ctx.resolvePreset('popoverOrigin');\n  const isStatic = resolved.disabled || resolved.reducedMotion;\n\n  return (\n    <PrimitiveComboboxPortal>\n      <PrimitiveComboboxContent\n        data-motion-preset={isStatic ? undefined : 'popoverOrigin'}\n        className={cx('ts-combobox-content', className)}\n        style={{\n          ...(isStatic ? undefined : toMotionCssVars(resolved)),\n          ...style,\n        }}\n        {...rest}\n      >\n        {children}\n      </PrimitiveComboboxContent>\n    </PrimitiveComboboxPortal>\n  );\n}\n\nexport function ComboboxEmpty({\n  className,\n  children = 'No matching options.',\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <PrimitiveComboboxEmpty ref={ref} className={cx('ts-combobox-empty', className)} {...rest}>\n      {children}\n    </PrimitiveComboboxEmpty>\n  );\n}\n\nexport const ComboboxGroup = PrimitiveComboboxGroup;\n\nexport function ComboboxLabel({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <PrimitiveComboboxLabel ref={ref} className={cx('ts-select-label', className)} {...rest} />\n  );\n}\n\nexport function ComboboxItem({ className, children, ...rest }: ComboboxItemProps) {\n  return (\n    <PrimitiveComboboxItem className={cx('ts-combobox-item', className)} {...rest}>\n      <PrimitiveComboboxItemText className=\"ts-select-item-text\">\n        {children}\n      </PrimitiveComboboxItemText>\n      <PrimitiveComboboxItemIndicator className=\"ts-select-item-indicator\">\n        <CheckIcon size={14} />\n      </PrimitiveComboboxItemIndicator>\n    </PrimitiveComboboxItem>\n  );\n}\n\nexport type { ComboboxProps, ComboboxInputProps, ComboboxContentProps, ComboboxItemProps };\n",
+      "sha256": "ab486201d397e919def81cb03811bceca4762f76bdb2a3a365a4ea51c513f461",
+      "size": 4864,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "icons",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "popoverOrigin"
+  ],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "tier-1-css",
+  "motionPreset": "popoverOrigin",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add combobox",
+    "Import from '@/components/ui/combobox'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "c6d23378541bd4232583c52cfe5fe69a2139f38ce0b2dfc6b7e73cf9751aeb83"
+}

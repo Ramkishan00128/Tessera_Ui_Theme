@@ -1,0 +1,20 @@
+[
+  {
+    "name": "vitest",
+    "cmd": "npx vitest run --reporter=default --reporter=json --outputFile=reports/phase-11-external-verification/evidence/vitest-results.json",
+    "exitCode": 0,
+    "durationMs": 172931
+  },
+  {
+    "name": "check-tarballs",
+    "cmd": "npm run check:tarballs",
+    "exitCode": 0,
+    "durationMs": 19811
+  },
+  {
+    "name": "release-dry-run",
+    "cmd": "npm run release:dry-run",
+    "exitCode": 0,
+    "durationMs": 18613
+  }
+]

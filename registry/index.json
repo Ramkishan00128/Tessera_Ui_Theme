@@ -1,0 +1,3691 @@
+{
+  "schemaVersion": "2.0.0",
+  "registryVersion": "1.0.0",
+  "generatedAt": "2026-12-18T07:44:46.155Z",
+  "itemCount": 113,
+  "categories": {
+    "core": 17,
+    "signature-animations": 12,
+    "forms": 16,
+    "navigation": 10,
+    "feedback": 8,
+    "layout": 9,
+    "data-display": 4,
+    "advanced-interactions": 10,
+    "data-visualization": 6,
+    "dashboard-components": 2,
+    "themes": 17,
+    "blocks": 2
+  },
+  "items": [
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "description": "Single or multi-item keyboard-navigable disclosure list.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/accordion/1.0.0.json",
+          "channel": "stable",
+          "checksum": "748181b03edefc41d5c9a18e1cb67e89aeeb49d24fb539d2ad6eec730289cc39",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "disclosure"
+      ],
+      "dependencies": [
+        "icons",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "description": "Inline semantic banner with hairline framing, actions, and dismiss trigger.",
+      "category": "feedback",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/alert/1.0.0.json",
+          "channel": "stable",
+          "checksum": "80cb5bc513aaa369f0a8672e76220fe16072c0805788b1143aa1217f99374b37",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "feedback",
+        "banner"
+      ],
+      "dependencies": [
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "alert-dialog",
+      "name": "AlertDialog",
+      "description": "Destructive confirmation dialog enforcing explicit action or cancellation.",
+      "category": "feedback",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/alert-dialog/1.0.0.json",
+          "channel": "stable",
+          "checksum": "4f30215c8e3357471dd5ff4daac38f5b5034c7c354ca1890ce947f3a1750685b",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "overlay",
+        "confirmation"
+      ],
+      "dependencies": [
+        "button",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "analytics-bento",
+      "name": "Analytics Bento Block",
+      "description": "Executive KPI summary grid combining MetricCard, Sparkline, and Card.",
+      "category": "blocks",
+      "type": "block",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "blocks/analytics-bento/1.0.0.json",
+          "channel": "stable",
+          "checksum": "4b863661efcad748244148270e8f58151b9880c124ce10162be885301794145d",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "block",
+        "composite"
+      ],
+      "dependencies": [
+        "card",
+        "metric-card",
+        "sparkline",
+        "badge"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "animated-gradient-border",
+      "name": "AnimatedGradientBorder",
+      "description": "Token-tinted animated gradient perimeter with static reduced-motion fallback.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/animated-gradient-border/1.0.0.json",
+          "channel": "stable",
+          "checksum": "300071476c31c242e766678b926df249e5e029d6145a9c6f98aa1006f8032b91",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "animation",
+        "border"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "animated-nav-indicator",
+      "name": "AnimatedNavIndicator",
+      "description": "Roving-focus navigation bar with underline, pill, and dock sliding indicators.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/animated-nav-indicator/1.0.0.json",
+          "channel": "stable",
+          "checksum": "6645a1f0e128b304eef76fc79c54f17b69d2c15efcbc19162d3b4afd26632339",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "animation",
+        "navigation"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "animated-text",
+      "name": "AnimatedText",
+      "description": "Word reveal, blur-in, split-rise, and tabular number-ticker typography.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/animated-text/1.0.0.json",
+          "channel": "stable",
+          "checksum": "309d8ee44437657794001880b04337d7a60b2ab2696b16866b26f7bbd68796b3",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "animation",
+        "typography"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "area-chart",
+      "name": "AreaChart",
+      "description": "Stacked and overlapping area chart driven strictly by semantic design tokens.",
+      "category": "data-visualization",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/area-chart/1.0.0.json",
+          "channel": "stable",
+          "checksum": "f4d0aec3096e2000ec31a85aafad446b2576f8056065191e3bb5a8e6aac16736",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "chart",
+        "area"
+      ],
+      "dependencies": [
+        "chart-primitive",
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "aspect-ratio",
+      "name": "AspectRatio",
+      "description": "Media and canvas frame preserving exact aspect ratios.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/aspect-ratio/1.0.0.json",
+          "channel": "stable",
+          "checksum": "305324c042ed086d3f3fc8861a49c6343d63ea0d7a3fedb42af59d6b22b064e6",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "media"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "auth-card",
+      "name": "Auth Card Block",
+      "description": "Sign-in card combining Card, Input, PasswordInput, Button, and FormField.",
+      "category": "blocks",
+      "type": "block",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "blocks/auth-card/1.0.0.json",
+          "channel": "stable",
+          "checksum": "3e0bafc9a99839aa2eee443abda5f327a15cabd34a0fb3b3729929c7004ecfec",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "block",
+        "composite"
+      ],
+      "dependencies": [
+        "card",
+        "input",
+        "password-input",
+        "button",
+        "form-field",
+        "label"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "description": "User identity emblem with image fallback initials, status dot, and stacked AvatarGroup.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/avatar/1.0.0.json",
+          "channel": "stable",
+          "checksum": "1d14a834c2f76cfb3d4f9290948c145cbf046431985b1d99e15589e1f72b53b7",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "identity",
+        "user",
+        "image"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "description": "Semantic status indicator supporting soft, solid, and outline treatments with optional icon.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/badge/1.0.0.json",
+          "channel": "stable",
+          "checksum": "2dd6ae247260b5e1b97d8e5e5ae78e89ce20bb85c62313b879d1baa51424d03e",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "status",
+        "pill",
+        "indicator"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "bar-chart",
+      "name": "BarChart",
+      "description": "Grouped and stacked SVG bar chart with keyboard-focusable bars.",
+      "category": "data-visualization",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/bar-chart/1.0.0.json",
+          "channel": "stable",
+          "checksum": "30bec27a669071d12d2ea72240043235ffa55e1b14c982785eb4e67285ce9d18",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "chart",
+        "bar"
+      ],
+      "dependencies": [
+        "chart-primitive",
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "description": "Hierarchical path trail with custom separator and ellipsis overflow indicator.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/breadcrumb/1.0.0.json",
+          "channel": "stable",
+          "checksum": "de25342079495375399a165ada9f33260b037f6bb0079fd24c0c4e011f360bdc",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "trail"
+      ],
+      "dependencies": [
+        "icons",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "description": "Tactile action trigger with variants, magnetic hover, ripple, shimmer, border trace, loading, and feedback states.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/button/1.0.0.json",
+          "channel": "stable",
+          "checksum": "068b59e2c8f834a6030d1fbf81fe0b6f1947d898f64ff094d7c8b7b5e0c69709",
+          "deprecated": false
+        },
+        "0.9.0": {
+          "manifestPath": "components/button/0.9.0.json",
+          "channel": "stable",
+          "checksum": "0f10b21bea0b597eb6262dd5a9c834475fa431b3afdd07b8aa97ff0b99489252",
+          "deprecated": true
+        },
+        "1.1.0-beta.1": {
+          "manifestPath": "components/button/1.1.0-beta.1.json",
+          "channel": "beta",
+          "checksum": "4b539b11ad6c46023f2f0978a5d861d5f50ae767d8ac738c71e6d643becc3281",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "action",
+        "trigger",
+        "interactive",
+        "motion"
+      ],
+      "dependencies": [
+        "icons",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "description": "Composable surface container with glass/elevated treatments, 3D tilt, spotlight, border glow, and expandable body.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/card/1.0.0.json",
+          "channel": "stable",
+          "checksum": "7ac74c183b8af4ba1b294d424ea1bca21b63d22aafdd5cf587da07806329b5a0",
+          "deprecated": false
+        },
+        "0.9.0": {
+          "manifestPath": "components/card/0.9.0.json",
+          "channel": "stable",
+          "checksum": "393bf80156d298f2de4860c7417f63011f352ba10c8fc9a5ba6550cc41b68cd2",
+          "deprecated": true
+        },
+        "1.1.0-beta.1": {
+          "manifestPath": "components/card/1.1.0-beta.1.json",
+          "channel": "beta",
+          "checksum": "54c7ce93808d9e5c9982e393fed2882166efd0a54f8bea9278457840cac35679",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "surface",
+        "container"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "chart",
+      "name": "Chart",
+      "description": "Unified token-driven chart container with optional external adapter.",
+      "category": "data-visualization",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/chart/1.0.0.json",
+          "channel": "stable",
+          "checksum": "ca5f099a9fa499b7454246820fed400f702dcda7fedb570ab553c4a36148702d",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "chart",
+        "visualization"
+      ],
+      "dependencies": [
+        "area-chart",
+        "bar-chart",
+        "chart-primitive",
+        "line-chart",
+        "pie-donut-chart",
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "chart-primitive",
+      "name": "ChartPrimitive",
+      "description": "Shared token-driven SVG chart scales, legends, tooltips, and accessible HTML table view.",
+      "category": "data-visualization",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/chart-primitive/1.0.0.json",
+          "channel": "stable",
+          "checksum": "61aae19674807b28cdc0fc7217ae4910456e72d38c6815b2c5019e0635f46240",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "chart",
+        "a11y"
+      ],
+      "dependencies": [
+        "icons",
+        "state-views",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "description": "Tri-state boolean control supporting checked, unchecked, indeterminate, and card presentation.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/checkbox/1.0.0.json",
+          "channel": "stable",
+          "checksum": "f33e2db7921c8a6b2ff2495c86b448d35444f38d872f7defa49d0e7092f769fa",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "boolean"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "icons",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "collapsible",
+      "name": "Collapsible",
+      "description": "Controlled or uncontrolled disclosure section.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/collapsible/1.0.0.json",
+          "channel": "stable",
+          "checksum": "39ba7a99c6a1396d8fdc2edcec12fb9f8b1b5ff4b9560f6520135872a151585b",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "disclosure"
+      ],
+      "dependencies": [
+        "hooks",
+        "icons",
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "description": "Filterable searchable autocomplete combobox with clear button and empty-state feedback.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/combobox/1.0.0.json",
+          "channel": "stable",
+          "checksum": "c6d23378541bd4232583c52cfe5fe69a2139f38ce0b2dfc6b7e73cf9751aeb83",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "autocomplete"
+      ],
+      "dependencies": [
+        "form-context",
+        "icons",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "command-center",
+      "name": "CommandCenter",
+      "description": "Scoped command palette and preview workspace with Cmd/Ctrl+K modal dialog.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/command-center/1.0.0.json",
+          "channel": "stable",
+          "checksum": "190ac3e787caa9300e4ac554d2241b1af93ce4b75ac85f838c5dfa0c2f342920",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "command",
+        "workspace"
+      ],
+      "dependencies": [
+        "dialog",
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "command-palette",
+      "name": "CommandPalette",
+      "description": "Keyboard-first searchable command surface and Cmd/Ctrl+K modal CommandDialog.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/command-palette/1.0.0.json",
+          "channel": "stable",
+          "checksum": "8bc264c55cf323a6157692905b7a05a568ae9841f38ab533481c71275016f2a7",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "search",
+        "command"
+      ],
+      "dependencies": [
+        "dialog",
+        "hooks",
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "comparison-slider",
+      "name": "ComparisonSlider",
+      "description": "Horizontal and vertical before/after comparison slider with ARIA slider semantics.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/comparison-slider/1.0.0.json",
+          "channel": "stable",
+          "checksum": "0ee41944f71a218bf9065b7e04f7cfb92245604109873d90d1fa9373655e1853",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "media",
+        "slider"
+      ],
+      "dependencies": [
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "container",
+      "name": "Container",
+      "description": "Centered responsive max-width page wrapper.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/container/1.0.0.json",
+          "channel": "stable",
+          "checksum": "63ae29a995e2cc74121bdf090646d89cff1523891b40cb932eadb98e5f91903e",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "context-menu",
+      "name": "ContextMenu",
+      "description": "Pointer-positioned right-click and Shift+F10 context menu.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/context-menu/1.0.0.json",
+          "channel": "stable",
+          "checksum": "cd488e127f365d53d1add87c91653182f33e3893819587cf3e015b34448fde01",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "menu"
+      ],
+      "dependencies": [
+        "hooks",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "data-grid",
+      "name": "DataGrid",
+      "description": "Virtualized high-density grid with 2D keyboard cell navigation, inline editing, and pinned columns.",
+      "category": "data-display",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/data-grid/1.0.0.json",
+          "channel": "stable",
+          "checksum": "19c6a9618e6105409d6f328b20444edb066220756a88fb45e15a1ba0b4d5ccb2",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "grid",
+        "data",
+        "virtualized"
+      ],
+      "dependencies": [
+        "checkbox",
+        "data-table",
+        "icons",
+        "state-views",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "data-table",
+      "name": "DataTable",
+      "description": "Full-featured table with multi-sort, filters, resizing, visibility, selection, pagination, and expandable nested sub-rows.",
+      "category": "data-display",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/data-table/1.0.0.json",
+          "channel": "stable",
+          "checksum": "8bc460e62b5cce9456269200e12f339c6363782a084f8ec50e991bbbd422d806",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "table",
+        "data",
+        "sorting",
+        "pagination"
+      ],
+      "dependencies": [
+        "checkbox",
+        "icons",
+        "pagination",
+        "state-views",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "date-picker",
+      "name": "DatePicker",
+      "description": "Intl-formatted Calendar grid and popover DatePicker with min/max constraints.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/date-picker/1.0.0.json",
+          "channel": "stable",
+          "checksum": "d15e7b590a77681aeffce508271dcde47c647e2409a47c1d4305dffc40837244",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "date",
+        "calendar"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "icons",
+        "popover",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "description": "Modal dialog with focus trap, backdrop blur scrim, and Escape/outside dismissal.",
+      "category": "feedback",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/dialog/1.0.0.json",
+          "channel": "stable",
+          "checksum": "0f13c97a9c36da9a319df367686c099e0944267a77ec24187542311d6ec40ebd",
+          "deprecated": false
+        },
+        "0.9.0": {
+          "manifestPath": "components/dialog/0.9.0.json",
+          "channel": "stable",
+          "checksum": "627a0b1d9167c3db3dce8bd703281a92d6d90e98176498b45eff06f34b7dff8c",
+          "deprecated": true
+        },
+        "1.1.0-beta.1": {
+          "manifestPath": "components/dialog/1.1.0-beta.1.json",
+          "channel": "beta",
+          "checksum": "bf6c6c85b63c224437e4b9a09539d15516b5d25f8f2e3d09367408b05fc83d49",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "overlay",
+        "modal"
+      ],
+      "dependencies": [
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "drag-and-drop",
+      "name": "DragAndDrop",
+      "description": "Pointer and keyboard-accessible drag-and-drop primitives with screen-reader announcements.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/drag-and-drop/1.0.0.json",
+          "channel": "stable",
+          "checksum": "28be2dee7ad4c243e9f4dbc55f42944e89c2d30677721b9c73315df66fd7bcb5",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "dnd",
+        "sortable"
+      ],
+      "dependencies": [
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "description": "Directional slide-over panel anchored to left, right, top, or bottom viewport edges.",
+      "category": "feedback",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/drawer/1.0.0.json",
+          "channel": "stable",
+          "checksum": "13ef8b64c1abdef1eee67964edc5d3c6b824df6cfcd41b1a5522d8087bc0a1fe",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "overlay",
+        "sheet"
+      ],
+      "dependencies": [
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "dropdown-menu",
+      "name": "DropdownMenu",
+      "description": "Contextual action menu with checkbox items, radio groups, and keyboard shortcuts.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/dropdown-menu/1.0.0.json",
+          "channel": "stable",
+          "checksum": "5dba16efddd9bbbe92eaabd326d4df291cdfbb9e5f50f40502498d2ecc54abca",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "menu"
+      ],
+      "dependencies": [
+        "drawer",
+        "hooks",
+        "icons",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "file-manager",
+      "name": "FileManager",
+      "description": "Directory browser with breadcrumb trail, list/grid modes, search, and detail inspector.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/file-manager/1.0.0.json",
+          "channel": "stable",
+          "checksum": "b821f1c67575535d4bb742c27936b182c04c4f17a7fa957fe9474ee3ca2312a4",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "files",
+        "explorer"
+      ],
+      "dependencies": [
+        "checkbox",
+        "icons",
+        "state-views",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "file-upload",
+      "name": "FileUpload",
+      "description": "Drag-and-drop file dropzone with accept/size validation and file list summary.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/file-upload/1.0.0.json",
+          "channel": "stable",
+          "checksum": "72b915d4e98e152c1f4bdc0045a37f75eee366d39d476b47047c85fc1aa8c4ec",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "upload"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "flex",
+      "name": "Flex",
+      "description": "Multi-axis Flexbox container paired with Spacer primitive.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/flex/1.0.0.json",
+          "channel": "stable",
+          "checksum": "023c37ecb101d8666bd5eea3b3421e9d2c4c890dc937042cc9702c6b30f74849",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "flex"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "form-context",
+      "name": "FormContext",
+      "description": "Shared accessible FormField context and aria-describedby resolver.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/form-context/1.0.0.json",
+          "channel": "stable",
+          "checksum": "22a3a90b1108adb8b9ff089c76bbacd56ecb7d41de3dfbb0cc4c0a8558b58380",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "a11y"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "form-field",
+      "name": "FormField",
+      "description": "Accessible field layout binding aria-describedby/aria-invalid plus React Hook Form and Zod adapter helpers.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/form-field/1.0.0.json",
+          "channel": "stable",
+          "checksum": "9720ec4ae843b87e64c6278917fb8c9fc5207b97cb9fbc90f54c492abe3cfd11",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "validation",
+        "rhf",
+        "zod"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "label",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 2
+    },
+    {
+      "id": "grid",
+      "name": "Grid",
+      "description": "Responsive CSS Grid with breakpoint column configs and GridItem spanning.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/grid/1.0.0.json",
+          "channel": "stable",
+          "checksum": "877078bbcf3224ab5cb293a9b3e27b8b7b7f907e2b7ee6afed34bf2193efb5a4",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "grid"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "hooks",
+      "name": "Tessera Hooks",
+      "description": "Accessible React hooks including useControllableState, useId, useReducedMotion, and useMediaQuery.",
+      "category": "core",
+      "type": "hook",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/hooks/1.0.0.json",
+          "channel": "stable",
+          "checksum": "eae1422ebb5855722fe425a75b6a3f6b2991dc7e4c90b170f298e84184ad1a0c",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "hooks",
+        "a11y"
+      ],
+      "dependencies": [
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "icon-button",
+      "name": "IconButton",
+      "description": "Square or circular accessible icon trigger requiring an explicit accessible label.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/icon-button/1.0.0.json",
+          "channel": "stable",
+          "checksum": "5e7cb1442fa734020e4d26fb9e4a6dae753803d71611c063cc2f58162b0a9f97",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "action",
+        "icon"
+      ],
+      "dependencies": [
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "icons",
+      "name": "Tessera Icons",
+      "description": "Consistent crisp SVG icon wrappers aligned to semantic design tokens.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/icons/1.0.0.json",
+          "channel": "stable",
+          "checksum": "513a468266ba5a259de28199bc49f7432f843be2235b406a2967d7054fff9e11",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "icons",
+        "svg"
+      ],
+      "dependencies": [
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "input",
+      "name": "Input",
+      "description": "Single-line text control with underline/filled/outline variants, addons, clear action, and error wiring.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/input/1.0.0.json",
+          "channel": "stable",
+          "checksum": "c6a7881a43e8ef977051eb51b978cda3812be5fde0b79b4af31446ec589bbf3e",
+          "deprecated": false
+        },
+        "0.9.0": {
+          "manifestPath": "components/input/0.9.0.json",
+          "channel": "stable",
+          "checksum": "e14a407ba24c8922de50969a0bac659620d752b07f93d3fb73b67176726aaf19",
+          "deprecated": true
+        },
+        "1.1.0-beta.1": {
+          "manifestPath": "components/input/1.1.0-beta.1.json",
+          "channel": "beta",
+          "checksum": "cadcf6e2e3b0577bceb09f91f4d478e9d3ec5ab09c765c51e0dc58b78abea0d3",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "text",
+        "field"
+      ],
+      "dependencies": [
+        "form-context",
+        "icons",
+        "spinner",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "input-otp",
+      "name": "InputOTP",
+      "description": "Segmented one-time verification code input with multi-character paste distribution.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/input-otp/1.0.0.json",
+          "channel": "stable",
+          "checksum": "016244eb834bd3b1ff82edf299e4dba996581a5daeccb30d58d47cb76166c9b6",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "auth",
+        "otp"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "interactive-background",
+      "name": "InteractiveBackground",
+      "description": "Grid, dot-matrix, and aurora ambient surfaces with subtle pointer aura.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/interactive-background/1.0.0.json",
+          "channel": "stable",
+          "checksum": "2327984965fb0aecc227aa1a774c66c425c6168ef959d72baf6355a6c600e6fe",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "animation",
+        "background"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "interactive-glass-panel",
+      "name": "InteractiveGlassPanel",
+      "description": "Frosted glass surface with pointer-following specular sheen.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/interactive-glass-panel/1.0.0.json",
+          "channel": "stable",
+          "checksum": "0727b81db3db8d76dc00b27792862adba8c305a2490ddfc6bc7c37ac2ea36ca0",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "animation",
+        "glass"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "kanban-board",
+      "name": "KanbanBoard",
+      "description": "Multi-lane Kanban board with drag-and-drop, keyboard transfers, and WIP limits.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/kanban-board/1.0.0.json",
+          "channel": "stable",
+          "checksum": "bc2bcdcf8b4ed26ea36a8394c39ae67587305d349d8445f0e542655a2a845d0f",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "kanban",
+        "board",
+        "workflow"
+      ],
+      "dependencies": [
+        "drag-and-drop",
+        "icons",
+        "state-views",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "description": "Accessible form label with required asterisk, optional marker, and disabled styling.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/label/1.0.0.json",
+          "channel": "stable",
+          "checksum": "48f1111d3456003c74023a5d809b89225dd8f941ca893395200faaa7810315bf",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "a11y"
+      ],
+      "dependencies": [
+        "form-context",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "line-chart",
+      "name": "LineChart",
+      "description": "Responsive multi-series SVG line chart with focusable data points and accessible table view.",
+      "category": "data-visualization",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/line-chart/1.0.0.json",
+          "channel": "stable",
+          "checksum": "5f9ba3fd025d2fd7d343450a4e9d8d4d7db56889344433c5b725cd2bd624e59c",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "chart",
+        "line"
+      ],
+      "dependencies": [
+        "chart-primitive",
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "magnetic-button",
+      "name": "MagneticButton",
+      "description": "Tactile action trigger with pointer magnetic pull and spring release.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/magnetic-button/1.0.0.json",
+          "channel": "stable",
+          "checksum": "1b6e0def5f6457f8f6e5ca73d70b6905d538f252b3579d84fa9067ba79ebe07a",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "animated-button"
+      ],
+      "tags": [
+        "animation",
+        "magnetic",
+        "button"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "menubar",
+      "name": "Menubar",
+      "description": "Desktop application menu bar supporting cross-menu arrow navigation.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/menubar/1.0.0.json",
+          "channel": "stable",
+          "checksum": "37b0814c6e96b1459c87007b42133fd05e71662c48f4947fd4bc7fa14511b7a6",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "menu"
+      ],
+      "dependencies": [
+        "hooks",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "metric-card",
+      "name": "MetricCard",
+      "description": "KPI summary tile pairing tabular figures, directional trend delta, and inline sparkline.",
+      "category": "dashboard-components",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/metric-card/1.0.0.json",
+          "channel": "stable",
+          "checksum": "a0722a5a89195c81acc9839d1d94cc7d204b47ab80ef6e5dcab6bc4ace027aff",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "dashboard",
+        "metric",
+        "kpi"
+      ],
+      "dependencies": [
+        "icons",
+        "skeleton",
+        "sparkline",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "morphing-container",
+      "name": "MorphingContainer",
+      "description": "Layout-animated geometry and state-transitioning container powered by Motion.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/morphing-container/1.0.0.json",
+          "channel": "stable",
+          "checksum": "97127b60dc3079213549f54444cd653ce669b04d9d27e35e6868aa5e89fe64db",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "animation",
+        "morph"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "motion",
+      "name": "Tessera Motion Engine",
+      "description": "Signature motion provider, spring presets, scroll reveal primitives, and reduced-motion orchestration.",
+      "category": "signature-animations",
+      "type": "animation",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "animations/motion/1.0.0.json",
+          "channel": "stable",
+          "checksum": "55f9a159ed17e6503617d4589aaf5f58ec3024ac80c3474e236cf33fdd34937e",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "motion-presets"
+      ],
+      "tags": [
+        "motion",
+        "animation",
+        "springs",
+        "scroll"
+      ],
+      "dependencies": [
+        "utils",
+        "hooks"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 5
+    },
+    {
+      "id": "multi-select",
+      "name": "MultiSelect",
+      "description": "Chip-based MultiSelect and async debounced AdvancedCombobox.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/multi-select/1.0.0.json",
+          "channel": "stable",
+          "checksum": "84a92bf8c7cac8706d724b431c91794cdef5206cff9bd8c422d020a26042a9cf",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "select",
+        "chips"
+      ],
+      "dependencies": [
+        "icons",
+        "spinner",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "multi-step-wizard",
+      "name": "MultiStepWizard",
+      "description": "Composable multi-step workflow stepper supporting linear async validation.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/multi-step-wizard/1.0.0.json",
+          "channel": "stable",
+          "checksum": "57748354f6d9de3c8d75290b2a3b1930b53ebf29f81718e1e14955907ec5330d",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "wizard",
+        "stepper"
+      ],
+      "dependencies": [
+        "icons",
+        "spinner",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "navbar",
+      "name": "Navbar",
+      "description": "Three-zone sticky header shell with bordered/glass/elevated finishes.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/navbar/1.0.0.json",
+          "channel": "stable",
+          "checksum": "fc9b891ceefda56b26ada9bf14f7ea9b05a4f0a71669737af1d862a192f0ee04",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "header"
+      ],
+      "dependencies": [
+        "drawer",
+        "icons",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "navigation-menu",
+      "name": "NavigationMenu",
+      "description": "Structured top-level navigation menu panels alongside MorphingMenu and responsive MobileNav.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/navigation-menu/1.0.0.json",
+          "channel": "stable",
+          "checksum": "deaefe8a6d3f29d77f9736b5552e8489bbc0d288169dadc4783713ed2651d825",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "menu"
+      ],
+      "dependencies": [
+        "drawer",
+        "hooks",
+        "icons",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "nested-navigation",
+      "name": "NestedNavigation",
+      "description": "Recursive multi-level tree navigation with automatic active ancestor expansion.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/nested-navigation/1.0.0.json",
+          "channel": "stable",
+          "checksum": "01109ea83fae815f67840bf3faf1c9480f453c4c9ea5237d08f0fa37301da164",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "tree"
+      ],
+      "dependencies": [
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "notification",
+      "name": "Notification",
+      "description": "Structured inbox notification cards and NotificationCenter feed.",
+      "category": "feedback",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/notification/1.0.0.json",
+          "channel": "stable",
+          "checksum": "ea74ed7e2c516e757a49de377512dc6ed17261b852f2df87b312c2f17c3cc5cd",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "feedback",
+        "inbox"
+      ],
+      "dependencies": [
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "description": "Windowed page navigation with smart ellipsis truncation.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/pagination/1.0.0.json",
+          "channel": "stable",
+          "checksum": "7531ee7045d2417f6fdad3a11f6714b444c3fa93a278a2ae282089dc335d8e70",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "paging"
+      ],
+      "dependencies": [
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "particle-canvas",
+      "name": "ParticleCanvas",
+      "description": "Token-colored HTML5 canvas constellation with Visibility API pause and ResizeObserver scaling.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/particle-canvas/1.0.0.json",
+          "channel": "stable",
+          "checksum": "3768b2a684555259cf7f673d9917c1352ed2677252192de7dc80f4c6693d1c6e",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "animation",
+        "canvas",
+        "particles"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "password-input",
+      "name": "PasswordInput",
+      "description": "Secret input with visibility toggle and optional live 4-segment strength meter.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/password-input/1.0.0.json",
+          "channel": "stable",
+          "checksum": "847437c76d201e45e34a429288b2c16744e908880f06661a212684c427ddf499",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "auth",
+        "security"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "perspective-card",
+      "name": "PerspectiveCard",
+      "description": "Multi-depth 3D tilt container with nested PerspectiveLayer parallax offsets.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/perspective-card/1.0.0.json",
+          "channel": "stable",
+          "checksum": "86f81c3aac96552495d04fd9c3feb8e66aa4cb75f6d505dee1c45bfa09c77d8b",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "magnetic-card"
+      ],
+      "tags": [
+        "animation",
+        "3d",
+        "card"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "pie-donut-chart",
+      "name": "PieChart",
+      "description": "Accessible radial pie and donut charts with center KPI summary.",
+      "category": "data-visualization",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/pie-donut-chart/1.0.0.json",
+          "channel": "stable",
+          "checksum": "17e982e72e03bcb7ac94fe1f6f3ea305e484d8ec477eaa82afb3419627fee35c",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "chart",
+        "pie",
+        "donut"
+      ],
+      "dependencies": [
+        "chart-primitive",
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "description": "Origin-aware floating surface anchored to any interactive trigger.",
+      "category": "feedback",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/popover/1.0.0.json",
+          "channel": "stable",
+          "checksum": "d1f0ae9078ba24dbae52ab8e4f2ea21476a700f3159befde0b5016b98c165a80",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "overlay",
+        "floating"
+      ],
+      "dependencies": [
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "primitives",
+      "name": "Tessera Primitives",
+      "description": "Headless WAI-ARIA primitives (Dialog, Popover, Menu, Select, Tabs, FocusScope, Floating, Slot).",
+      "category": "core",
+      "type": "primitive",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/primitives/1.0.0.json",
+          "channel": "stable",
+          "checksum": "0b738b3992adca3fb3794be24f2090ad6dcdafe1c6e1955a151c8aac30e20984",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "primitives",
+        "aria",
+        "headless"
+      ],
+      "dependencies": [
+        "utils",
+        "hooks",
+        "tessera-core"
+      ],
+      "externalDependencies": {
+        "@floating-ui/dom": "^1.8.0"
+      },
+      "motionTier": "none",
+      "fileCount": 22
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "description": "Determinate and indeterminate progress indicator across bar, ring, and segmented variants.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/progress/1.0.0.json",
+          "channel": "stable",
+          "checksum": "325b276c6b06952565ea39c401fc61e31063289b1f9cc028b773c536af0aedea",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "status",
+        "meter"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "radio-group",
+      "name": "RadioGroup",
+      "description": "Roving-focus mutually exclusive choice group in default, card, and segmented variants.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/radio-group/1.0.0.json",
+          "channel": "stable",
+          "checksum": "8325eb23d4596a0152c67bea44f2fcc6aa740243b4ce0520b00960b422c1a356",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "choice"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "resizable-panels",
+      "name": "ResizablePanels",
+      "description": "Pointer-draggable and keyboard-resizable split panes.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/resizable-panels/1.0.0.json",
+          "channel": "stable",
+          "checksum": "4c70b02d3a019d99a34f9eb5edb632b11be24166984fb76b4fb0394dcb2631cf",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "split"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "scroll-area",
+      "name": "ScrollArea",
+      "description": "Keyboard-focusable styled scrolling region.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/scroll-area/1.0.0.json",
+          "channel": "stable",
+          "checksum": "c2792948e7f61d6169f013534ff30d5f7e275cad22e14cc4dcc74c33247e1dbe",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "scroll"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "scroll-storytelling",
+      "name": "ScrollStorytelling",
+      "description": "Sticky narrative stage synced via IntersectionObserver and accessible keyboard step tabs.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/scroll-storytelling/1.0.0.json",
+          "channel": "stable",
+          "checksum": "e920a272320fd8e0c23d172a8fe5fca65e4154911642bb0579d12e539d8e72bd",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "animation",
+        "scroll"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "search-input",
+      "name": "SearchInput",
+      "description": "Search field with Escape-to-clear, shortcut badge hint, and async loading spinner.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/search-input/1.0.0.json",
+          "channel": "stable",
+          "checksum": "f5e3942ec8fdf52959c2a6bd56bdce18cccabca647d9e0c40484ed66e500deff",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "search"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "icons",
+        "spinner",
+        "tessera-styles",
+        "typography",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "description": "Keyboard-navigable dropdown listbox with typeahead, groups, labels, and Floating UI portal positioning.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/select/1.0.0.json",
+          "channel": "stable",
+          "checksum": "d4a836716547281fadcea39f5a7f576716124b99e9de681d9a63dc266bbce274",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "dropdown"
+      ],
+      "dependencies": [
+        "form-context",
+        "icons",
+        "motion",
+        "primitives",
+        "spinner",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "separator",
+      "name": "Separator",
+      "description": "Horizontal or vertical hairline divider with ARIA separator semantics.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/separator/1.0.0.json",
+          "channel": "stable",
+          "checksum": "ba079770a91719e5dffbedd68f9900fff7c34c26e00774fd753f206340c7c1f8",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "divider",
+        "layout"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "description": "Collapsible application rail sidebar with grouped links and automatic mobile drawer.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/sidebar/1.0.0.json",
+          "channel": "stable",
+          "checksum": "782e70bee0fed9367ae139d88e5fd2faa1d3c9f709f4e6bbf5e87f692a5c7b2f",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "navigation",
+        "shell",
+        "drawer"
+      ],
+      "dependencies": [
+        "drawer",
+        "hooks",
+        "icons",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "description": "Reduced-motion-safe placeholder surfaces for text lines, avatars, and cards.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/skeleton/1.0.0.json",
+          "channel": "stable",
+          "checksum": "0e6a56e2243d291e12bc54ce348b17f43332746012fe0af8067201c9dbc0ea7f",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "loading",
+        "placeholder"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "description": "Single-thumb and dual-thumb range slider with marks and full keyboard stepping.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/slider/1.0.0.json",
+          "channel": "stable",
+          "checksum": "f5ef846272c367549b6d7f69aa6df51c2b1e6c86326e9ac32d2fd07fd6a411b4",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "range"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "sparkline",
+      "name": "Sparkline",
+      "description": "Compact inline SVG trend indicator in line, area, and bar modes.",
+      "category": "dashboard-components",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/sparkline/1.0.0.json",
+          "channel": "stable",
+          "checksum": "579fb6938d171232b8892bc9ff9a18493093927cadc79d47ed3bb1b7ea350a94",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "dashboard",
+        "sparkline",
+        "kpi"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "spinner",
+      "name": "Spinner",
+      "description": "Accessible live status indicator in ring, dots, and bars variants.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/spinner/1.0.0.json",
+          "channel": "stable",
+          "checksum": "18fccd7296e076c711a86d08837a5a3c5ab16929c4b627b4168687f780cd07cc",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "loading",
+        "status"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "split-view",
+      "name": "SplitView",
+      "description": "Collapsible dual-pane master-detail view with draggable/keyboard splitter.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/split-view/1.0.0.json",
+          "channel": "stable",
+          "checksum": "4c1e8a3926ebbd69716e38b3761345eeaebe1a1d20407ee09d11a473e1d5ad75",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "split"
+      ],
+      "dependencies": [
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "spotlight-card",
+      "name": "SpotlightCard",
+      "description": "Cursor-reactive radial spotlight surface using rAF CSS custom property updates and reduced-motion fallback.",
+      "category": "signature-animations",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/spotlight-card/1.0.0.json",
+          "channel": "stable",
+          "checksum": "ce2603ab1824e1baf0b75d751ea2dddfcebb10ae020a80aa40983d7a55829940",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "animated-card"
+      ],
+      "tags": [
+        "animation",
+        "spotlight",
+        "card"
+      ],
+      "dependencies": [
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-2-physics",
+      "fileCount": 1
+    },
+    {
+      "id": "stack",
+      "name": "Stack",
+      "description": "Flex spacing primitive with HStack, VStack, and Box.",
+      "category": "layout",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/stack/1.0.0.json",
+          "channel": "stable",
+          "checksum": "cad462e5111eae1cb0f6067953ae46504dc69b3b2455e6f5f5e461b6697ed3b2",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "layout",
+        "flex"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "state-views",
+      "name": "StateViews",
+      "description": "Accessible EmptyState, LoadingState, and ErrorState feedback views.",
+      "category": "feedback",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/state-views/1.0.0.json",
+          "channel": "stable",
+          "checksum": "ffc981b97cc361a04ae53ea6545b8ccad296ff66263a20f071bd16a1db783a0f",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "empty-state",
+        "loading-state",
+        "error-state"
+      ],
+      "tags": [
+        "feedback",
+        "empty",
+        "loading",
+        "error"
+      ],
+      "dependencies": [
+        "button",
+        "icons",
+        "progress",
+        "skeleton",
+        "spinner",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "description": "Immediate toggle control with accessible label/description pairing and tactile thumb glide.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/switch/1.0.0.json",
+          "channel": "stable",
+          "checksum": "73ab8ab1e2bec7dfe4be2cd7d8903664610638c00e7ac5d8ef5fe86719b8473c",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "toggle"
+      ],
+      "dependencies": [
+        "form-context",
+        "hooks",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "description": "Roving-focus tab bar with pill and underline sliding layout indicator.",
+      "category": "navigation",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/tabs/1.0.0.json",
+          "channel": "stable",
+          "checksum": "118d5f51d8762383a0b1da6b9732b304b704c53111081d77c30fdf8d7507dc80",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "animated-tabs"
+      ],
+      "tags": [
+        "navigation",
+        "tabs",
+        "motion"
+      ],
+      "dependencies": [
+        "hooks",
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "tessera-core",
+      "name": "Tessera Core Provider",
+      "description": "TesseraProvider, ThemeScope, useTesseraConfig, and dev warnings.",
+      "category": "core",
+      "type": "utility",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/tessera-core/1.0.0.json",
+          "channel": "stable",
+          "checksum": "c61aa0fb830252b81af52405b08c126995a01bf86f9c86e4a74b61d2243c01ed",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "core"
+      ],
+      "tags": [
+        "provider",
+        "theme",
+        "core"
+      ],
+      "dependencies": [],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "tessera-styles",
+      "name": "Tessera Base Styles & Tokens",
+      "description": "Semantic OKLCH design tokens, typography scales, motion springs, and base component CSS layer.",
+      "category": "core",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/tessera-styles/1.0.0.json",
+          "channel": "stable",
+          "checksum": "e14c9d1d18c11a1ef98018a62fd9103f1b1462ff1c3a11d87f573caf168f1275",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "css",
+        "tokens",
+        "styles"
+      ],
+      "dependencies": [],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "description": "Multi-line text area supporting autoResize height adjustment and character counter.",
+      "category": "forms",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/textarea/1.0.0.json",
+          "channel": "stable",
+          "checksum": "cbd99d120f72baaa4507414e17b07b6ccc07fb7486cb4754ed1da341833ec683",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "form",
+        "multiline"
+      ],
+      "dependencies": [
+        "form-context",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "theme-aurora",
+      "name": "Aurora Theme",
+      "description": "Polar night surfaces illuminated by boreal emerald and violet-teal accents, cushioned 12px radii, and expressive spring physics.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-aurora/1.0.0.json",
+          "channel": "stable",
+          "checksum": "5b8619093c57ce79fcc058d63d1bbf498496784dc539e645812cbc4e471db19e",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "aurora"
+      ],
+      "tags": [
+        "theme",
+        "dark",
+        "dark",
+        "aurora",
+        "expressive"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-editorial",
+      "name": "Editorial Theme",
+      "description": "Warm stone paper, Fraunces display serif, 2px sharp geometry, and deep crimson-rust ink.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-editorial/1.0.0.json",
+          "channel": "stable",
+          "checksum": "1e92b78f50a46b0a7a9bf7d4a054f4808cf18431a1679d7f9bdbdc49107bf9c5",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "editorial"
+      ],
+      "tags": [
+        "theme",
+        "light",
+        "serif",
+        "warm",
+        "publishing"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-expressive",
+      "name": "Bold Expressive Theme",
+      "description": "Assertive 2px structural borders, high-chroma electric coral-magenta accents, and confident Outfit display weights.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-expressive/1.0.0.json",
+          "channel": "stable",
+          "checksum": "31492b3b4c5f990da73a2af6d3e14502249b0209a465d76fffd6934e3b4e58b9",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "expressive"
+      ],
+      "tags": [
+        "theme",
+        "light"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-forest",
+      "name": "Forest Theme",
+      "description": "Organic sage-stone surfaces, pine-emerald accents, warm amber secondary tones, and grounded editorial legibility.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-forest/1.0.0.json",
+          "channel": "stable",
+          "checksum": "cabfea45c317cfabf85eff1b97bd8ca3e717668fe7a2623e831f1d79a153916e",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "forest"
+      ],
+      "tags": [
+        "theme",
+        "light",
+        "green",
+        "organic",
+        "calm"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-futuristic",
+      "name": "Futuristic Theme",
+      "description": "Precision obsidian-graphite surfaces, Outfit geometric display, chamfered 4px corners, and electric cyan-teal focus.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-futuristic/1.0.0.json",
+          "channel": "stable",
+          "checksum": "715f721c65925b3bb5a523557fba3f15f1ffcdb57cf9a0136de16c084ce98e11",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "futuristic"
+      ],
+      "tags": [
+        "theme",
+        "dark"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-glass",
+      "name": "Glass Theme",
+      "description": "Translucent frosted layers with 16px backdrop blur, specular inset rim highlights, and crisp alpine blue.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-glass/1.0.0.json",
+          "channel": "stable",
+          "checksum": "a33cb4ceadca72c8f72322e927cb52a0937a0072a0f6986aece4861af749cb71",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "glass"
+      ],
+      "tags": [
+        "theme",
+        "light",
+        "translucent",
+        "blur",
+        "frosted"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-high-contrast",
+      "name": "High Contrast Theme",
+      "description": "Pure black/white luminance separation (>= 10:1), thickened 2px focus rings, and explicit borders.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-high-contrast/1.0.0.json",
+          "channel": "stable",
+          "checksum": "ef981cf720af2f9a1bbf9d53d87d6f5a34a2fa6f37cd1e2570ff7f6ad6c92d37",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "high-contrast"
+      ],
+      "tags": [
+        "theme",
+        "light",
+        "a11y",
+        "wcag",
+        "high-contrast"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-luxury",
+      "name": "Luxury Theme",
+      "description": "Deep charcoal & champagne ivory, Fraunces editorial typography, spacious cadence, and burnished bronze accents.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-luxury/1.0.0.json",
+          "channel": "stable",
+          "checksum": "a73ef3e8bf118c823e183f4896d344dbd374b82a5f74fa027d6361234e687544",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "luxury"
+      ],
+      "tags": [
+        "theme",
+        "dark",
+        "champagne",
+        "serif",
+        "spacious"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-midnight",
+      "name": "Midnight Theme",
+      "description": "Deep astronomical navy canvas, luminous cyan-sapphire focal states, compact control cadence, and crisp border contrast.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-midnight/1.0.0.json",
+          "channel": "stable",
+          "checksum": "abddd9cd604dc28a21943b40bb734780bae7aba1f6820c8c5b8e8ca8084231f5",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "midnight"
+      ],
+      "tags": [
+        "theme",
+        "dark",
+        "dark",
+        "navy",
+        "developer"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-minimal",
+      "name": "Minimal Theme",
+      "description": "Cool slate neutrals, crisp 1px borders, restrained flat surfaces, and cobalt signal accents.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-minimal/1.0.0.json",
+          "channel": "stable",
+          "checksum": "6d8b1052e1d804f42de70e01217104bd89914abdac27829924530859929e348c",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "minimal"
+      ],
+      "tags": [
+        "theme",
+        "light",
+        "light",
+        "clean",
+        "default"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-modern-dark",
+      "name": "Modern Dark Theme",
+      "description": "Calibrated graphite dark surfaces with optical tracking compensation, electric sky-blue actions, and smooth settle curves.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-modern-dark/1.0.0.json",
+          "channel": "stable",
+          "checksum": "3308deaa4ebac0d5598220d3c17ea1953eb51371b2c61e9aefbc882625d9166f",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "modern-dark"
+      ],
+      "tags": [
+        "theme",
+        "dark",
+        "dark",
+        "workspace",
+        "ergonomic"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-modern-light",
+      "name": "Modern Light Theme",
+      "description": "Daylight neutral canvas, Plus Jakarta Sans display, structured 8px corners, cobalt-indigo accent, and balanced spring motion.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-modern-light/1.0.0.json",
+          "channel": "stable",
+          "checksum": "d9e69d70b64c7cfee21692138348c9844d746fb691b6f36c649938b4ac504d5d",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "modern-light"
+      ],
+      "tags": [
+        "theme",
+        "light",
+        "daylight",
+        "saas",
+        "balanced"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-neon",
+      "name": "Neon Theme",
+      "description": "High-voltage electric magenta and cyan on deep carbon dark surfaces, taut 2px borders, and snappy spring motion.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-neon/1.0.0.json",
+          "channel": "stable",
+          "checksum": "50c6c1d904d49a41842a84a1a4d8bf97ab21f58659440bd38f5208112f4db90c",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "neon"
+      ],
+      "tags": [
+        "theme",
+        "dark",
+        "dark",
+        "vivid",
+        "kinetic"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-obsidian",
+      "name": "Obsidian Theme",
+      "description": "Ultra-low-luminance volcanic slate, hairline silver borders, sharp 4px architectural corners, and violet-steel accents.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-obsidian/1.0.0.json",
+          "channel": "stable",
+          "checksum": "b87a3416f196644218ba46d24788196c824d21a45f9a907bd067d69d9c5e6c37",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "obsidian"
+      ],
+      "tags": [
+        "theme",
+        "dark",
+        "dark",
+        "minimal",
+        "monolith"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-ocean",
+      "name": "Ocean Theme",
+      "description": "Cool maritime slate surfaces paired with deep cerulean actions, seafoam secondary states, and fluid 10px radii.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-ocean/1.0.0.json",
+          "channel": "stable",
+          "checksum": "a288a955b4e02942c7d075b43a45a0d44885032df12d477f2204d78afb9b226e",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "ocean"
+      ],
+      "tags": [
+        "theme",
+        "light",
+        "cool",
+        "blue",
+        "calm"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-soft",
+      "name": "Soft Dimensional Theme",
+      "description": "Cushioned tonal surfaces, generous 12–16px radii, diffused ambient elevation, and indigo-plum accents.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-soft/1.0.0.json",
+          "channel": "stable",
+          "checksum": "fad4c186797f3b22e65a559d6a47ad13ba9e7e8a962ccbf124a924df2167f8db",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "soft"
+      ],
+      "tags": [
+        "theme",
+        "light"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "theme-sunset",
+      "name": "Sunset Theme",
+      "description": "Sun-warmed alabaster surfaces, burnt tangerine-coral focal accents, dusk plum secondary pairing, and expressive cadence.",
+      "category": "themes",
+      "type": "theme",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "themes/theme-sunset/1.0.0.json",
+          "channel": "stable",
+          "checksum": "69399df3871bc35c4d99a6ff7fbbe0815515da3ef61ba667c2d15cbee57fac6c",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [
+        "sunset"
+      ],
+      "tags": [
+        "theme",
+        "light",
+        "warm",
+        "coral",
+        "expressive"
+      ],
+      "dependencies": [
+        "tessera-styles"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 3
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "description": "Semantic ordered event timeline in vertical, alternating, and horizontal layouts.",
+      "category": "advanced-interactions",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/timeline/1.0.0.json",
+          "channel": "stable",
+          "checksum": "30c9aef474c4a9307b1620c8d535e8ca5f0745d8bc066f8565fbb3c8ba888ef9",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "timeline",
+        "activity"
+      ],
+      "dependencies": [
+        "icons",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "description": "Queued live-region toast system with hover/focus timer pause and undo actions.",
+      "category": "feedback",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/toast/1.0.0.json",
+          "channel": "stable",
+          "checksum": "2ce66e9a9a6ed8c34dda92d7f2a2f86bcef11e883fbfb91ace49b58a87325814",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "feedback",
+        "notification"
+      ],
+      "dependencies": [
+        "icons",
+        "motion",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "description": "Floating pointer/focus micro-label backed by Floating UI collision handling.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/tooltip/1.0.0.json",
+          "channel": "stable",
+          "checksum": "503cec8e5982c0b41ec84cf63e1b43508afdc736127f37ecfdea6b920f2f8daa",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "overlay",
+        "hint"
+      ],
+      "dependencies": [
+        "motion",
+        "primitives",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "tier-1-css",
+      "fileCount": 1
+    },
+    {
+      "id": "tree-view",
+      "name": "TreeView",
+      "description": "WAI-ARIA tree hierarchy with keyboard navigation and tri-state checkable nodes.",
+      "category": "data-display",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/tree-view/1.0.0.json",
+          "channel": "stable",
+          "checksum": "1d5928b1a1bdce4ec64ac7733ffa76304698c4ce57ab8ab802e26e85d3f9a6c1",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "tree",
+        "hierarchy"
+      ],
+      "dependencies": [
+        "icons",
+        "spinner",
+        "state-views",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "typography",
+      "name": "Typography",
+      "description": "Role-driven type hierarchy including Text, Heading, Code, tabular Numeric, Kbd, and Blockquote.",
+      "category": "core",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/typography/1.0.0.json",
+          "channel": "stable",
+          "checksum": "57e684d492c40cd376a15d19b9ba592bfb15e34660d41ee6b278a8611c3a9da4",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "text",
+        "heading",
+        "type"
+      ],
+      "dependencies": [
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "utils",
+      "name": "Tessera Utilities",
+      "description": "Class variance helper (tv), className joiner (cx), composeRefs, mergeProps, and environment checks.",
+      "category": "core",
+      "type": "utility",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/utils/1.0.0.json",
+          "channel": "stable",
+          "checksum": "72f7381bd0ee7177295d1be1f3f39225b925a9fa0c177acaf65d3d1feb79a9ef",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "utility",
+        "cn",
+        "tv"
+      ],
+      "dependencies": [],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    },
+    {
+      "id": "virtualized-list",
+      "name": "VirtualizedList",
+      "description": "Windowed list renderer paired with keyboard-accessible InfiniteScroll.",
+      "category": "data-display",
+      "type": "ui-component",
+      "latestVersion": "1.0.0",
+      "versions": {
+        "1.0.0": {
+          "manifestPath": "components/virtualized-list/1.0.0.json",
+          "channel": "stable",
+          "checksum": "58e6eb866f25e8682e9f562f231b4491d3195176a08e31660c8877ac2ea0571a",
+          "deprecated": false
+        }
+      },
+      "channel": "stable",
+      "aliases": [],
+      "tags": [
+        "list",
+        "virtualized",
+        "infinite-scroll"
+      ],
+      "dependencies": [
+        "spinner",
+        "state-views",
+        "tessera-styles",
+        "utils"
+      ],
+      "externalDependencies": {},
+      "motionTier": "none",
+      "fileCount": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "starter-core",
+      "name": "Starter Core UI",
+      "description": "Essential buttons, inputs, cards, badges, and dialogs.",
+      "items": [
+        "button",
+        "card",
+        "badge",
+        "input",
+        "dialog",
+        "theme-modern-light"
+      ],
+      "theme": "modern-light",
+      "motionMode": "css-only"
+    },
+    {
+      "id": "saas-dashboard",
+      "name": "SaaS Dashboard Kit",
+      "description": "Data table, command palette, metric cards, sidebar, and midnight theme.",
+      "items": [
+        "data-table",
+        "command-palette",
+        "metric-card",
+        "sidebar",
+        "theme-midnight"
+      ],
+      "theme": "midnight",
+      "motionMode": "motion-lazy"
+    },
+    {
+      "id": "marketing-signature",
+      "name": "Signature Motion Suite",
+      "description": "Spotlight card, magnetic button, perspective card, and aurora theme.",
+      "items": [
+        "spotlight-card",
+        "magnetic-button",
+        "perspective-card",
+        "animated-text",
+        "theme-aurora"
+      ],
+      "theme": "aurora",
+      "motionMode": "motion-full"
+    }
+  ],
+  "aliasMap": {
+    "core": "tessera-core",
+    "motion-presets": "motion",
+    "animated-tabs": "tabs",
+    "empty-state": "state-views",
+    "loading-state": "state-views",
+    "error-state": "state-views",
+    "animated-card": "spotlight-card",
+    "animated-button": "magnetic-button",
+    "magnetic-card": "perspective-card",
+    "minimal": "theme-minimal",
+    "editorial": "theme-editorial",
+    "soft": "theme-soft",
+    "futuristic": "theme-futuristic",
+    "glass": "theme-glass",
+    "luxury": "theme-luxury",
+    "expressive": "theme-expressive",
+    "high-contrast": "theme-high-contrast",
+    "modern-light": "theme-modern-light",
+    "modern-dark": "theme-modern-dark",
+    "midnight": "theme-midnight",
+    "aurora": "theme-aurora",
+    "obsidian": "theme-obsidian",
+    "neon": "theme-neon",
+    "ocean": "theme-ocean",
+    "forest": "theme-forest",
+    "sunset": "theme-sunset"
+  }
+}

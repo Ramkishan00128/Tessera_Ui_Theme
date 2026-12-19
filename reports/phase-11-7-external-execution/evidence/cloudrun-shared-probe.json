@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-12-19T06:30:12.624Z",
+  "origin": "https://ais-pre-44cw2wt3jjq62dejjgiyze-963791892992.asia-northeast1.run.app",
+  "authUsed": false,
+  "classification": "FAILED_NOT_FOUND",
+  "summaryReason": "Origin returned 404 (root=404, health=404)",
+  "rootProbe": {
+    "status": 404,
+    "locationPath": null,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+      "content-length": "0",
+      "content-type": "text/html; charset=UTF-8",
+      "date": "Sat, 19 Dec 2026 06:30:12 GMT",
+      "server": "Google Frontend"
+    }
+  },
+  "healthProbe": {
+    "status": 404,
+    "validJson": false,
+    "payload": null,
+    "headers": {
+      "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+      "content-length": "0",
+      "content-type": "text/html; charset=UTF-8",
+      "date": "Sat, 19 Dec 2026 06:30:12 GMT",
+      "server": "Google Frontend"
+    }
+  },
+  "assetProbe": null,
+  "httpRedirectProbe": {
+    "status": 404,
+    "locationPath": null
+  },
+  "headerAudit": {
+    "content-security-policy": null,
+    "strict-transport-security": null,
+    "x-content-type-options": null,
+    "referrer-policy": null,
+    "permissions-policy": null,
+    "cache-control-root": null,
+    "cache-control-health": null,
+    "cache-control-asset": null,
+    "access-control-allow-origin": null
+  }
+}

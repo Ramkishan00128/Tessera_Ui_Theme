@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "separator",
+  "name": "Separator",
+  "description": "Horizontal or vertical hairline divider with ARIA separator semantics.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "divider",
+    "layout"
+  ],
+  "exports": [
+    "Separator",
+    "SeparatorProps"
+  ],
+  "files": [
+    {
+      "path": "components/separator/separator.tsx",
+      "target": "components/ui/separator.tsx",
+      "type": "component",
+      "content": "import { type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface SeparatorProps extends HTMLAttributes<HTMLDivElement> {\n  orientation?: 'horizontal' | 'vertical';\n  decorative?: boolean;\n  variant?: 'solid' | 'dashed' | 'subtle';\n  label?: ReactNode;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Separator({\n  orientation = 'horizontal',\n  decorative = true,\n  variant = 'solid',\n  label,\n  className,\n  ref,\n  ...rest\n}: SeparatorProps) {\n  if (label && orientation === 'horizontal') {\n    return (\n      <div\n        ref={ref}\n        role={decorative ? 'none' : 'separator'}\n        aria-orientation={decorative ? undefined : orientation}\n        className={cx('ts-separator-labeled', `ts-separator--${variant}`, className)}\n        {...rest}\n      >\n        <span className=\"ts-separator-line\" aria-hidden=\"true\" />\n        <span className=\"ts-separator-label\">{label}</span>\n        <span className=\"ts-separator-line\" aria-hidden=\"true\" />\n      </div>\n    );\n  }\n\n  return (\n    <div\n      ref={ref}\n      role={decorative ? 'none' : 'separator'}\n      aria-orientation={decorative ? undefined : orientation}\n      data-orientation={orientation}\n      className={cx(\n        'ts-separator',\n        `ts-separator--${orientation}`,\n        `ts-separator--${variant}`,\n        className,\n      )}\n      {...rest}\n    />\n  );\n}\n",
+      "sha256": "eaf680b7deeaf2fde43ea21f485bce9d729115f8ccdd538f24d5092983a4cfb3",
+      "size": 1400,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add separator",
+    "Import from '@/components/ui/separator'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "ba079770a91719e5dffbedd68f9900fff7c34c26e00774fd753f206340c7c1f8"
+}

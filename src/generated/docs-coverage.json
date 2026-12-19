@@ -1,0 +1,127 @@
+{
+  "generatedAt": "2026-12-18T06:22:46.270Z",
+  "registryVersion": "1.0.0",
+  "totalPackages": 15,
+  "totalApiSymbols": 1083,
+  "totalPropsExtracted": 2943,
+  "totalRegistryItems": 113,
+  "completeness": {
+    "complete": 20,
+    "partial": 92,
+    "incomplete": 1
+  },
+  "byCategory": {
+    "core": 17,
+    "signature-animations": 12,
+    "forms": 16,
+    "navigation": 10,
+    "feedback": 8,
+    "layout": 9,
+    "data-display": 4,
+    "advanced-interactions": 10,
+    "data-visualization": 6,
+    "dashboard-components": 2,
+    "themes": 17,
+    "blocks": 2
+  },
+  "metrics": {
+    "withDescription": 113,
+    "withExtractedProps": 90,
+    "withManifestExamples": 20,
+    "withAccessibilityNotes": 109,
+    "withPackageExport": 111,
+    "withInteractivePreview": 76
+  },
+  "packagesSummary": [
+    {
+      "name": "@tessera-ui/cli",
+      "version": "1.0.0",
+      "symbolCount": 21,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/components",
+      "version": "0.1.0",
+      "symbolCount": 483,
+      "subpathCount": 41
+    },
+    {
+      "name": "@tessera-ui/core",
+      "version": "0.1.0",
+      "symbolCount": 13,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/dependency-resolver",
+      "version": "0.1.0",
+      "symbolCount": 15,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/hooks",
+      "version": "0.1.0",
+      "symbolCount": 15,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/icons",
+      "version": "0.1.0",
+      "symbolCount": 53,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/installer",
+      "version": "0.1.0",
+      "symbolCount": 19,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/motion",
+      "version": "0.1.0",
+      "symbolCount": 57,
+      "subpathCount": 4
+    },
+    {
+      "name": "@tessera-ui/primitives",
+      "version": "0.1.0",
+      "symbolCount": 165,
+      "subpathCount": 12
+    },
+    {
+      "name": "@tessera-ui/project-detector",
+      "version": "0.1.0",
+      "symbolCount": 7,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/registry",
+      "version": "0.1.0",
+      "symbolCount": 22,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/registry-schema",
+      "version": "0.1.0",
+      "symbolCount": 60,
+      "subpathCount": 1
+    },
+    {
+      "name": "@tessera-ui/themes",
+      "version": "0.1.0",
+      "symbolCount": 66,
+      "subpathCount": 19
+    },
+    {
+      "name": "@tessera-ui/tokens",
+      "version": "0.1.0",
+      "symbolCount": 60,
+      "subpathCount": 4
+    },
+    {
+      "name": "@tessera-ui/utils",
+      "version": "0.1.0",
+      "symbolCount": 27,
+      "subpathCount": 1
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "chart-primitive",
+  "name": "ChartPrimitive",
+  "description": "Shared token-driven SVG chart scales, legends, tooltips, and accessible HTML table view.",
+  "category": "data-visualization",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "chart",
+    "a11y"
+  ],
+  "exports": [
+    "ChartContainer",
+    "InteractiveLegend",
+    "DataTooltip",
+    "AccessibleChartTable"
+  ],
+  "files": [
+    {
+      "path": "components/chart-primitive/chart-primitive.tsx",
+      "target": "components/ui/chart-primitive.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from 'react';\nimport { BarChartIcon, TableIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\nimport { EmptyState, ErrorState, LoadingState } from '../feedback/StateViews.tsx';\n\nexport const CHART_SERIES_COLORS = [\n  'var(--ts-chart-1, var(--ts-accent-solid))',\n  'var(--ts-chart-2, var(--ts-info-solid))',\n  'var(--ts-chart-3, var(--ts-success-solid))',\n  'var(--ts-chart-4, var(--ts-warning-solid))',\n  'var(--ts-chart-5, var(--ts-danger-solid))',\n] as const;\n\nexport function resolveSeriesColor(index: number, explicit?: string): string {\n  return explicit ?? CHART_SERIES_COLORS[index % CHART_SERIES_COLORS.length]!;\n}\n\nexport interface ChartSeries {\n  key: string;\n  label: string;\n  color?: string;\n}\n\nexport type ChartDatum = Record<string, string | number>;\n\nexport interface DataTooltipItem {\n  key: string;\n  label: string;\n  value: string | number;\n  color: string;\n}\n\nexport interface DataTooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {\n  title: ReactNode;\n  items: readonly DataTooltipItem[];\n  visible?: boolean;\n}\n\nexport function DataTooltip({\n  title,\n  items,\n  visible = true,\n  className,\n  ...rest\n}: DataTooltipProps) {\n  if (!visible || items.length === 0) return null;\n\n  return (\n    <div role=\"status\" aria-live=\"polite\" className={cx('ts-chart-tooltip', className)} {...rest}>\n      <div className=\"ts-chart-tooltip-title\">{title}</div>\n      <div className=\"ts-chart-tooltip-list\">\n        {items.map((item) => (\n          <div key={item.key} className=\"ts-chart-tooltip-row\">\n            <span className=\"ts-chart-legend-swatch\" style={{ backgroundColor: item.color }} />\n            <span className=\"ts-chart-tooltip-label\">{item.label}</span>\n            <span className=\"ts-chart-tooltip-value ts-numeric\">{item.value}</span>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n}\n\nexport interface InteractiveLegendItem {\n  key: string;\n  label: string;\n  color: string;\n  value?: string | number;\n}\n\nexport interface InteractiveLegendProps extends HTMLAttributes<HTMLDivElement> {\n  items: readonly InteractiveLegendItem[];\n  hiddenKeys: readonly string[];\n  onToggleKey: (key: string) => void;\n}\n\nexport function InteractiveLegend({\n  items,\n  hiddenKeys,\n  onToggleKey,\n  className,\n  ...rest\n}: InteractiveLegendProps) {\n  const hiddenSet = new Set(hiddenKeys);\n  return (\n    <div\n      role=\"group\"\n      aria-label=\"Chart series legend\"\n      className={cx('ts-chart-legend', className)}\n      {...rest}\n    >\n      {items.map((item) => {\n        const hidden = hiddenSet.has(item.key);\n        return (\n          <button\n            key={item.key}\n            type=\"button\"\n            aria-pressed={!hidden}\n            className={cx('ts-chart-legend-item', hidden && 'ts-chart-legend-item--hidden')}\n            onClick={() => onToggleKey(item.key)}\n          >\n            <span\n              className=\"ts-chart-legend-swatch\"\n              style={{ backgroundColor: item.color }}\n              aria-hidden=\"true\"\n            />\n            <span className=\"ts-chart-legend-label\">{item.label}</span>\n            {item.value !== undefined && (\n              <span className=\"ts-chart-legend-val ts-numeric\">{item.value}</span>\n            )}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n\nexport interface AccessibleChartTableProps {\n  caption: string;\n  categoryLabel: string;\n  data: readonly ChartDatum[];\n  categoryKey: string;\n  series: readonly ChartSeries[];\n  formatValue?: (val: number) => string;\n}\n\nexport function AccessibleChartTable({\n  caption,\n  categoryLabel,\n  data,\n  categoryKey,\n  series,\n  formatValue = (val) => val.toLocaleString(),\n}: AccessibleChartTableProps) {\n  return (\n    <div className=\"ts-chart-table-wrap\">\n      <table className=\"ts-table ts-chart-table\">\n        <caption className=\"ts-sr-only\">{caption}</caption>\n        <thead className=\"ts-table-head\">\n          <tr>\n            <th scope=\"col\" className=\"ts-table-header-cell\">\n              {categoryLabel}\n            </th>\n            {series.map((s) => (\n              <th key={s.key} scope=\"col\" className=\"ts-table-header-cell ts-table-cell--right\">\n                {s.label}\n              </th>\n            ))}\n          </tr>\n        </thead>\n        <tbody className=\"ts-table-body\">\n          {data.map((row, idx) => (\n            <tr key={`${String(row[categoryKey] ?? idx)}-${idx}`} className=\"ts-table-row\">\n              <td className=\"ts-table-cell\">{String(row[categoryKey] ?? '')}</td>\n              {series.map((s) => {\n                const raw = Number(row[s.key] ?? 0);\n                return (\n                  <td key={s.key} className=\"ts-table-cell ts-table-cell--right ts-numeric\">\n                    {formatValue(raw)}\n                  </td>\n                );\n              })}\n            </tr>\n          ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n\nexport interface ChartContainerProps extends Omit<\n  HTMLAttributes<HTMLDivElement>,\n  'title' | 'children'\n> {\n  title?: ReactNode;\n  description?: ReactNode;\n  loading?: boolean;\n  error?: string | ReactNode;\n  onRetry?: () => void;\n  empty?: boolean;\n  emptyTitle?: string;\n  showTableToggle?: boolean;\n  tableView?: boolean;\n  onTableViewChange?: (showTable: boolean) => void;\n  accessibleTable?: ReactNode;\n  legend?: ReactNode;\n  tooltip?: ReactNode;\n  children: (size: { width: number }) => ReactNode;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function ChartContainer({\n  title,\n  description,\n  loading = false,\n  error,\n  onRetry,\n  empty = false,\n  emptyTitle = 'No chart data',\n  showTableToggle = true,\n  tableView: controlledTableView,\n  onTableViewChange,\n  accessibleTable,\n  legend,\n  tooltip,\n  className,\n  children,\n  ref,\n  ...rest\n}: ChartContainerProps) {\n  const [uncontrolledTableView, setUncontrolledTableView] = useState(false);\n  const [width, setWidth] = useState(560);\n  const canvasWrapRef = useRef<HTMLDivElement | null>(null);\n\n  const tableView = controlledTableView ?? uncontrolledTableView;\n\n  const setTableView = (next: boolean) => {\n    if (controlledTableView === undefined) setUncontrolledTableView(next);\n    onTableViewChange?.(next);\n  };\n\n  useEffect(() => {\n    const el = canvasWrapRef.current;\n    if (!el) return;\n    const measure = () => {\n      if (el.clientWidth > 0) setWidth(el.clientWidth);\n    };\n    measure();\n    if (typeof ResizeObserver === 'undefined') return;\n    const obs = new ResizeObserver(measure);\n    obs.observe(el);\n    return () => obs.disconnect();\n  }, []);\n\n  return (\n    <section ref={ref} className={cx('ts-chart-card', className)} {...rest}>\n      {(title || description || (showTableToggle && accessibleTable)) && (\n        <header className=\"ts-chart-header\">\n          <div className=\"ts-chart-titles\">\n            {title && <h3 className=\"ts-chart-title\">{title}</h3>}\n            {description && <p className=\"ts-chart-desc\">{description}</p>}\n          </div>\n\n          {showTableToggle && accessibleTable && (\n            <button\n              type=\"button\"\n              aria-pressed={tableView}\n              className=\"ts-chart-table-toggle\"\n              onClick={() => setTableView(!tableView)}\n            >\n              {tableView ? <BarChartIcon size={14} /> : <TableIcon size={14} />}\n              <span>{tableView ? 'Chart view' : 'Data table'}</span>\n            </button>\n          )}\n        </header>\n      )}\n\n      {error ? (\n        <ErrorState\n          size=\"sm\"\n          title=\"Chart render error\"\n          description={typeof error === 'string' ? error : 'Unable to compute chart geometry.'}\n          onRetry={onRetry}\n        />\n      ) : loading ? (\n        <LoadingState size=\"sm\" mode=\"skeleton\" title=\"Computing series...\" />\n      ) : empty ? (\n        <EmptyState\n          size=\"sm\"\n          title={emptyTitle}\n          description=\"Provide data points to render chart.\"\n        />\n      ) : tableView && accessibleTable ? (\n        accessibleTable\n      ) : (\n        <div ref={canvasWrapRef} className=\"ts-chart-canvas-wrap\">\n          {children({ width })}\n          {tooltip && <div className=\"ts-chart-tooltip-slot\">{tooltip}</div>}\n        </div>\n      )}\n\n      {!loading && !error && !empty && !tableView && legend}\n    </section>\n  );\n}\n",
+      "sha256": "581802ef4f47ab3309ee0332f47a831594123a4ff90a9fac2bc73bd77edc79ae",
+      "size": 8359,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "state-views",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add chart-primitive",
+    "Import from '@/components/ui/chart-primitive'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "61aae19674807b28cdc0fc7217ae4910456e72d38c6815b2c5019e0635f46240"
+}

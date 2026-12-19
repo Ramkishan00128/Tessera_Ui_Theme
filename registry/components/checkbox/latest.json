@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "checkbox",
+  "name": "Checkbox",
+  "description": "Tri-state boolean control supporting checked, unchecked, indeterminate, and card presentation.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "boolean"
+  ],
+  "exports": [
+    "Checkbox",
+    "CheckboxProps"
+  ],
+  "files": [
+    {
+      "path": "components/checkbox/checkbox.tsx",
+      "target": "components/ui/checkbox.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type ReactNode } from 'react';\nimport { useId } from '@tessera-ui/hooks';\nimport { CheckIcon, MinusIcon } from '@tessera-ui/icons';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport {\n  Checkbox as PrimitiveCheckbox,\n  CheckboxIndicator as PrimitiveCheckboxIndicator,\n  type CheckboxProps as PrimitiveCheckboxProps,\n} from '@tessera-ui/primitives';\nimport { cx } from '@tessera-ui/utils';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport interface CheckboxProps extends Omit<PrimitiveCheckboxProps, 'children'> {\n  label?: ReactNode;\n  description?: ReactNode;\n  size?: 'sm' | 'md' | 'lg';\n  variant?: 'default' | 'card';\n  invalid?: boolean;\n}\n\nexport function Checkbox({\n  id,\n  label,\n  description,\n  size = 'md',\n  variant = 'default',\n  invalid,\n  disabled,\n  required,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  checked,\n  ...rest\n}: CheckboxProps) {\n  const field = useFormFieldContext();\n  const autoId = useId();\n  const checkboxId = id ?? (label ? autoId : (field?.id ?? autoId));\n  const { reducedMotion, enabled } = useMotionConfig();\n  const isStatic = reducedMotion || !enabled;\n\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? false);\n  const isRequired = Boolean(required ?? field?.required ?? false);\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  const control = (\n    <PrimitiveCheckbox\n      id={checkboxId}\n      checked={checked}\n      disabled={isDisabled}\n      required={isRequired}\n      aria-invalid={isInvalid || undefined}\n      aria-describedby={describedBy}\n      data-motion-reduced={isStatic ? 'true' : undefined}\n      className={cx(\n        'ts-checkbox',\n        `ts-checkbox--${size}`,\n        isInvalid && 'ts-checkbox--invalid',\n        !label && className,\n      )}\n      {...rest}\n    >\n      <PrimitiveCheckboxIndicator className=\"ts-checkbox-indicator\">\n        {checked === 'indeterminate' ? (\n          <MinusIcon size={size === 'sm' ? 11 : 13} />\n        ) : (\n          <CheckIcon size={size === 'sm' ? 11 : 13} />\n        )}\n      </PrimitiveCheckboxIndicator>\n    </PrimitiveCheckbox>\n  );\n\n  if (!label && !description) {\n    return control;\n  }\n\n  return (\n    <div\n      className={cx(\n        'ts-choice-row',\n        variant === 'card' && 'ts-choice-row--card',\n        isDisabled && 'ts-choice-row--disabled',\n        className,\n      )}\n    >\n      {control}\n      <div className=\"ts-choice-text\">\n        {label && (\n          <label htmlFor={checkboxId} className=\"ts-choice-label\">\n            {label}\n          </label>\n        )}\n        {description && <span className=\"ts-choice-desc\">{description}</span>}\n      </div>\n    </div>\n  );\n}\n",
+      "sha256": "134d31d0b71cdce5a85eda5c20b61afc535a6d606d9e1861566970717a6b8c37",
+      "size": 2779,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "icons",
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add checkbox",
+    "Import from '@/components/ui/checkbox'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "f33e2db7921c8a6b2ff2495c86b448d35444f38d872f7defa49d0e7092f769fa"
+}

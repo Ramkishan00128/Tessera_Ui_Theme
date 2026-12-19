@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+@import '../packages/themes/dist/all.css';
+@import '../packages/tokens/dist/tailwind-v4.css';
+@import '../packages/components/src/styles.css';
+@import '../packages/motion/src/springs.css';
+
+@layer base {
+  html,
+  body {
+    background-color: var(--ts-bg-canvas);
+    color: var(--ts-ink-primary);
+    font-family: var(--ts-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  *::selection {
+    background-color: color-mix(in oklch, var(--ts-accent-solid) 26%, transparent);
+    color: var(--ts-ink-primary);
+  }
+
+  *:focus-visible {
+    outline: var(--ts-focus-ring-width, 2px) solid var(--ts-focus-ring);
+    outline-offset: var(--ts-focus-ring-offset, 2px);
+  }
+}
+
+@layer components {
+  /* Token-native subtle architectural grid + radial light framing for the platform hero */
+  .ts-docs-hero-bg {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--ts-bg-canvas);
+    background-image:
+      radial-gradient(
+        ellipse 68% 58% at 18% 0%,
+        color-mix(in oklch, var(--ts-accent-solid) 11%, transparent) 0%,
+        transparent 72%
+      ),
+      radial-gradient(
+        ellipse 52% 48% at 88% 12%,
+        color-mix(in oklch, var(--ts-accent-solid) 7%, transparent) 0%,
+        transparent 70%
+      );
+  }
+
+  .ts-docs-hero-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklch, var(--ts-border-subtle) 58%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklch, var(--ts-border-subtle) 58%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 84% 72% at 50% 18%, #000 18%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 84% 72% at 50% 18%, #000 18%, transparent 78%);
+  }
+
+  /* Refined display headline optical tuning that respects every theme's display font */
+  .ts-docs-hero-title {
+    margin: 0;
+    font-family: var(--ts-font-display);
+    font-size: clamp(2.15rem, 3.85vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: calc(-0.032em + var(--ts-dark-tracking-offset, 0em));
+    text-wrap: balance;
+    color: var(--ts-ink-primary);
+  }
+
+  .ts-docs-hero-title-sub {
+    display: block;
+    margin-top: 0.16em;
+    font-weight: 500;
+    letter-spacing: calc(-0.024em + var(--ts-dark-tracking-offset, 0em));
+    color: color-mix(in oklch, var(--ts-ink-secondary) 86%, var(--ts-accent-ink) 14%);
+  }
+
+  /* Crisp page-level heading lockup for secondary portal views */
+  .ts-docs-page-title {
+    margin: 0;
+    font-family: var(--ts-font-display);
+    font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: calc(-0.026em + var(--ts-dark-tracking-offset, 0em));
+    text-wrap: balance;
+    color: var(--ts-ink-primary);
+  }
+
+  /* Subtle top edge sheen on elevated workbench surfaces */
+  .ts-docs-workbench {
+    background-color: var(--ts-bg-surface);
+    border: 1px solid var(--ts-border-subtle);
+    border-radius: var(--ts-radius-xl, var(--ts-radius-surface, 0.875rem));
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, var(--ts-ink-primary) 7%, transparent),
+      0 20px 50px -28px color-mix(in oklch, var(--ts-ink-primary) 18%, transparent);
+  }
+
+  .dark .ts-docs-workbench,
+  [data-color-scheme='dark'] .ts-docs-workbench {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklch, #fff 8%, transparent),
+      0 24px 60px -28px rgb(0 0 0 / 0.55);
+  }
+
+  /* Smooth compositor-only tile hover for interactive navigation cards */
+  .ts-docs-tile {
+    background-color: var(--ts-bg-surface);
+    border: 1px solid var(--ts-border-subtle);
+    border-radius: var(--ts-radius-lg, 0.75rem);
+    transition:
+      border-color 160ms var(--ts-ease-standard, ease),
+      background-color 160ms var(--ts-ease-standard, ease),
+      transform 160ms var(--ts-ease-standard, ease);
+  }
+
+  .ts-docs-tile:hover {
+    border-color: color-mix(in oklch, var(--ts-accent-solid) 42%, var(--ts-border-default));
+    background-color: color-mix(in oklch, var(--ts-bg-elevated) 72%, var(--ts-bg-surface));
+    transform: translateY(-2px);
+  }
+
+  .ts-docs-header {
+    background-color: color-mix(in oklch, var(--ts-bg-surface) 92%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .ts-docs-kbd {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--ts-radius-xs, 0.25rem);
+    border: 1px solid var(--ts-border-subtle);
+    background-color: var(--ts-bg-muted);
+    padding: 0.1rem 0.35rem;
+    font-family: var(--ts-font-mono);
+    font-size: 11px;
+    line-height: 1.1;
+    color: var(--ts-ink-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-docs-tile,
+  .ts-docs-tile:hover {
+    transition: none;
+    transform: none;
+  }
+}

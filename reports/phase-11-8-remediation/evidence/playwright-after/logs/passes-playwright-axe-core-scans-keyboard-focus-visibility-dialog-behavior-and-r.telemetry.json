@@ -1,0 +1,9 @@
+{
+  "testTitle": "passes Playwright axe-core scans, keyboard/focus visibility, dialog behavior, and reduced-motion tokens",
+  "targetOrigin": "http://127.0.0.1:4173",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "networkFailures": [],
+  "externalFontHosts": ["fonts.googleapis.com", "fonts.gstatic.com"],
+  "unexpectedExternalHosts": []
+}

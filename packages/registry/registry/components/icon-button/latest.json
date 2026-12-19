@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "icon-button",
+  "name": "IconButton",
+  "description": "Square or circular accessible icon trigger requiring an explicit accessible label.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "action",
+    "icon"
+  ],
+  "exports": [
+    "IconButton",
+    "IconButtonProps"
+  ],
+  "files": [
+    {
+      "path": "components/icon-button/icon-button.tsx",
+      "target": "components/ui/icon-button.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useRef,\n  type ButtonHTMLAttributes,\n  type CSSProperties,\n  type PointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport {\n  toMotionCssVars,\n  useMotionConfig,\n  useSafeAnimationFrame,\n  type MotionOverrideConfig,\n  type MotionPresetName,\n} from '@tessera-ui/motion';\nimport { Slot } from '@tessera-ui/primitives';\nimport { composeRefs, cx, tv } from '@tessera-ui/utils';\n\nconst iconButtonVariants = tv({\n  base: 'ts-icon-button',\n  variants: {\n    variant: {\n      solid: 'ts-button--solid',\n      secondary: 'ts-button--secondary',\n      outline: 'ts-button--outline',\n      ghost: 'ts-button--ghost',\n      soft: 'ts-icon-button--soft',\n      danger: 'ts-button--danger',\n    },\n    size: {\n      xs: 'ts-icon-button--xs',\n      sm: 'ts-icon-button--sm',\n      md: 'ts-icon-button--md',\n      lg: 'ts-icon-button--lg',\n    },\n    shape: {\n      square: 'ts-icon-button--square',\n      circle: 'ts-icon-button--circle',\n    },\n  },\n  defaultVariants: {\n    variant: 'outline',\n    size: 'md',\n    shape: 'square',\n  },\n});\n\nexport interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  label: string;\n  variant?: 'solid' | 'secondary' | 'outline' | 'ghost' | 'soft' | 'danger';\n  size?: 'xs' | 'sm' | 'md' | 'lg';\n  shape?: 'square' | 'circle';\n  loading?: boolean;\n  magnetic?: boolean;\n  asChild?: boolean;\n  motionPreset?: MotionPresetName;\n  motionConfig?: MotionOverrideConfig;\n  disableMotion?: boolean;\n  ref?: Ref<HTMLButtonElement>;\n  children: ReactNode;\n}\n\nexport function IconButton({\n  label,\n  variant = 'outline',\n  size = 'md',\n  shape = 'square',\n  loading = false,\n  magnetic = false,\n  asChild = false,\n  motionPreset = 'tactilePress',\n  motionConfig,\n  disableMotion = false,\n  disabled,\n  type = 'button',\n  className,\n  style,\n  onPointerMove,\n  onPointerLeave,\n  children,\n  ref,\n  ...rest\n}: IconButtonProps) {\n  const ctx = useMotionConfig();\n  const resolved = ctx.resolvePreset(motionPreset, {\n    ...motionConfig,\n    disabled: disableMotion || motionConfig?.disabled,\n  });\n  const motionSuppressed = resolved.disabled || resolved.reducedMotion;\n  const isDisabled = Boolean(disabled || loading);\n\n  const btnRef = useRef<HTMLButtonElement | null>(null);\n  const rectRef = useRef<DOMRect | null>(null);\n  const { schedule, cancel } = useSafeAnimationFrame();\n  const magneticActive = magnetic && !motionSuppressed && !isDisabled;\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLButtonElement>) => {\n      onPointerMove?.(event);\n      if (!magneticActive || !btnRef.current) return;\n      const rect = rectRef.current ?? btnRef.current.getBoundingClientRect();\n      rectRef.current = rect;\n      const ox = (event.clientX - (rect.left + rect.width / 2)) * 0.28;\n      const oy = (event.clientY - (rect.top + rect.height / 2)) * 0.28;\n      schedule(() => {\n        if (!btnRef.current) return;\n        btnRef.current.style.setProperty('--ts-mag-x', `${ox.toFixed(2)}px`);\n        btnRef.current.style.setProperty('--ts-mag-y', `${oy.toFixed(2)}px`);\n      });\n    },\n    [magneticActive, onPointerMove, schedule],\n  );\n\n  const handlePointerLeave = useCallback(\n    (event: PointerEvent<HTMLButtonElement>) => {\n      onPointerLeave?.(event);\n      rectRef.current = null;\n      cancel();\n      if (btnRef.current) {\n        btnRef.current.style.setProperty('--ts-mag-x', '0px');\n        btnRef.current.style.setProperty('--ts-mag-y', '0px');\n      }\n    },\n    [cancel, onPointerLeave],\n  );\n\n  const classes = cx(\n    iconButtonVariants({ variant, size, shape }),\n    magneticActive && 'ts-button--magnetic',\n    className,\n  );\n\n  const motionStyle: CSSProperties = {\n    ...(motionSuppressed ? undefined : toMotionCssVars(resolved)),\n    ...style,\n  };\n\n  if (asChild) {\n    return (\n      <Slot\n        ref={composeRefs(ref as Ref<HTMLElement>, btnRef as Ref<HTMLElement>)}\n        aria-label={label}\n        title={rest.title ?? label}\n        aria-busy={loading || undefined}\n        aria-disabled={isDisabled || undefined}\n        data-motion-preset={motionSuppressed ? undefined : resolved.id}\n        className={classes}\n        style={motionStyle}\n        {...rest}\n      >\n        {children}\n      </Slot>\n    );\n  }\n\n  return (\n    <button\n      ref={composeRefs(ref, btnRef)}\n      type={type}\n      aria-label={label}\n      title={rest.title ?? label}\n      disabled={isDisabled}\n      aria-busy={loading || undefined}\n      data-motion-preset={motionSuppressed ? undefined : resolved.id}\n      data-motion-reduced={resolved.reducedMotion ? 'true' : undefined}\n      className={classes}\n      style={motionStyle}\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      {...rest}\n    >\n      {loading ? <span className=\"ts-button-spinner\" aria-hidden=\"true\" /> : children}\n    </button>\n  );\n}\n",
+      "sha256": "8b5dcf8b1b0667f5f9ed0d9d5867e51ef1614b62218712faaf73ab9ded578508",
+      "size": 4872,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "primitives",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "tactilePress"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-1-css",
+  "motionPreset": "tactilePress",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add icon-button",
+    "Import from '@/components/ui/icon-button'"
+  ],
+  "accessibilityNotes": [
+    "Requires explicit aria-label for icon-only controls."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "5e7cb1442fa734020e4d26fb9e4a6dae753803d71611c063cc2f58162b0a9f97"
+}

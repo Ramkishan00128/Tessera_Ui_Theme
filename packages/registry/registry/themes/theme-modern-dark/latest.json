@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "theme-modern-dark",
+  "name": "Modern Dark Theme",
+  "description": "Calibrated graphite dark surfaces with optical tracking compensation, electric sky-blue actions, and smooth settle curves.",
+  "category": "themes",
+  "type": "theme",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "modern-dark"
+  ],
+  "tags": [
+    "theme",
+    "dark",
+    "dark",
+    "workspace",
+    "ergonomic"
+  ],
+  "exports": [],
+  "files": [
+    {
+      "path": "themes/modern-dark/theme.css",
+      "target": "styles/themes/modern-dark.css",
+      "type": "style",
+      "content": "/* Tessera UI Theme CSS Configuration — Modern Dark (2.0.0) */\n:root, [data-theme=\"modern-dark\"] {\n  --ts-density-scale: 1;\n  --ts-radius-control: var(--ts-radius-md);\n  --ts-radius-surface: var(--ts-radius-lg);\n  --ts-border-width-control: 1px;\n  --ts-border-width-surface: 1px;\n  --ts-elevation-raised: var(--ts-shadow-sm);\n  --ts-elevation-overlay: var(--ts-shadow-md);\n  --ts-backdrop-blur: 0px;\n  --ts-font-display: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-bg-canvas: oklch(0.985 0.003 255);\n  --ts-bg-surface: oklch(1 0 0);\n  --ts-bg-elevated: oklch(0.996 0.002 255);\n  --ts-bg-muted: oklch(0.955 0.006 255);\n  --ts-bg-glass: oklch(0.99 0.004 255 / 0.76);\n  --ts-bg-overlay: oklch(0.14 0.015 260 / 0.56);\n  --ts-ink-primary: oklch(0.18 0.014 260);\n  --ts-ink-secondary: oklch(0.4 0.015 258);\n  --ts-ink-muted: oklch(0.51 0.012 258);\n  --ts-ink-on-accent: oklch(0.99 0.002 255);\n  --ts-border-subtle: oklch(0.91 0.008 255);\n  --ts-border-default: oklch(0.84 0.01 255);\n  --ts-border-strong: oklch(0.68 0.014 255);\n  --ts-border-glass: oklch(0.86 0.01 255 / 0.65);\n  --ts-input-bg: oklch(1 0 0);\n  --ts-input-border: oklch(0.84 0.01 255);\n  --ts-focus-ring: oklch(0.5 0.21 258);\n  --ts-accent-solid: oklch(0.47 0.19 248);\n  --ts-accent-hover: oklch(0.41 0.19 248);\n  --ts-accent-soft: oklch(0.94 0.035 258);\n  --ts-accent-ink: oklch(0.38 0.18 248);\n  --ts-secondary-solid: oklch(0.47 0.15 215);\n  --ts-secondary-hover: oklch(0.41 0.15 215);\n  --ts-secondary-soft: oklch(0.94 0.03 215);\n  --ts-secondary-ink: oklch(0.38 0.14 215);\n  --ts-danger-solid: oklch(0.51 0.22 24);\n  --ts-danger-soft: oklch(0.95 0.03 24);\n  --ts-danger-ink: oklch(0.41 0.2 24);\n  --ts-success-solid: oklch(0.51 0.17 155);\n  --ts-success-soft: oklch(0.95 0.03 155);\n  --ts-success-ink: oklch(0.37 0.15 155);\n  --ts-warning-solid: oklch(0.71 0.17 75);\n  --ts-warning-soft: oklch(0.96 0.04 75);\n  --ts-warning-ink: oklch(0.42 0.14 65);\n  --ts-info-solid: oklch(0.52 0.16 225);\n  --ts-info-soft: oklch(0.95 0.03 225);\n  --ts-info-ink: oklch(0.4 0.15 225);\n  --ts-chart-1: oklch(0.68 0.17 235);\n  --ts-chart-2: oklch(0.7 0.15 175);\n  --ts-chart-3: oklch(0.72 0.16 142);\n  --ts-chart-4: oklch(0.78 0.15 78);\n  --ts-chart-5: oklch(0.66 0.19 18);\n  --ts-highlight-inset: oklch(1 0 0 / 0.22);\n  --ts-dark-tracking-offset: 0.006em;\n  --ts-motion-duration-scale: 0.9;\n  --ts-motion-duration-fast: 108ms;\n  --ts-motion-duration-base: 180ms;\n  --ts-motion-duration-slow: 288ms;\n  --ts-motion-duration-deliberate: 432ms;\n}\n\n:root[data-color-scheme=\"dark\"], .dark [data-theme=\"modern-dark\"], [data-theme=\"modern-dark\"][data-color-scheme=\"dark\"] {\n  --ts-radius-control: var(--ts-radius-md);\n  --ts-radius-surface: var(--ts-radius-lg);\n  --ts-border-width-control: 1px;\n  --ts-border-width-surface: 1px;\n  --ts-elevation-raised: var(--ts-shadow-sm);\n  --ts-elevation-overlay: var(--ts-shadow-md);\n  --ts-backdrop-blur: 0px;\n  --ts-font-display: 'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-bg-canvas: oklch(0.135 0.011 248);\n  --ts-bg-surface: oklch(0.178 0.013 248);\n  --ts-bg-elevated: oklch(0.22 0.015 248);\n  --ts-bg-muted: oklch(0.245 0.014 248);\n  --ts-bg-glass: oklch(0.2 0.018 262 / 0.72);\n  --ts-bg-overlay: oklch(0.08 0.01 262 / 0.74);\n  --ts-ink-primary: oklch(0.96 0.005 255);\n  --ts-ink-secondary: oklch(0.76 0.01 258);\n  --ts-ink-muted: oklch(0.63 0.012 258);\n  --ts-ink-on-accent: oklch(0.12 0.018 248);\n  --ts-border-subtle: oklch(0.275 0.014 248);\n  --ts-border-default: oklch(0.35 0.016 248);\n  --ts-border-strong: oklch(0.46 0.018 262);\n  --ts-border-glass: oklch(0.42 0.018 262 / 0.45);\n  --ts-input-bg: oklch(0.16 0.013 262);\n  --ts-input-border: oklch(0.34 0.016 262);\n  --ts-focus-ring: oklch(0.72 0.17 235);\n  --ts-accent-solid: oklch(0.68 0.17 235);\n  --ts-accent-hover: oklch(0.74 0.17 235);\n  --ts-accent-soft: oklch(0.26 0.06 235);\n  --ts-accent-ink: oklch(0.83 0.14 235);\n  --ts-secondary-solid: oklch(0.58 0.15 215);\n  --ts-secondary-hover: oklch(0.64 0.15 215);\n  --ts-secondary-soft: oklch(0.26 0.05 215);\n  --ts-secondary-ink: oklch(0.8 0.13 215);\n  --ts-danger-solid: oklch(0.56 0.21 24);\n  --ts-danger-soft: oklch(0.27 0.07 24);\n  --ts-danger-ink: oklch(0.8 0.15 24);\n  --ts-success-solid: oklch(0.61 0.17 155);\n  --ts-success-soft: oklch(0.26 0.05 155);\n  --ts-success-ink: oklch(0.78 0.14 155);\n  --ts-warning-solid: oklch(0.76 0.16 75);\n  --ts-warning-soft: oklch(0.28 0.06 75);\n  --ts-warning-ink: oklch(0.84 0.14 75);\n  --ts-info-solid: oklch(0.62 0.15 225);\n  --ts-info-soft: oklch(0.26 0.05 225);\n  --ts-info-ink: oklch(0.8 0.13 225);\n  --ts-chart-1: oklch(0.68 0.17 235);\n  --ts-chart-2: oklch(0.7 0.15 175);\n  --ts-chart-3: oklch(0.72 0.16 142);\n  --ts-chart-4: oklch(0.78 0.15 78);\n  --ts-chart-5: oklch(0.66 0.19 18);\n  --ts-highlight-inset: oklch(1 0 0 / 0.1);\n  --ts-dark-tracking-offset: 0.006em;\n  --ts-motion-duration-scale: 0.9;\n  --ts-motion-duration-fast: 108ms;\n  --ts-motion-duration-base: 180ms;\n  --ts-motion-duration-slow: 288ms;\n  --ts-motion-duration-deliberate: 432ms;\n}",
+      "sha256": "0bf097b90f38ca7a59dc9dbe302a45ca7d2179b4e4d45a5aa018ef84aa19e2d6",
+      "size": 5196,
+      "executable": false
+    },
+    {
+      "path": "themes/modern-dark/theme.json",
+      "target": "styles/themes/modern-dark.json",
+      "type": "theme",
+      "content": "{\n  \"id\": \"modern-dark\",\n  \"version\": \"2.0.0\",\n  \"builtIn\": true,\n  \"label\": \"Modern Dark\",\n  \"direction\": \"Low-Glare Product Dark\",\n  \"description\": \"Calibrated graphite dark surfaces with optical tracking compensation, electric sky-blue actions, and smooth settle curves.\",\n  \"tags\": [\n    \"dark\",\n    \"workspace\",\n    \"ergonomic\"\n  ],\n  \"defaultColorScheme\": \"dark\",\n  \"config\": {\n    \"radiusControl\": \"var(--ts-radius-md)\",\n    \"radiusSurface\": \"var(--ts-radius-lg)\",\n    \"borderWidth\": \"1px\",\n    \"elevationRaised\": \"var(--ts-shadow-sm)\",\n    \"elevationOverlay\": \"var(--ts-shadow-md)\",\n    \"backdropBlur\": \"0px\",\n    \"fontDisplay\": \"'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"fontSans\": \"'DM Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"density\": \"comfortable\"\n  },\n  \"lightOverrides\": {\n    \"accent-solid\": \"oklch(0.47 0.19 248)\",\n    \"accent-hover\": \"oklch(0.41 0.19 248)\",\n    \"accent-ink\": \"oklch(0.38 0.18 248)\"\n  },\n  \"darkOverrides\": {\n    \"bg-canvas\": \"oklch(0.135 0.011 248)\",\n    \"bg-surface\": \"oklch(0.178 0.013 248)\",\n    \"bg-elevated\": \"oklch(0.22 0.015 248)\",\n    \"bg-muted\": \"oklch(0.245 0.014 248)\",\n    \"border-subtle\": \"oklch(0.275 0.014 248)\",\n    \"border-default\": \"oklch(0.35 0.016 248)\",\n    \"accent-solid\": \"oklch(0.68 0.17 235)\",\n    \"accent-hover\": \"oklch(0.74 0.17 235)\",\n    \"ink-on-accent\": \"oklch(0.12 0.018 248)\",\n    \"accent-soft\": \"oklch(0.26 0.06 235)\",\n    \"accent-ink\": \"oklch(0.83 0.14 235)\",\n    \"focus-ring\": \"oklch(0.72 0.17 235)\",\n    \"chart-1\": \"oklch(0.68 0.17 235)\",\n    \"chart-2\": \"oklch(0.7 0.15 175)\",\n    \"chart-3\": \"oklch(0.72 0.16 142)\",\n    \"chart-4\": \"oklch(0.78 0.15 78)\",\n    \"chart-5\": \"oklch(0.66 0.19 18)\"\n  },\n  \"typography\": {\n    \"letterSpacingOffset\": \"0.006em\"\n  },\n  \"chartPalette\": [\n    \"oklch(0.68 0.17 235)\",\n    \"oklch(0.7 0.15 175)\",\n    \"oklch(0.72 0.16 142)\",\n    \"oklch(0.78 0.15 78)\",\n    \"oklch(0.66 0.19 18)\"\n  ],\n  \"motion\": {\n    \"intensity\": \"subtle\",\n    \"preset\": \"smooth\",\n    \"durationScale\": 0.9,\n    \"easing\": \"expoOut\"\n  }\n}\n",
+      "sha256": "33bbfa8ef677417cd7c8e317cbed3d69a9c7205be7b090849aca24537e442982",
+      "size": 2052,
+      "executable": false
+    },
+    {
+      "path": "themes/modern-dark/theme.ts",
+      "target": "styles/themes/modern-dark.ts",
+      "type": "theme",
+      "content": "import type { ThemeDefinition } from '@tessera-ui/themes';\n\nexport const modernDarkTheme: ThemeDefinition = {\n  \"id\": \"modern-dark\",\n  \"version\": \"2.0.0\",\n  \"builtIn\": true,\n  \"label\": \"Modern Dark\",\n  \"direction\": \"Low-Glare Product Dark\",\n  \"description\": \"Calibrated graphite dark surfaces with optical tracking compensation, electric sky-blue actions, and smooth settle curves.\",\n  \"tags\": [\n    \"dark\",\n    \"workspace\",\n    \"ergonomic\"\n  ],\n  \"defaultColorScheme\": \"dark\",\n  \"config\": {\n    \"radiusControl\": \"var(--ts-radius-md)\",\n    \"radiusSurface\": \"var(--ts-radius-lg)\",\n    \"borderWidth\": \"1px\",\n    \"elevationRaised\": \"var(--ts-shadow-sm)\",\n    \"elevationOverlay\": \"var(--ts-shadow-md)\",\n    \"backdropBlur\": \"0px\",\n    \"fontDisplay\": \"'Outfit', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"fontSans\": \"'DM Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"density\": \"comfortable\"\n  },\n  \"lightOverrides\": {\n    \"accent-solid\": \"oklch(0.47 0.19 248)\",\n    \"accent-hover\": \"oklch(0.41 0.19 248)\",\n    \"accent-ink\": \"oklch(0.38 0.18 248)\"\n  },\n  \"darkOverrides\": {\n    \"bg-canvas\": \"oklch(0.135 0.011 248)\",\n    \"bg-surface\": \"oklch(0.178 0.013 248)\",\n    \"bg-elevated\": \"oklch(0.22 0.015 248)\",\n    \"bg-muted\": \"oklch(0.245 0.014 248)\",\n    \"border-subtle\": \"oklch(0.275 0.014 248)\",\n    \"border-default\": \"oklch(0.35 0.016 248)\",\n    \"accent-solid\": \"oklch(0.68 0.17 235)\",\n    \"accent-hover\": \"oklch(0.74 0.17 235)\",\n    \"ink-on-accent\": \"oklch(0.12 0.018 248)\",\n    \"accent-soft\": \"oklch(0.26 0.06 235)\",\n    \"accent-ink\": \"oklch(0.83 0.14 235)\",\n    \"focus-ring\": \"oklch(0.72 0.17 235)\",\n    \"chart-1\": \"oklch(0.68 0.17 235)\",\n    \"chart-2\": \"oklch(0.7 0.15 175)\",\n    \"chart-3\": \"oklch(0.72 0.16 142)\",\n    \"chart-4\": \"oklch(0.78 0.15 78)\",\n    \"chart-5\": \"oklch(0.66 0.19 18)\"\n  },\n  \"typography\": {\n    \"letterSpacingOffset\": \"0.006em\"\n  },\n  \"chartPalette\": [\n    \"oklch(0.68 0.17 235)\",\n    \"oklch(0.7 0.15 175)\",\n    \"oklch(0.72 0.16 142)\",\n    \"oklch(0.78 0.15 78)\",\n    \"oklch(0.66 0.19 18)\"\n  ],\n  \"motion\": {\n    \"intensity\": \"subtle\",\n    \"preset\": \"smooth\",\n    \"durationScale\": 0.9,\n    \"easing\": \"expoOut\"\n  }\n};\n",
+      "sha256": "41bf81e0f20c4123c744f9fe268fc9b1bd79ae4be9d37fc49eccdd440a4d341e",
+      "size": 2161,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/themes/modern-dark.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-canvas",
+    "--ts-accent-solid"
+  ],
+  "requiredThemes": [
+    "modern-dark"
+  ],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [
+    {
+      "title": "Activate Theme",
+      "description": "Apply Modern Dark in HTML or CSS",
+      "code": "<html data-theme=\"modern-dark\" data-color-scheme=\"dark\">",
+      "language": "tsx"
+    }
+  ],
+  "installInstructions": [
+    "npx tessera-ui add theme-modern-dark",
+    "Set data-theme=\"modern-dark\" on document.documentElement or TesseraProvider"
+  ],
+  "accessibilityNotes": [
+    "Validated against WCAG AA/AAA foreground-background token pairings."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "3308deaa4ebac0d5598220d3c17ea1953eb51371b2c61e9aefbc882625d9166f"
+}

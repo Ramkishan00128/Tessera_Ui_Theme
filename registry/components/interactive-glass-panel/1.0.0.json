@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "interactive-glass-panel",
+  "name": "InteractiveGlassPanel",
+  "description": "Frosted glass surface with pointer-following specular sheen.",
+  "category": "signature-animations",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "animation",
+    "glass"
+  ],
+  "exports": [
+    "InteractiveGlassPanel",
+    "InteractiveGlassPanelProps"
+  ],
+  "files": [
+    {
+      "path": "components/interactive-glass-panel/interactive-glass-panel.tsx",
+      "target": "components/ui/interactive-glass-panel.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useRef,\n  type HTMLAttributes,\n  type PointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useMotionConfig, useSafeAnimationFrame } from '@tessera-ui/motion';\nimport { composeRefs, cx } from '@tessera-ui/utils';\n\nexport interface InteractiveGlassPanelProps extends HTMLAttributes<HTMLDivElement> {\n  sheen?: boolean;\n  elevation?: 'subtle' | 'raised' | 'floating';\n  disableMotion?: boolean;\n  ref?: Ref<HTMLDivElement>;\n  children: ReactNode;\n}\n\nexport function InteractiveGlassPanel({\n  sheen = true,\n  elevation = 'raised',\n  disableMotion = false,\n  className,\n  onPointerMove,\n  onPointerLeave,\n  children,\n  ref,\n  ...rest\n}: InteractiveGlassPanelProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const motionSuppressed = disableMotion || reducedMotion || !enabled;\n  const panelRef = useRef<HTMLDivElement | null>(null);\n  const { schedule, cancel } = useSafeAnimationFrame();\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerMove?.(event);\n      if (!sheen || motionSuppressed || !panelRef.current) return;\n      const rect = panelRef.current.getBoundingClientRect();\n      const px = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;\n      const py = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;\n      schedule(() => {\n        const el = panelRef.current;\n        if (!el) return;\n        el.style.setProperty('--ts-glass-px', `${px.toFixed(1)}%`);\n        el.style.setProperty('--ts-glass-py', `${py.toFixed(1)}%`);\n        el.style.setProperty('--ts-glass-active', '1');\n      });\n    },\n    [motionSuppressed, onPointerMove, schedule, sheen],\n  );\n\n  const handlePointerLeave = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      onPointerLeave?.(event);\n      cancel();\n      if (panelRef.current) {\n        panelRef.current.style.setProperty('--ts-glass-active', '0');\n      }\n    },\n    [cancel, onPointerLeave],\n  );\n\n  return (\n    <div\n      ref={composeRefs(ref, panelRef)}\n      className={cx('ts-glass-panel', `ts-glass-panel--${elevation}`, className)}\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      {...rest}\n    >\n      {sheen && !motionSuppressed && <div className=\"ts-glass-panel-sheen\" aria-hidden=\"true\" />}\n      <div className=\"ts-glass-panel-body\">{children}</div>\n    </div>\n  );\n}\n",
+      "sha256": "8c411ffe6fc8c5df18797599f9174fc1323fe973a5de940ee54e467cd1074695",
+      "size": 2429,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "smooth"
+  ],
+  "requiredIcons": [],
+  "motionTier": "tier-2-physics",
+  "motionPreset": "smooth",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add interactive-glass-panel",
+    "Import from '@/components/ui/interactive-glass-panel'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "0727b81db3db8d76dc00b27792862adba8c305a2490ddfc6bc7c37ac2ea36ca0"
+}

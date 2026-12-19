@@ -1,0 +1,649 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/app/applet/node_modules/.bin/playwright",
+      "test",
+      "--config=playwright.config.ts"
+    ],
+    "configFile": "/app/applet/playwright.config.ts",
+    "rootDir": "/app/applet/tests/e2e/phase11",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/app/applet/test-results/phase11/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/app/applet/tests/e2e/phase11",
+        "testIgnore": [],
+        "testMatch": ["**/*.@(spec|test).?(c|m)[jt]s?(x)"],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/app/applet/test-results/phase11/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/app/applet/tests/e2e/phase11",
+        "snapshotDir": "/app/applet/tests/e2e/phase11",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4173",
+          "headless": true,
+          "ignoreHTTPSErrors": false,
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "off",
+          "launchOptions": {
+            "executablePath": "/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-linux64/chrome-headless-shell"
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      ["list", null],
+      [
+        "html",
+        {
+          "outputFolder": "playwright-report/phase11",
+          "open": "never"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "test-results/phase11/junit.xml"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/phase11/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview -- --port 4173 --host 127.0.0.1 --strictPort",
+      "url": "http://127.0.0.1:4173",
+      "reuseExistingServer": true,
+      "timeout": 60000
+    }
+  },
+  "suites": [
+    {
+      "title": "accessibility.spec.ts",
+      "file": "accessibility.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Accessibility & Reduced Motion",
+          "file": "accessibility.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "passes Playwright axe-core scans, keyboard/focus visibility, dialog behavior, and reduced-motion tokens",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2802,
+                      "error": {
+                        "message": "Error: Critical/serious axe violations on overview: [\"label-content-name-mismatch\"]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 40\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure that elements labelled through their content must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": null,\u001b[39m\n\u001b[31m+             \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+             \"impact\": \"serious\",\u001b[39m\n\u001b[31m+             \"message\": \"Text inside the element is not included in the accessible name\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   Text inside the element is not included in the accessible name\",\u001b[39m\n\u001b[31m+         \"html\": \"<button type=\\\"button\\\" data-motion-preset=\\\"tactilePress\\\" data-feedback=\\\"idle\\\" class=\\\"ts-button ts-button--outline ts-button--sm\\\" aria-label=\\\"Search documentation\\\" style=\\\"--ts-motion-duration-active: 200ms; --ts-motion-delay-active: 0ms; --ts-motion-ease-active: cubic-bezier(0.16, 1, 0.3, 1);\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"serious\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \"button[aria-label=\\\"Search documentation\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.semantics\",\u001b[39m\n\u001b[31m+       \"wcag21a\",\u001b[39m\n\u001b[31m+       \"wcag253\",\u001b[39m\n\u001b[31m+       \"EN-301-549\",\u001b[39m\n\u001b[31m+       \"EN-9.2.5.3\",\u001b[39m\n\u001b[31m+       \"RGAAv4\",\u001b[39m\n\u001b[31m+       \"RGAA-6.1.5\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: Critical/serious axe violations on overview: [\"label-content-name-mismatch\"]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 40\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure that elements labelled through their content must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": null,\u001b[39m\n\u001b[31m+             \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+             \"impact\": \"serious\",\u001b[39m\n\u001b[31m+             \"message\": \"Text inside the element is not included in the accessible name\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   Text inside the element is not included in the accessible name\",\u001b[39m\n\u001b[31m+         \"html\": \"<button type=\\\"button\\\" data-motion-preset=\\\"tactilePress\\\" data-feedback=\\\"idle\\\" class=\\\"ts-button ts-button--outline ts-button--sm\\\" aria-label=\\\"Search documentation\\\" style=\\\"--ts-motion-duration-active: 200ms; --ts-motion-delay-active: 0ms; --ts-motion-ease-active: cubic-bezier(0.16, 1, 0.3, 1);\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"serious\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \"button[aria-label=\\\"Search documentation\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.semantics\",\u001b[39m\n\u001b[31m+       \"wcag21a\",\u001b[39m\n\u001b[31m+       \"wcag253\",\u001b[39m\n\u001b[31m+       \"EN-301-549\",\u001b[39m\n\u001b[31m+       \"EN-9.2.5.3\",\u001b[39m\n\u001b[31m+       \"RGAAv4\",\u001b[39m\n\u001b[31m+       \"RGAA-6.1.5\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at runAxeAudit (/app/applet/tests/e2e/phase11/accessibility.spec.ts:28:9)\n    at /app/applet/tests/e2e/phase11/accessibility.spec.ts:35:5",
+                        "location": {
+                          "file": "/app/applet/tests/e2e/phase11/accessibility.spec.ts",
+                          "column": 9,
+                          "line": 28
+                        },
+                        "snippet": "  26 |         criticalOrSerious,\n  27 |         `Critical/serious axe violations on ${routeName}: ${JSON.stringify(criticalOrSerious.map((v) => v.id))}`,\n> 28 |       ).toEqual([]);\n     |         ^\n  29 |     };\n  30 |\n  31 |     // Overview landmarks & heading hierarchy"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/applet/tests/e2e/phase11/accessibility.spec.ts",
+                            "column": 9,
+                            "line": 28
+                          },
+                          "message": "Error: Critical/serious axe violations on overview: [\"label-content-name-mismatch\"]\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 40\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure that elements labelled through their content must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"help\": \"Elements must have their visible text as part of their accessible name\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+     \"impact\": \"serious\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": null,\u001b[39m\n\u001b[31m+             \"id\": \"label-content-name-mismatch\",\u001b[39m\n\u001b[31m+             \"impact\": \"serious\",\u001b[39m\n\u001b[31m+             \"message\": \"Text inside the element is not included in the accessible name\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   Text inside the element is not included in the accessible name\",\u001b[39m\n\u001b[31m+         \"html\": \"<button type=\\\"button\\\" data-motion-preset=\\\"tactilePress\\\" data-feedback=\\\"idle\\\" class=\\\"ts-button ts-button--outline ts-button--sm\\\" aria-label=\\\"Search documentation\\\" style=\\\"--ts-motion-duration-active: 200ms; --ts-motion-delay-active: 0ms; --ts-motion-ease-active: cubic-bezier(0.16, 1, 0.3, 1);\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"serious\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \"button[aria-label=\\\"Search documentation\\\"]\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.semantics\",\u001b[39m\n\u001b[31m+       \"wcag21a\",\u001b[39m\n\u001b[31m+       \"wcag253\",\u001b[39m\n\u001b[31m+       \"EN-301-549\",\u001b[39m\n\u001b[31m+       \"EN-9.2.5.3\",\u001b[39m\n\u001b[31m+       \"RGAAv4\",\u001b[39m\n\u001b[31m+       \"RGAA-6.1.5\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  26 |         criticalOrSerious,\n  27 |         `Critical/serious axe violations on ${routeName}: ${JSON.stringify(criticalOrSerious.map((v) => v.id))}`,\n> 28 |       ).toEqual([]);\n     |         ^\n  29 |     };\n  30 |\n  31 |     // Overview landmarks & heading hierarchy\n    at runAxeAudit (/app/applet/tests/e2e/phase11/accessibility.spec.ts:28:9)\n    at /app/applet/tests/e2e/phase11/accessibility.spec.ts:35:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:31:06.968Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "axe-overview.json",
+                          "contentType": "application/json",
+                          "body": "WwogIHsKICAgICJpZCI6ICJsYWJlbC1jb250ZW50LW5hbWUtbWlzbWF0Y2giLAogICAgImltcGFjdCI6ICJzZXJpb3VzIiwKICAgICJ0YWdzIjogWwogICAgICAiY2F0LnNlbWFudGljcyIsCiAgICAgICJ3Y2FnMjFhIiwKICAgICAgIndjYWcyNTMiLAogICAgICAiRU4tMzAxLTU0OSIsCiAgICAgICJFTi05LjIuNS4zIiwKICAgICAgIlJHQUF2NCIsCiAgICAgICJSR0FBLTYuMS41IgogICAgXSwKICAgICJkZXNjcmlwdGlvbiI6ICJFbnN1cmUgdGhhdCBlbGVtZW50cyBsYWJlbGxlZCB0aHJvdWdoIHRoZWlyIGNvbnRlbnQgbXVzdCBoYXZlIHRoZWlyIHZpc2libGUgdGV4dCBhcyBwYXJ0IG9mIHRoZWlyIGFjY2Vzc2libGUgbmFtZSIsCiAgICAiaGVscCI6ICJFbGVtZW50cyBtdXN0IGhhdmUgdGhlaXIgdmlzaWJsZSB0ZXh0IGFzIHBhcnQgb2YgdGhlaXIgYWNjZXNzaWJsZSBuYW1lIiwKICAgICJoZWxwVXJsIjogImh0dHBzOi8vZGVxdWV1bml2ZXJzaXR5LmNvbS9ydWxlcy9heGUvNC4xNC9sYWJlbC1jb250ZW50LW5hbWUtbWlzbWF0Y2g/YXBwbGljYXRpb249cGxheXdyaWdodCIsCiAgICAibm9kZXMiOiBbCiAgICAgIHsKICAgICAgICAiYW55IjogWwogICAgICAgICAgewogICAgICAgICAgICAiaWQiOiAibGFiZWwtY29udGVudC1uYW1lLW1pc21hdGNoIiwKICAgICAgICAgICAgImRhdGEiOiBudWxsLAogICAgICAgICAgICAicmVsYXRlZE5vZGVzIjogW10sCiAgICAgICAgICAgICJpbXBhY3QiOiAic2VyaW91cyIsCiAgICAgICAgICAgICJtZXNzYWdlIjogIlRleHQgaW5zaWRlIHRoZSBlbGVtZW50IGlzIG5vdCBpbmNsdWRlZCBpbiB0aGUgYWNjZXNzaWJsZSBuYW1lIgogICAgICAgICAgfQogICAgICAgIF0sCiAgICAgICAgImFsbCI6IFtdLAogICAgICAgICJub25lIjogW10sCiAgICAgICAgImltcGFjdCI6ICJzZXJpb3VzIiwKICAgICAgICAiaHRtbCI6ICI8YnV0dG9uIHR5cGU9XCJidXR0b25cIiBkYXRhLW1vdGlvbi1wcmVzZXQ9XCJ0YWN0aWxlUHJlc3NcIiBkYXRhLWZlZWRiYWNrPVwiaWRsZVwiIGNsYXNzPVwidHMtYnV0dG9uIHRzLWJ1dHRvbi0tb3V0bGluZSB0cy1idXR0b24tLXNtXCIgYXJpYS1sYWJlbD1cIlNlYXJjaCBkb2N1bWVudGF0aW9uXCIgc3R5bGU9XCItLXRzLW1vdGlvbi1kdXJhdGlvbi1hY3RpdmU6IDIwMG1zOyAtLXRzLW1vdGlvbi1kZWxheS1hY3RpdmU6IDBtczsgLS10cy1tb3Rpb24tZWFzZS1hY3RpdmU6IGN1YmljLWJlemllcigwLjE2LCAxLCAwLjMsIDEpO1wiPiIsCiAgICAgICAgInRhcmdldCI6IFsKICAgICAgICAgICJidXR0b25bYXJpYS1sYWJlbD1cIlNlYXJjaCBkb2N1bWVudGF0aW9uXCJdIgogICAgICAgIF0sCiAgICAgICAgImZhaWx1cmVTdW1tYXJ5IjogIkZpeCBhbnkgb2YgdGhlIGZvbGxvd2luZzpcbiAgVGV4dCBpbnNpZGUgdGhlIGVsZW1lbnQgaXMgbm90IGluY2x1ZGVkIGluIHRoZSBhY2Nlc3NpYmxlIG5hbWUiCiAgICAgIH0KICAgIF0KICB9Cl0="
+                        },
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/app/applet/test-results/phase11/artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/app/applet/test-results/phase11/artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/app/applet/test-results/phase11/artifacts/accessibility-Phase-11-Bro-5beb7-r-and-reduced-motion-tokens-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/app/applet/tests/e2e/phase11/accessibility.spec.ts",
+                        "column": 9,
+                        "line": 28
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ddd864604af8a6a0198f-2d02f9340ec26788c9e1",
+              "file": "accessibility.spec.ts",
+              "line": 6,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "playground.spec.ts",
+      "file": "playground.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Interactive Playground & Real Sandbox",
+          "file": "playground.spec.ts",
+          "line": 10,
+          "column": 6,
+          "specs": [
+            {
+              "title": "switches presets, edits props/code, toggles viewports/themes, and blocks unsafe JSX execution",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3784,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:31:11.430Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAic3dpdGNoZXMgcHJlc2V0cywgZWRpdHMgcHJvcHMvY29kZSwgdG9nZ2xlcyB2aWV3cG9ydHMvdGhlbWVzLCBhbmQgYmxvY2tzIHVuc2FmZSBKU1ggZXhlY3V0aW9uIiwKICAidGFyZ2V0T3JpZ2luIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3MyIsCiAgImNvbnNvbGVFcnJvcnMiOiBbXSwKICAicGFnZUVycm9ycyI6IFtdLAogICJuZXR3b3JrRmFpbHVyZXMiOiBbXSwKICAiZXh0ZXJuYWxGb250SG9zdHMiOiBbCiAgICAiZm9udHMuZ29vZ2xlYXBpcy5jb20iLAogICAgImZvbnRzLmdzdGF0aWMuY29tIgogIF0sCiAgInVuZXhwZWN0ZWRFeHRlcm5hbEhvc3RzIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2c5f0fbdc32fe75ec670-e4bd652f634fff8b865f",
+              "file": "playground.spec.ts",
+              "line": 11,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "portal.spec.ts",
+      "file": "portal.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Documentation Portal",
+          "file": "portal.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "loads homepage, navigates all top routes and Ecosystem tabs, searches docs, and inspects component APIs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7083,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:31:15.416Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAibG9hZHMgaG9tZXBhZ2UsIG5hdmlnYXRlcyBhbGwgdG9wIHJvdXRlcyBhbmQgRWNvc3lzdGVtIHRhYnMsIHNlYXJjaGVzIGRvY3MsIGFuZCBpbnNwZWN0cyBjb21wb25lbnQgQVBJcyIsCiAgInRhcmdldE9yaWdpbiI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMiLAogICJjb25zb2xlRXJyb3JzIjogW10sCiAgInBhZ2VFcnJvcnMiOiBbXSwKICAibmV0d29ya0ZhaWx1cmVzIjogW10sCiAgImV4dGVybmFsRm9udEhvc3RzIjogWwogICAgImZvbnRzLmdvb2dsZWFwaXMuY29tIiwKICAgICJmb250cy5nc3RhdGljLmNvbSIKICBdLAogICJ1bmV4cGVjdGVkRXh0ZXJuYWxIb3N0cyI6IFtdCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "291f6c0e7fe47579f0c2-724670e06af3f614a8d9",
+              "file": "portal.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "responsive.spec.ts",
+      "file": "responsive.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Responsive Viewports",
+          "file": "responsive.spec.ts",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "renders Overview, Components, Playground, and Theme Studio cleanly at 1440x900 (desktop)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3121,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:31:22.524Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAicmVuZGVycyBPdmVydmlldywgQ29tcG9uZW50cywgUGxheWdyb3VuZCwgYW5kIFRoZW1lIFN0dWRpbyBjbGVhbmx5IGF0IDE0NDB4OTAwIChkZXNrdG9wKSIsCiAgInRhcmdldE9yaWdpbiI6ICJodHRwOi8vMTI3LjAuMC4xOjQxNzMiLAogICJjb25zb2xlRXJyb3JzIjogW10sCiAgInBhZ2VFcnJvcnMiOiBbXSwKICAibmV0d29ya0ZhaWx1cmVzIjogW10sCiAgImV4dGVybmFsRm9udEhvc3RzIjogWwogICAgImZvbnRzLmdvb2dsZWFwaXMuY29tIiwKICAgICJmb250cy5nc3RhdGljLmNvbSIKICBdLAogICJ1bmV4cGVjdGVkRXh0ZXJuYWxIb3N0cyI6IFtdCn0="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e0223b006feb3d306446-079dee078a2f8442133d",
+              "file": "responsive.spec.ts",
+              "line": 15,
+              "column": 5
+            },
+            {
+              "title": "renders Overview, Components, Playground, and Theme Studio cleanly at 1024x768 (compact-desktop)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2601,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:31:25.652Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAicmVuZGVycyBPdmVydmlldywgQ29tcG9uZW50cywgUGxheWdyb3VuZCwgYW5kIFRoZW1lIFN0dWRpbyBjbGVhbmx5IGF0IDEwMjR4NzY4IChjb21wYWN0LWRlc2t0b3ApIiwKICAidGFyZ2V0T3JpZ2luIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3MyIsCiAgImNvbnNvbGVFcnJvcnMiOiBbXSwKICAicGFnZUVycm9ycyI6IFtdLAogICJuZXR3b3JrRmFpbHVyZXMiOiBbXSwKICAiZXh0ZXJuYWxGb250SG9zdHMiOiBbCiAgICAiZm9udHMuZ29vZ2xlYXBpcy5jb20iLAogICAgImZvbnRzLmdzdGF0aWMuY29tIgogIF0sCiAgInVuZXhwZWN0ZWRFeHRlcm5hbEhvc3RzIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e0223b006feb3d306446-63df816deea51f70a548",
+              "file": "responsive.spec.ts",
+              "line": 15,
+              "column": 5
+            },
+            {
+              "title": "renders Overview, Components, Playground, and Theme Studio cleanly at 768x1024 (tablet)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2886,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:31:28.257Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "browser-telemetry.json",
+                          "contentType": "application/json",
+                          "body": "ewogICJ0ZXN0VGl0bGUiOiAicmVuZGVycyBPdmVydmlldywgQ29tcG9uZW50cywgUGxheWdyb3VuZCwgYW5kIFRoZW1lIFN0dWRpbyBjbGVhbmx5IGF0IDc2OHgxMDI0ICh0YWJsZXQpIiwKICAidGFyZ2V0T3JpZ2luIjogImh0dHA6Ly8xMjcuMC4wLjE6NDE3MyIsCiAgImNvbnNvbGVFcnJvcnMiOiBbXSwKICAicGFnZUVycm9ycyI6IFtdLAogICJuZXR3b3JrRmFpbHVyZXMiOiBbXSwKICAiZXh0ZXJuYWxGb250SG9zdHMiOiBbCiAgICAiZm9udHMuZ29vZ2xlYXBpcy5jb20iLAogICAgImZvbnRzLmdzdGF0aWMuY29tIgogIF0sCiAgInVuZXhwZWN0ZWRFeHRlcm5hbEhvc3RzIjogW10KfQ=="
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e0223b006feb3d306446-cef2861c4ac0654fea18",
+              "file": "responsive.spec.ts",
+              "line": 15,
+              "column": 5
+            },
+            {
+              "title": "renders Overview, Components, Playground, and Theme Studio cleanly at 390x844 (mobile)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2423,
+                      "error": {
+                        "message": "Error: Horizontal overflow on theme-studio at mobile: scrollWidth=454, innerWidth=390\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m391\u001b[39m\nReceived:    \u001b[31m454\u001b[39m",
+                        "stack": "Error: Horizontal overflow on theme-studio at mobile: scrollWidth=454, innerWidth=390\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m391\u001b[39m\nReceived:    \u001b[31m454\u001b[39m\n    at checkNoOverflowAndCapture (/app/applet/tests/e2e/phase11/responsive.spec.ts:52:11)\n    at /app/applet/tests/e2e/phase11/responsive.spec.ts:87:7",
+                        "location": {
+                          "file": "/app/applet/tests/e2e/phase11/responsive.spec.ts",
+                          "column": 11,
+                          "line": 52
+                        },
+                        "snippet": "  50 |           overflow.scrollWidth,\n  51 |           `Horizontal overflow on ${routeSlug} at ${vp.name}: scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth}`,\n> 52 |         ).toBeLessThanOrEqual(overflow.innerWidth + 1);\n     |           ^\n  53 |\n  54 |         await page.screenshot({\n  55 |           path: path.join(screenshotDir, `${vp.name}-${vp.width}x${vp.height}-${routeSlug}.png`),"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/applet/tests/e2e/phase11/responsive.spec.ts",
+                            "column": 11,
+                            "line": 52
+                          },
+                          "message": "Error: Horizontal overflow on theme-studio at mobile: scrollWidth=454, innerWidth=390\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m391\u001b[39m\nReceived:    \u001b[31m454\u001b[39m\n\n  50 |           overflow.scrollWidth,\n  51 |           `Horizontal overflow on ${routeSlug} at ${vp.name}: scrollWidth=${overflow.scrollWidth}, innerWidth=${overflow.innerWidth}`,\n> 52 |         ).toBeLessThanOrEqual(overflow.innerWidth + 1);\n     |           ^\n  53 |\n  54 |         await page.screenshot({\n  55 |           path: path.join(screenshotDir, `${vp.name}-${vp.width}x${vp.height}-${routeSlug}.png`),\n    at checkNoOverflowAndCapture (/app/applet/tests/e2e/phase11/responsive.spec.ts:52:11)\n    at /app/applet/tests/e2e/phase11/responsive.spec.ts:87:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:31:31.151Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/app/applet/test-results/phase11/artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/app/applet/test-results/phase11/artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/app/applet/test-results/phase11/artifacts/responsive-Phase-11-Browse-d38ee--cleanly-at-390x844-mobile--chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/app/applet/tests/e2e/phase11/responsive.spec.ts",
+                        "column": 11,
+                        "line": 52
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e0223b006feb3d306446-f6a935a81b6b588c6f4c",
+              "file": "responsive.spec.ts",
+              "line": 15,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "theme-studio.spec.ts",
+      "file": "theme-studio.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Phase 11 Browser Verification — Theme Studio & Persistence",
+          "file": "theme-studio.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "switches built-in themes, customizes colors, tests undo/redo, rejects unsafe imports, exports, and persists across reload",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2402,
+                      "error": {
+                        "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'dark', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" aria-pressed=\"false\" class=\"inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-[calc(var(--ts-radius-control)-2px)] px-2 py-1 text-xs font-medium capitalize transition-colors text-ink-secondary hover:text-ink-primary\">…</button> aka getByRole('button', { name: 'dark' }).nth(1)\n    2) <button type=\"button\" aria-pressed=\"false\" class=\"whitespace-nowrap shrink-0 rounded-[calc(var(--ts-radius-control)-2px)] px-2 py-1 text-[11px] font-medium capitalize transition-colors text-ink-secondary hover:text-ink-primary\">dark</button> aka getByRole('region', { name: 'Real-Time Component Playground' }).getByRole('button', { name: 'dark' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'dark', exact: true })\u001b[22m\n",
+                        "stack": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'dark', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" aria-pressed=\"false\" class=\"inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-[calc(var(--ts-radius-control)-2px)] px-2 py-1 text-xs font-medium capitalize transition-colors text-ink-secondary hover:text-ink-primary\">…</button> aka getByRole('button', { name: 'dark' }).nth(1)\n    2) <button type=\"button\" aria-pressed=\"false\" class=\"whitespace-nowrap shrink-0 rounded-[calc(var(--ts-radius-control)-2px)] px-2 py-1 text-[11px] font-medium capitalize transition-colors text-ink-secondary hover:text-ink-primary\">dark</button> aka getByRole('region', { name: 'Real-Time Component Playground' }).getByRole('button', { name: 'dark' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'dark', exact: true })\u001b[22m\n\n    at /app/applet/tests/e2e/phase11/theme-studio.spec.ts:26:67",
+                        "location": {
+                          "file": "/app/applet/tests/e2e/phase11/theme-studio.spec.ts",
+                          "column": 67,
+                          "line": 26
+                        },
+                        "snippet": "  24 |     await expect(page.locator('html')).toHaveAttribute('data-theme', 'ocean');\n  25 |\n> 26 |     await page.getByRole('button', { name: 'dark', exact: true }).click();\n     |                                                                   ^\n  27 |     await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');\n  28 |     await expect(page.locator('html')).toHaveClass(/\\bdark\\b/);\n  29 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/app/applet/tests/e2e/phase11/theme-studio.spec.ts",
+                            "column": 67,
+                            "line": 26
+                          },
+                          "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'dark', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" aria-pressed=\"false\" class=\"inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-[calc(var(--ts-radius-control)-2px)] px-2 py-1 text-xs font-medium capitalize transition-colors text-ink-secondary hover:text-ink-primary\">…</button> aka getByRole('button', { name: 'dark' }).nth(1)\n    2) <button type=\"button\" aria-pressed=\"false\" class=\"whitespace-nowrap shrink-0 rounded-[calc(var(--ts-radius-control)-2px)] px-2 py-1 text-[11px] font-medium capitalize transition-colors text-ink-secondary hover:text-ink-primary\">dark</button> aka getByRole('region', { name: 'Real-Time Component Playground' }).getByRole('button', { name: 'dark' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'dark', exact: true })\u001b[22m\n\n\n  24 |     await expect(page.locator('html')).toHaveAttribute('data-theme', 'ocean');\n  25 |\n> 26 |     await page.getByRole('button', { name: 'dark', exact: true }).click();\n     |                                                                   ^\n  27 |     await expect(page.locator('html')).toHaveAttribute('data-color-scheme', 'dark');\n  28 |     await expect(page.locator('html')).toHaveClass(/\\bdark\\b/);\n  29 |\n    at /app/applet/tests/e2e/phase11/theme-studio.spec.ts:26:67"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-19T06:31:34.639Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/app/applet/test-results/phase11/artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/app/applet/test-results/phase11/artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/app/applet/test-results/phase11/artifacts/theme-studio-Phase-11-Brow-6966b--and-persists-across-reload-chromium/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/app/applet/tests/e2e/phase11/theme-studio.spec.ts",
+                        "column": 67,
+                        "line": 26
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ee4afeef0b284719a3a5-e6cfe77596bb42d57608",
+              "file": "theme-studio.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-19T06:31:04.570Z",
+    "duration": 32895.965,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

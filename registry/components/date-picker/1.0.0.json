@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "date-picker",
+  "name": "DatePicker",
+  "description": "Intl-formatted Calendar grid and popover DatePicker with min/max constraints.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "date",
+    "calendar"
+  ],
+  "exports": [
+    "DatePicker",
+    "DatePickerProps",
+    "Calendar",
+    "CalendarProps"
+  ],
+  "files": [
+    {
+      "path": "components/date-picker/date-picker.tsx",
+      "target": "components/ui/date-picker.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useMemo,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type Ref,\n} from 'react';\nimport { useControllableState } from '@tessera-ui/hooks';\nimport { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '@tessera-ui/icons';\nimport { cx, KEYS } from '@tessera-ui/utils';\nimport { Popover, PopoverContent, PopoverTrigger } from '../overlays/Popover.tsx';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nconst WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] as const;\n\nfunction startOfDay(date: Date): Date {\n  return new Date(date.getFullYear(), date.getMonth(), date.getDate());\n}\n\nfunction isSameDay(a?: Date | null, b?: Date | null): boolean {\n  if (!a || !b) return false;\n  return (\n    a.getFullYear() === b.getFullYear() &&\n    a.getMonth() === b.getMonth() &&\n    a.getDate() === b.getDate()\n  );\n}\n\nfunction formatDateLabel(date: Date, locale = 'en-US'): string {\n  return new Intl.DateTimeFormat(locale, {\n    month: 'short',\n    day: 'numeric',\n    year: 'numeric',\n  }).format(date);\n}\n\nfunction formatAriaDay(date: Date, locale = 'en-US'): string {\n  return new Intl.DateTimeFormat(locale, {\n    weekday: 'long',\n    month: 'long',\n    day: 'numeric',\n    year: 'numeric',\n  }).format(date);\n}\n\nexport interface CalendarProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {\n  selected?: Date | null;\n  onSelect?: (date: Date) => void;\n  minDate?: Date;\n  maxDate?: Date;\n  locale?: string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Calendar({\n  selected,\n  onSelect,\n  minDate,\n  maxDate,\n  locale = 'en-US',\n  className,\n  ref,\n  ...rest\n}: CalendarProps) {\n  const initialDate = selected ?? new Date();\n  const [viewMonth, setViewMonth] = useState(\n    () => new Date(initialDate.getFullYear(), initialDate.getMonth(), 1),\n  );\n  const [focusedDate, setFocusedDate] = useState(() => startOfDay(initialDate));\n  const dayButtonRefs = useRef<Map<string, HTMLButtonElement>>(new Map());\n\n  const year = viewMonth.getFullYear();\n  const month = viewMonth.getMonth();\n  const firstWeekday = new Date(year, month, 1).getDay();\n  const daysInMonth = new Date(year, month + 1, 0).getDate();\n\n  const monthLabel = useMemo(\n    () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(viewMonth),\n    [locale, viewMonth],\n  );\n\n  const cells = useMemo(() => {\n    const grid: Array<Date | null> = [];\n    for (let i = 0; i < firstWeekday; i += 1) grid.push(null);\n    for (let d = 1; d <= daysInMonth; d += 1) grid.push(new Date(year, month, d));\n    return grid;\n  }, [daysInMonth, firstWeekday, month, year]);\n\n  const isDateDisabled = (date: Date) => {\n    const day = startOfDay(date).getTime();\n    if (minDate && day < startOfDay(minDate).getTime()) return true;\n    if (maxDate && day > startOfDay(maxDate).getTime()) return true;\n    return false;\n  };\n\n  const focusDay = (target: Date) => {\n    const normalized = startOfDay(target);\n    setFocusedDate(normalized);\n    if (normalized.getFullYear() !== year || normalized.getMonth() !== month) {\n      setViewMonth(new Date(normalized.getFullYear(), normalized.getMonth(), 1));\n    }\n    const key = normalized.toISOString().slice(0, 10);\n    window.requestAnimationFrame(() => {\n      dayButtonRefs.current.get(key)?.focus();\n    });\n  };\n\n  const handleDayKeyDown = (date: Date, event: KeyboardEvent<HTMLButtonElement>) => {\n    let deltaDays: number;\n    if (event.key === KEYS.ArrowLeft) deltaDays = -1;\n    else if (event.key === KEYS.ArrowRight) deltaDays = 1;\n    else if (event.key === KEYS.ArrowUp) deltaDays = -7;\n    else if (event.key === KEYS.ArrowDown) deltaDays = 7;\n    else if (event.key === KEYS.Home) deltaDays = -date.getDay();\n    else if (event.key === KEYS.End) deltaDays = 6 - date.getDay();\n    else return;\n\n    event.preventDefault();\n    const next = new Date(date.getFullYear(), date.getMonth(), date.getDate() + deltaDays);\n    focusDay(next);\n  };\n\n  const today = startOfDay(new Date());\n\n  return (\n    <div ref={ref} className={cx('ts-calendar', className)} {...rest}>\n      <div className=\"ts-calendar-header\">\n        <button\n          type=\"button\"\n          aria-label=\"Previous month\"\n          className=\"ts-calendar-nav\"\n          onClick={() => setViewMonth(new Date(year, month - 1, 1))}\n        >\n          <ChevronLeftIcon size={15} />\n        </button>\n        <div className=\"ts-calendar-month\" aria-live=\"polite\">\n          {monthLabel}\n        </div>\n        <button\n          type=\"button\"\n          aria-label=\"Next month\"\n          className=\"ts-calendar-nav\"\n          onClick={() => setViewMonth(new Date(year, month + 1, 1))}\n        >\n          <ChevronRightIcon size={15} />\n        </button>\n      </div>\n\n      <div role=\"grid\" aria-label={monthLabel} className=\"ts-calendar-grid\">\n        <div role=\"row\" className=\"ts-calendar-weekdays\">\n          {WEEKDAYS.map((wd) => (\n            <div key={wd} role=\"columnheader\" className=\"ts-calendar-weekday\">\n              {wd}\n            </div>\n          ))}\n        </div>\n        <div className=\"ts-calendar-days\">\n          {cells.map((date, idx) => {\n            if (!date) {\n              return <div key={`empty-${idx}`} className=\"ts-calendar-empty\" aria-hidden=\"true\" />;\n            }\n            const key = date.toISOString().slice(0, 10);\n            const isSelected = isSameDay(date, selected);\n            const isToday = isSameDay(date, today);\n            const isFocused = isSameDay(date, focusedDate);\n            const disabled = isDateDisabled(date);\n\n            return (\n              <button\n                key={key}\n                ref={(node) => {\n                  if (node) dayButtonRefs.current.set(key, node);\n                  else dayButtonRefs.current.delete(key);\n                }}\n                type=\"button\"\n                role=\"gridcell\"\n                tabIndex={isSelected || isFocused ? 0 : -1}\n                disabled={disabled}\n                aria-selected={isSelected}\n                aria-label={formatAriaDay(date, locale)}\n                data-selected={isSelected ? 'true' : undefined}\n                data-today={isToday ? 'true' : undefined}\n                className={cx(\n                  'ts-calendar-day ts-text--numeric',\n                  isSelected && 'ts-calendar-day--selected',\n                  isToday && 'ts-calendar-day--today',\n                )}\n                onClick={() => {\n                  if (!disabled) onSelect?.(date);\n                }}\n                onKeyDown={(e) => handleDayKeyDown(date, e)}\n              >\n                {date.getDate()}\n              </button>\n            );\n          })}\n        </div>\n      </div>\n    </div>\n  );\n}\n\nexport interface DatePickerProps {\n  value?: Date | null;\n  defaultValue?: Date | null;\n  onValueChange?: (date: Date | null) => void;\n  minDate?: Date;\n  maxDate?: Date;\n  placeholder?: string;\n  size?: 'sm' | 'md' | 'lg';\n  disabled?: boolean;\n  invalid?: boolean;\n  clearable?: boolean;\n  locale?: string;\n  id?: string;\n  name?: string;\n  className?: string;\n}\n\nexport function DatePicker({\n  value,\n  defaultValue = null,\n  onValueChange,\n  minDate,\n  maxDate,\n  placeholder = 'Select date',\n  size = 'md',\n  disabled,\n  invalid,\n  clearable = true,\n  locale = 'en-US',\n  id,\n  name,\n  className,\n}: DatePickerProps) {\n  const field = useFormFieldContext();\n  const [open, setOpen] = useState(false);\n  const [selectedDate, setSelectedDate] = useControllableState<Date | null>({\n    prop: value,\n    defaultProp: defaultValue,\n    onChange: onValueChange,\n  });\n\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? false);\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const describedBy = getFormFieldDescribedBy(field);\n\n  return (\n    <div className={cx('ts-date-picker', className)}>\n      <Popover open={open} onOpenChange={setOpen}>\n        <div className=\"ts-date-picker-trigger-row\">\n          <PopoverTrigger\n            id={id ?? field?.id}\n            disabled={isDisabled}\n            aria-invalid={isInvalid || undefined}\n            aria-describedby={describedBy}\n            data-invalid={isInvalid ? 'true' : undefined}\n            className={cx(\n              'ts-select-trigger ts-date-picker-trigger',\n              `ts-select-trigger--${size}`,\n              isInvalid && 'ts-select-trigger--invalid',\n            )}\n          >\n            <span className=\"ts-date-picker-trigger-inner\">\n              <CalendarIcon size={15} className=\"ts-date-picker-icon\" aria-hidden=\"true\" />\n              <span className={cx(!selectedDate && 'ts-date-picker-placeholder')}>\n                {selectedDate ? formatDateLabel(selectedDate, locale) : placeholder}\n              </span>\n            </span>\n          </PopoverTrigger>\n          {clearable && selectedDate && !isDisabled && (\n            <button\n              type=\"button\"\n              aria-label=\"Clear date\"\n              className=\"ts-date-picker-clear\"\n              onClick={() => setSelectedDate(null)}\n            >\n              <CloseIcon size={13} />\n            </button>\n          )}\n        </div>\n        <PopoverContent className=\"ts-date-picker-popover\">\n          <Calendar\n            selected={selectedDate}\n            minDate={minDate}\n            maxDate={maxDate}\n            locale={locale}\n            onSelect={(date) => {\n              setSelectedDate(date);\n              setOpen(false);\n            }}\n          />\n          <div className=\"ts-calendar-footer\">\n            <button\n              type=\"button\"\n              className=\"ts-notification-link\"\n              onClick={() => {\n                setSelectedDate(startOfDay(new Date()));\n                setOpen(false);\n              }}\n            >\n              Today\n            </button>\n            {selectedDate && (\n              <button\n                type=\"button\"\n                className=\"ts-notification-link\"\n                onClick={() => {\n                  setSelectedDate(null);\n                  setOpen(false);\n                }}\n              >\n                Clear\n              </button>\n            )}\n          </div>\n        </PopoverContent>\n      </Popover>\n      {name ? (\n        <input\n          type=\"hidden\"\n          name={name}\n          value={selectedDate ? selectedDate.toISOString().slice(0, 10) : ''}\n        />\n      ) : null}\n    </div>\n  );\n}\n",
+      "sha256": "eedd57b396363886200105a139354d59f005f599e88756f8300e8936bccb534b",
+      "size": 10407,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "hooks",
+    "icons",
+    "popover",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "popoverOrigin"
+  ],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "tier-1-css",
+  "motionPreset": "popoverOrigin",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add date-picker",
+    "Import from '@/components/ui/date-picker'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "d15e7b590a77681aeffce508271dcde47c647e2409a47c1d4305dffc40837244"
+}

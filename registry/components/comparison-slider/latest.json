@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "comparison-slider",
+  "name": "ComparisonSlider",
+  "description": "Horizontal and vertical before/after comparison slider with ARIA slider semantics.",
+  "category": "advanced-interactions",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "media",
+    "slider"
+  ],
+  "exports": [
+    "ComparisonSlider",
+    "ComparisonSliderProps"
+  ],
+  "files": [
+    {
+      "path": "components/comparison-slider/comparison-slider.tsx",
+      "target": "components/ui/comparison-slider.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useCallback,\n  useEffect,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type KeyboardEvent,\n  type PointerEvent as ReactPointerEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { GripVerticalIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface ComparisonSliderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  before: ReactNode;\n  after: ReactNode;\n  beforeLabel?: string;\n  afterLabel?: string;\n  orientation?: 'horizontal' | 'vertical';\n  value?: number;\n  defaultValue?: number;\n  onValueChange?: (value: number) => void;\n  ariaLabel?: string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function ComparisonSlider({\n  before,\n  after,\n  beforeLabel = 'Before',\n  afterLabel = 'After',\n  orientation = 'horizontal',\n  value: controlledValue,\n  defaultValue = 50,\n  onValueChange,\n  ariaLabel = 'Comparison split position',\n  className,\n  ref,\n  ...rest\n}: ComparisonSliderProps) {\n  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);\n  const rootRef = useRef<HTMLDivElement | null>(null);\n  const dragCleanupRef = useRef<(() => void) | null>(null);\n\n  const percent = Math.max(0, Math.min(100, controlledValue ?? uncontrolledValue));\n\n  const setPercent = useCallback(\n    (next: number) => {\n      const clamped = Math.max(0, Math.min(100, Math.round(next)));\n      if (controlledValue === undefined) setUncontrolledValue(clamped);\n      onValueChange?.(clamped);\n    },\n    [controlledValue, onValueChange],\n  );\n\n  useEffect(() => {\n    return () => {\n      dragCleanupRef.current?.();\n      dragCleanupRef.current = null;\n    };\n  }, []);\n\n  const updateFromClientPos = useCallback(\n    (clientX: number, clientY: number) => {\n      const el = rootRef.current;\n      if (!el) return;\n      const rect = el.getBoundingClientRect();\n      if (orientation === 'vertical') {\n        if (rect.height <= 0) return;\n        setPercent(((clientY - rect.top) / rect.height) * 100);\n      } else {\n        if (rect.width <= 0) return;\n        setPercent(((clientX - rect.left) / rect.width) * 100);\n      }\n    },\n    [orientation, setPercent],\n  );\n\n  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {\n    event.preventDefault();\n    updateFromClientPos(event.clientX, event.clientY);\n\n    const onMove = (e: PointerEvent) => updateFromClientPos(e.clientX, e.clientY);\n    const cleanup = () => {\n      window.removeEventListener('pointermove', onMove);\n      window.removeEventListener('pointerup', cleanup);\n      dragCleanupRef.current = null;\n    };\n    dragCleanupRef.current?.();\n    dragCleanupRef.current = cleanup;\n    window.addEventListener('pointermove', onMove);\n    window.addEventListener('pointerup', cleanup);\n  };\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    const step = event.shiftKey ? 10 : 2;\n    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {\n      event.preventDefault();\n      setPercent(percent - step);\n    } else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {\n      event.preventDefault();\n      setPercent(percent + step);\n    } else if (event.key === 'PageUp') {\n      event.preventDefault();\n      setPercent(percent + 10);\n    } else if (event.key === 'PageDown') {\n      event.preventDefault();\n      setPercent(percent - 10);\n    } else if (event.key === 'Home') {\n      event.preventDefault();\n      setPercent(0);\n    } else if (event.key === 'End') {\n      event.preventDefault();\n      setPercent(100);\n    }\n  };\n\n  const clipStyle =\n    orientation === 'vertical'\n      ? { clipPath: `inset(0 0 ${100 - percent}% 0)` }\n      : { clipPath: `inset(0 ${100 - percent}% 0 0)` };\n\n  return (\n    <div\n      ref={(node) => {\n        rootRef.current = node;\n        if (typeof ref === 'function') ref(node);\n        else if (ref && typeof ref === 'object') {\n          (ref as { current: HTMLDivElement | null }).current = node;\n        }\n      }}\n      data-orientation={orientation}\n      className={cx('ts-comparison-slider', `ts-comparison-slider--${orientation}`, className)}\n      onPointerDown={handlePointerDown}\n      {...rest}\n    >\n      <div className=\"ts-comparison-layer ts-comparison-layer--after\">\n        {after}\n        {afterLabel && (\n          <span className=\"ts-comparison-label ts-comparison-label--after\">{afterLabel}</span>\n        )}\n      </div>\n\n      <div className=\"ts-comparison-layer ts-comparison-layer--before\" style={clipStyle}>\n        {before}\n        {beforeLabel && (\n          <span className=\"ts-comparison-label ts-comparison-label--before\">{beforeLabel}</span>\n        )}\n      </div>\n\n      <div\n        role=\"slider\"\n        tabIndex={0}\n        aria-label={ariaLabel}\n        aria-orientation={orientation}\n        aria-valuemin={0}\n        aria-valuemax={100}\n        aria-valuenow={percent}\n        className=\"ts-comparison-divider\"\n        style={orientation === 'vertical' ? { top: `${percent}%` } : { left: `${percent}%` }}\n        onKeyDown={handleKeyDown}\n      >\n        <span className=\"ts-comparison-handle\">\n          <GripVerticalIcon size={14} />\n        </span>\n      </div>\n    </div>\n  );\n}\n",
+      "sha256": "d3919c33140ea0bdf04caca9416e61812a257f6543772a65c925f8bacb374ad3",
+      "size": 5175,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add comparison-slider",
+    "Import from '@/components/ui/comparison-slider'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "0ee41944f71a218bf9065b7e04f7cfb92245604109873d90d1fa9373655e1853"
+}

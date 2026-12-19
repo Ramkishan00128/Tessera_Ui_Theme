@@ -1,0 +1,93 @@
+[
+  {
+    "name": "typecheck",
+    "cmd": "npm run typecheck",
+    "exitCode": 0,
+    "durationMs": 14863,
+    "tail": "  Time:    14.305s  |  |  |  WARNING  An issue occurred while attempting to parse /app/applet/package-lock.json. Turborepo will still function, but some features may not be available: |    x Could not resolve workspace. |   `-> Lockfile not found at /app/applet/package-lock.json"
+  },
+  {
+    "name": "typecheck:tests",
+    "cmd": "npm run typecheck:tests",
+    "exitCode": 0,
+    "durationMs": 10181,
+    "tail": "> tessera-ui-monorepo@0.1.0 typecheck:tests | > tsc --noEmit -p tsconfig.tests.json"
+  },
+  {
+    "name": "lint",
+    "cmd": "npm run lint",
+    "exitCode": 0,
+    "durationMs": 4745,
+    "tail": "> tessera-ui-monorepo@0.1.0 lint | > tsc --noEmit"
+  },
+  {
+    "name": "lint:code",
+    "cmd": "npm run lint:code",
+    "exitCode": 0,
+    "durationMs": 33716,
+    "tail": "/app/applet/src/docs/jsxSandbox.tsx |    10:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components |   583:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-com"
+  },
+  {
+    "name": "format:check",
+    "cmd": "npm run format:check",
+    "exitCode": 1,
+    "durationMs": 14121,
+    "tail": "[warn] reports/phase-11-8-remediation/evidence/playwright-after/logs/renders-overview-components-playground-and-theme-studio-cleanly-at-390x844-mobil.telemetry.json | [warn] reports/phase-11-8-remediation/evidence/playwright-after/logs/renders-overview-components-playground-and-theme-studio-cleanly-at-768x1024-tabl.telemetry.json | [warn] reports/phase-11-8-remediation/evidence/playwright-after/lo"
+  },
+  {
+    "name": "build:all",
+    "cmd": "npm run build:all",
+    "exitCode": 0,
+    "durationMs": 565,
+    "tail": "  Time:    70ms >>> FULL TURBO |  |  |  WARNING  An issue occurred while attempting to parse /app/applet/package-lock.json. Turborepo will still function, but some features may not be available: |    x Could not resolve workspace. |   `-> Lockfile not found at /app/applet/package-lock.json"
+  },
+  {
+    "name": "build",
+    "cmd": "npm run build",
+    "exitCode": 0,
+    "durationMs": 5985,
+    "tail": "Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning. | [plugin builtin:vite-reporter]  | (!) Some chunks are larger than 500 kB after minification. Consider: | - Using dynamic import() to code-split the application | - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting | - Adjust chunk size limit for this "
+  },
+  {
+    "name": "publint",
+    "cmd": "npm run publint",
+    "exitCode": 0,
+    "durationMs": 3128,
+    "tail": "  Time:    2.674s  |  |  |  WARNING  An issue occurred while attempting to parse /app/applet/package-lock.json. Turborepo will still function, but some features may not be available: |    x Could not resolve workspace. |   `-> Lockfile not found at /app/applet/package-lock.json"
+  },
+  {
+    "name": "check:versions",
+    "cmd": "npm run check:versions",
+    "exitCode": 0,
+    "durationMs": 442,
+    "tail": "  @tessera-ui/registry             v0.1.0    internal=[@tessera-ui/dependency-resolver@^0.1.0, @tessera-ui/registry-schema@^0.1.0, @tessera-ui/themes@^0.1.0, @tessera-ui/tokens@^0.1.0] |   @tessera-ui/registry-schema      v0.1.0    internal=[none] |   @tessera-ui/themes               v0.1.0    internal=[@tessera-ui/tokens@^0.1.0] |   @tessera-ui/tokens               v0.1.0    internal=[none] |   @"
+  },
+  {
+    "name": "check:bundles",
+    "cmd": "npm run check:bundles",
+    "exitCode": 0,
+    "durationMs": 480,
+    "tail": "  [CHUNK] packages/components/dist/DataTable-cb7c5f95.mjs raw= 30616 B  gzip=  6888 B |   [CHUNK] packages/components/dist/interactions-6eb86abd.mjs raw= 73005 B  gzip= 14785 B |   [CHUNK] packages/motion/dist/src-26426ad1.mjs          raw= 29842 B  gzip=  7233 B |   [CHUNK] packages/cli/dist/src-66f11875.mjs             raw= 25014 B  gzip=  7116 B |  | All bundle size budgets and optional depende"
+  },
+  {
+    "name": "check:tarballs",
+    "cmd": "npm run check:tarballs",
+    "exitCode": 0,
+    "durationMs": 18175,
+    "tail": "  @tessera-ui/registry-schema      files=   6  packed=  17124 B  unpacked=   76186 B |   @tessera-ui/themes               files=  24  packed=  54268 B  unpacked=  311277 B |   @tessera-ui/tokens               files=   9  packed=  28053 B  unpacked=  135993 B |   @tessera-ui/utils                files=   6  packed=   7774 B  unpacked=   26801 B |  | All 15 package tarballs passed integrity inspecti"
+  },
+  {
+    "name": "release:dry-run",
+    "cmd": "npm run release:dry-run",
+    "exitCode": 0,
+    "durationMs": 21319,
+    "tail": " | Changeset configuration check: |   .changeset/config.json covers all 15 public packages (pending changeset files: 0). |   (Skipping `changeset status` git diff check because .git is not present in this sandbox.) |  | Release dry-run completed successfully (no packages were published)."
+  },
+  {
+    "name": "bun-audit",
+    "cmd": "bun audit",
+    "exitCode": 0,
+    "durationMs": 195,
+    "tail": "bun audit v1.4.5 (a7733435c) |  | No vulnerabilities found (checked 570 packages) [161.00ms]"
+  }
+]

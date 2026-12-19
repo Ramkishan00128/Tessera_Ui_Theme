@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "command-palette",
+  "name": "CommandPalette",
+  "description": "Keyboard-first searchable command surface and Cmd/Ctrl+K modal CommandDialog.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "search",
+    "command"
+  ],
+  "exports": [
+    "Command",
+    "CommandDialog",
+    "CommandInput",
+    "CommandList",
+    "CommandGroup",
+    "CommandItem",
+    "CommandEmpty",
+    "CommandSeparator",
+    "CommandShortcut"
+  ],
+  "files": [
+    {
+      "path": "components/command-palette/command-palette.tsx",
+      "target": "components/ui/command-palette.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  createContext,\n  useCallback,\n  useContext,\n  useEffect,\n  useMemo,\n  useRef,\n  useState,\n  type HTMLAttributes,\n  type InputHTMLAttributes,\n  type KeyboardEvent,\n  type ReactNode,\n  type Ref,\n} from 'react';\nimport { useControllableState, useId } from '@tessera-ui/hooks';\nimport { SearchIcon } from '@tessera-ui/icons';\nimport { composeRefs, cx, isBrowser, KEYS, wrapIndex } from '@tessera-ui/utils';\nimport { Dialog, DialogContent, DialogDescription, DialogTitle } from '../overlays/Dialog.tsx';\n\ninterface RegisteredCommandItem {\n  value: string;\n  label: string;\n  keywords: string[];\n  disabled: boolean;\n  onSelect?: (value: string) => void;\n}\n\ninterface CommandContextValue {\n  query: string;\n  setQuery: (q: string) => void;\n  activeValue: string | null;\n  setActiveValue: (v: string | null) => void;\n  visibleValues: string[];\n  registerItem: (item: RegisteredCommandItem) => () => void;\n  selectValue: (value: string) => void;\n  listId: string;\n  inputId: string;\n  matches: (value: string, label: string, keywords?: string[]) => boolean;\n}\n\nconst CommandContext = createContext<CommandContextValue | null>(null);\n\nfunction useCommandContext(name: string) {\n  const ctx = useContext(CommandContext);\n  if (!ctx) throw new Error(`${name} must be rendered inside <Command>`);\n  return ctx;\n}\n\nexport interface CommandProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {\n  query?: string;\n  defaultQuery?: string;\n  onQueryChange?: (q: string) => void;\n  onSelect?: (value: string) => void;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Command({\n  query: queryProp,\n  defaultQuery = '',\n  onQueryChange,\n  onSelect,\n  className,\n  children,\n  onKeyDown,\n  ref,\n  ...rest\n}: CommandProps) {\n  const [query, setQueryState] = useControllableState({\n    prop: queryProp,\n    defaultProp: defaultQuery,\n    onChange: onQueryChange,\n  });\n  const [selectedValue, setSelectedValue] = useState<string | null>(null);\n  const [items, setItems] = useState<RegisteredCommandItem[]>([]);\n  const listId = useId();\n  const inputId = useId();\n\n  const registerItem = useCallback((item: RegisteredCommandItem) => {\n    setItems((prev) => [...prev.filter((i) => i.value !== item.value), item]);\n    return () => {\n      setItems((prev) => prev.filter((i) => i.value !== item.value));\n    };\n  }, []);\n\n  const matches = useCallback(\n    (_value: string, label: string, keywords: string[] = []) => {\n      const needle = query.trim().toLowerCase();\n      if (!needle) return true;\n      return (\n        label.toLowerCase().includes(needle) ||\n        keywords.some((kw) => kw.toLowerCase().includes(needle))\n      );\n    },\n    [query],\n  );\n\n  const visibleItems = useMemo(\n    () => items.filter((item) => !item.disabled && matches(item.value, item.label, item.keywords)),\n    [items, matches],\n  );\n  const visibleValues = useMemo(() => visibleItems.map((i) => i.value), [visibleItems]);\n\n  const activeValue =\n    selectedValue && visibleValues.includes(selectedValue)\n      ? selectedValue\n      : (visibleValues[0] ?? null);\n\n  const setQuery = useCallback(\n    (nextQuery: string) => {\n      setQueryState(nextQuery);\n      setSelectedValue(null);\n    },\n    [setQueryState],\n  );\n\n  const selectValue = useCallback(\n    (value: string) => {\n      const target = items.find((i) => i.value === value);\n      if (target?.disabled) return;\n      target?.onSelect?.(value);\n      onSelect?.(value);\n    },\n    [items, onSelect],\n  );\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    onKeyDown?.(event);\n    if (event.defaultPrevented || visibleValues.length === 0) return;\n    const currentIdx = activeValue ? visibleValues.indexOf(activeValue) : 0;\n\n    if (event.key === KEYS.ArrowDown) {\n      event.preventDefault();\n      const next = visibleValues[wrapIndex(currentIdx + 1, visibleValues.length, true)];\n      if (next) setSelectedValue(next);\n    } else if (event.key === KEYS.ArrowUp) {\n      event.preventDefault();\n      const prev = visibleValues[wrapIndex(currentIdx - 1, visibleValues.length, true)];\n      if (prev) setSelectedValue(prev);\n    } else if (event.key === KEYS.Home) {\n      event.preventDefault();\n      if (visibleValues[0]) setSelectedValue(visibleValues[0]);\n    } else if (event.key === KEYS.End) {\n      event.preventDefault();\n      const last = visibleValues[visibleValues.length - 1];\n      if (last) setSelectedValue(last);\n    } else if (event.key === KEYS.Enter && activeValue) {\n      event.preventDefault();\n      selectValue(activeValue);\n    }\n  };\n\n  const ctx = useMemo<CommandContextValue>(\n    () => ({\n      query,\n      setQuery,\n      activeValue,\n      setActiveValue: setSelectedValue,\n      visibleValues,\n      registerItem,\n      selectValue,\n      listId,\n      inputId,\n      matches,\n    }),\n    [\n      query,\n      setQuery,\n      activeValue,\n      visibleValues,\n      registerItem,\n      selectValue,\n      listId,\n      inputId,\n      matches,\n    ],\n  );\n\n  return (\n    <CommandContext.Provider value={ctx}>\n      <div ref={ref} className={cx('ts-command', className)} onKeyDown={handleKeyDown} {...rest}>\n        {children}\n      </div>\n    </CommandContext.Provider>\n  );\n}\n\nexport interface CommandDialogProps extends CommandProps {\n  open?: boolean;\n  defaultOpen?: boolean;\n  onOpenChange?: (open: boolean) => void;\n  title?: string;\n  description?: string;\n  enableShortcut?: boolean;\n}\n\nexport function CommandDialog({\n  open: openProp,\n  defaultOpen = false,\n  onOpenChange,\n  title = 'Command Palette',\n  description = 'Search commands and jump to actions.',\n  enableShortcut = true,\n  children,\n  ...commandProps\n}: CommandDialogProps) {\n  const [open, setOpen] = useControllableState({\n    prop: openProp,\n    defaultProp: defaultOpen,\n    onChange: onOpenChange,\n  });\n\n  useEffect(() => {\n    if (!enableShortcut || !isBrowser) return;\n    const onKey = (e: globalThis.KeyboardEvent) => {\n      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {\n        e.preventDefault();\n        setOpen((prev) => !prev);\n      }\n    };\n    window.addEventListener('keydown', onKey);\n    return () => window.removeEventListener('keydown', onKey);\n  }, [enableShortcut, setOpen]);\n\n  return (\n    <Dialog open={open} onOpenChange={setOpen}>\n      <DialogContent className=\"ts-command-dialog\">\n        <DialogTitle className=\"sr-only\">{title}</DialogTitle>\n        <DialogDescription className=\"sr-only\">{description}</DialogDescription>\n        <Command\n          {...commandProps}\n          onSelect={(val) => {\n            commandProps.onSelect?.(val);\n            setOpen(false);\n          }}\n        >\n          {children}\n        </Command>\n      </DialogContent>\n    </Dialog>\n  );\n}\n\nexport function CommandInput({\n  className,\n  placeholder = 'Type a command or search...',\n  onChange,\n  ref,\n  ...rest\n}: Omit<InputHTMLAttributes<HTMLInputElement>, 'value'> & { ref?: Ref<HTMLInputElement> }) {\n  const ctx = useCommandContext('CommandInput');\n  return (\n    <div className=\"ts-command-input-wrap\">\n      <SearchIcon size={16} className=\"ts-command-input-icon\" />\n      <input\n        ref={ref}\n        id={ctx.inputId}\n        type=\"text\"\n        role=\"combobox\"\n        aria-expanded=\"true\"\n        aria-controls={ctx.listId}\n        aria-activedescendant={ctx.activeValue ? `ts-cmd-${ctx.activeValue}` : undefined}\n        value={ctx.query}\n        placeholder={placeholder}\n        className={cx('ts-command-input', className)}\n        onChange={(e) => {\n          onChange?.(e);\n          ctx.setQuery(e.target.value);\n        }}\n        {...rest}\n      />\n    </div>\n  );\n}\n\nexport function CommandList({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  const ctx = useCommandContext('CommandList');\n  return (\n    <div\n      ref={ref}\n      id={ctx.listId}\n      role=\"listbox\"\n      aria-label=\"Commands\"\n      className={cx('ts-command-list', className)}\n      {...rest}\n    />\n  );\n}\n\nexport function CommandEmpty({\n  className,\n  children = 'No matching commands found.',\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  const ctx = useCommandContext('CommandEmpty');\n  if (ctx.visibleValues.length > 0) return null;\n  return (\n    <div ref={ref} role=\"status\" className={cx('ts-command-empty', className)} {...rest}>\n      {children}\n    </div>\n  );\n}\n\nexport interface CommandGroupProps extends HTMLAttributes<HTMLDivElement> {\n  heading?: string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function CommandGroup({ heading, className, children, ref, ...rest }: CommandGroupProps) {\n  return (\n    <div\n      ref={ref}\n      role=\"group\"\n      aria-label={heading}\n      className={cx('ts-command-group', className)}\n      {...rest}\n    >\n      {heading && <div className=\"ts-command-group-heading\">{heading}</div>}\n      {children}\n    </div>\n  );\n}\n\nexport interface CommandItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {\n  value: string;\n  keywords?: string[];\n  disabled?: boolean;\n  onSelect?: (value: string) => void;\n  icon?: ReactNode;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function CommandItem({\n  value,\n  keywords = [],\n  disabled = false,\n  onSelect,\n  icon,\n  className,\n  children,\n  onClick,\n  onMouseEnter,\n  ref,\n  ...rest\n}: CommandItemProps) {\n  const { matches, registerItem, activeValue, setActiveValue, selectValue } =\n    useCommandContext('CommandItem');\n  const nodeRef = useRef<HTMLDivElement | null>(null);\n  const labelText = typeof children === 'string' ? children : value;\n  const visible = matches(value, labelText, keywords);\n  const onSelectRef = useRef(onSelect);\n  const keywordsKey = keywords.join('|');\n\n  useEffect(() => {\n    onSelectRef.current = onSelect;\n  }, [onSelect]);\n\n  useEffect(() => {\n    const label = nodeRef.current?.textContent?.trim() || labelText;\n    return registerItem({\n      value,\n      label,\n      keywords: keywordsKey ? keywordsKey.split('|') : [],\n      disabled,\n      onSelect: (v) => onSelectRef.current?.(v),\n    });\n  }, [registerItem, value, labelText, disabled, keywordsKey]);\n\n  if (!visible) return null;\n\n  const isActive = activeValue === value;\n\n  return (\n    <div\n      ref={composeRefs(ref, nodeRef)}\n      id={`ts-cmd-${value}`}\n      role=\"option\"\n      aria-selected={isActive}\n      aria-disabled={disabled || undefined}\n      data-active={isActive ? 'true' : undefined}\n      data-disabled={disabled ? '' : undefined}\n      className={cx(\n        'ts-command-item',\n        isActive && 'ts-command-item--active',\n        disabled && 'ts-command-item--disabled',\n        className,\n      )}\n      onMouseEnter={(e) => {\n        onMouseEnter?.(e);\n        if (!disabled) setActiveValue(value);\n      }}\n      onClick={(e) => {\n        onClick?.(e);\n        if (!e.defaultPrevented && !disabled) {\n          selectValue(value);\n        }\n      }}\n      {...rest}\n    >\n      {icon && (\n        <span className=\"ts-command-item-icon\" aria-hidden=\"true\">\n          {icon}\n        </span>\n      )}\n      <span className=\"ts-command-item-label\">{children}</span>\n    </div>\n  );\n}\n\nexport function CommandSeparator({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { ref?: Ref<HTMLDivElement> }) {\n  return (\n    <div\n      ref={ref}\n      role=\"separator\"\n      aria-orientation=\"horizontal\"\n      className={cx('ts-dropdown-separator', className)}\n      {...rest}\n    />\n  );\n}\n\nexport function CommandShortcut({\n  className,\n  ref,\n  ...rest\n}: HTMLAttributes<HTMLSpanElement> & { ref?: Ref<HTMLSpanElement> }) {\n  return <span ref={ref} className={cx('ts-menu-shortcut', className)} {...rest} />;\n}\n",
+      "sha256": "94cbfbcc2885567dad4669ebc70d2cb9e93e9da6db01c69400915777bb88e24c",
+      "size": 11667,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "dialog",
+    "hooks",
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [
+    "dialogContent"
+  ],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "tier-1-css",
+  "motionPreset": "dialogContent",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add command-palette",
+    "Import from '@/components/ui/command-palette'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "8bc264c55cf323a6157692905b7a05a568ae9841f38ab533481c71275016f2a7"
+}

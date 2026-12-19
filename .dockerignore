@@ -1,0 +1,47 @@
+# Version control & editor metadata
+.git
+.gitignore
+.github
+.vscode
+.idea
+.DS_Store
+
+# Dependencies & local caches (installed cleanly in build stage via frozen lockfile)
+node_modules
+**/node_modules
+.turbo
+**/.turbo
+.cache
+.bun
+.npm
+.pnpm-store
+
+# Build outputs (rebuilt inside Docker build stage)
+dist
+**/dist
+.next
+**/.next
+coverage
+**/coverage
+
+# Tests, reports, logs & temporary artifacts
+tests
+test-results
+playwright-report
+lighthouse-results
+reports
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tgz
+
+# Local environment files, secrets & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*credentials*.json
+*service-account*.json

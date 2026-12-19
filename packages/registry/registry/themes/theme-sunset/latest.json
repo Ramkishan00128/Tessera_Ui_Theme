@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "theme-sunset",
+  "name": "Sunset Theme",
+  "description": "Sun-warmed alabaster surfaces, burnt tangerine-coral focal accents, dusk plum secondary pairing, and expressive cadence.",
+  "category": "themes",
+  "type": "theme",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [
+    "sunset"
+  ],
+  "tags": [
+    "theme",
+    "light",
+    "warm",
+    "coral",
+    "expressive"
+  ],
+  "exports": [],
+  "files": [
+    {
+      "path": "themes/sunset/theme.css",
+      "target": "styles/themes/sunset.css",
+      "type": "style",
+      "content": "/* Tessera UI Theme CSS Configuration — Sunset (2.0.0) */\n:root, [data-theme=\"sunset\"] {\n  --ts-density-scale: 1;\n  --ts-radius-control: var(--ts-radius-lg);\n  --ts-radius-surface: var(--ts-radius-xl);\n  --ts-border-width-control: 1px;\n  --ts-border-width-surface: 1px;\n  --ts-elevation-raised: var(--ts-shadow-sm);\n  --ts-elevation-overlay: var(--ts-shadow-md);\n  --ts-backdrop-blur: 0px;\n  --ts-font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-bg-canvas: oklch(0.98 0.008 52);\n  --ts-bg-surface: oklch(0.996 0.004 52);\n  --ts-bg-elevated: oklch(0.996 0.002 255);\n  --ts-bg-muted: oklch(0.946 0.012 52);\n  --ts-bg-glass: oklch(0.99 0.004 255 / 0.76);\n  --ts-bg-overlay: oklch(0.14 0.015 260 / 0.56);\n  --ts-ink-primary: oklch(0.18 0.014 260);\n  --ts-ink-secondary: oklch(0.4 0.015 258);\n  --ts-ink-muted: oklch(0.51 0.012 258);\n  --ts-ink-on-accent: oklch(0.99 0.002 255);\n  --ts-border-subtle: oklch(0.895 0.014 52);\n  --ts-border-default: oklch(0.84 0.01 255);\n  --ts-border-strong: oklch(0.68 0.014 255);\n  --ts-border-glass: oklch(0.86 0.01 255 / 0.65);\n  --ts-input-bg: oklch(1 0 0);\n  --ts-input-border: oklch(0.84 0.01 255);\n  --ts-focus-ring: oklch(0.49 0.2 32);\n  --ts-accent-solid: oklch(0.49 0.2 32);\n  --ts-accent-hover: oklch(0.43 0.2 32);\n  --ts-accent-soft: oklch(0.94 0.04 32);\n  --ts-accent-ink: oklch(0.4 0.19 32);\n  --ts-secondary-solid: oklch(0.46 0.16 318);\n  --ts-secondary-hover: oklch(0.41 0.15 215);\n  --ts-secondary-soft: oklch(0.94 0.035 318);\n  --ts-secondary-ink: oklch(0.38 0.15 318);\n  --ts-danger-solid: oklch(0.51 0.22 24);\n  --ts-danger-soft: oklch(0.95 0.03 24);\n  --ts-danger-ink: oklch(0.41 0.2 24);\n  --ts-success-solid: oklch(0.51 0.17 155);\n  --ts-success-soft: oklch(0.95 0.03 155);\n  --ts-success-ink: oklch(0.37 0.15 155);\n  --ts-warning-solid: oklch(0.71 0.17 75);\n  --ts-warning-soft: oklch(0.96 0.04 75);\n  --ts-warning-ink: oklch(0.42 0.14 65);\n  --ts-info-solid: oklch(0.52 0.16 225);\n  --ts-info-soft: oklch(0.95 0.03 225);\n  --ts-info-ink: oklch(0.4 0.15 225);\n  --ts-chart-1: oklch(0.51 0.2 32);\n  --ts-chart-2: oklch(0.64 0.17 66);\n  --ts-chart-3: oklch(0.5 0.18 332);\n  --ts-chart-4: oklch(0.48 0.16 292);\n  --ts-chart-5: oklch(0.52 0.15 196);\n  --ts-highlight-inset: oklch(1 0 0 / 0.22);\n  --ts-motion-duration-scale: 1.05;\n  --ts-motion-duration-fast: 126ms;\n  --ts-motion-duration-base: 210ms;\n  --ts-motion-duration-slow: 336ms;\n  --ts-motion-duration-deliberate: 504ms;\n}\n\n:root[data-color-scheme=\"dark\"], .dark [data-theme=\"sunset\"], [data-theme=\"sunset\"][data-color-scheme=\"dark\"] {\n  --ts-radius-control: var(--ts-radius-lg);\n  --ts-radius-surface: var(--ts-radius-xl);\n  --ts-border-width-control: 1px;\n  --ts-border-width-surface: 1px;\n  --ts-elevation-raised: var(--ts-shadow-sm);\n  --ts-elevation-overlay: var(--ts-shadow-md);\n  --ts-backdrop-blur: 0px;\n  --ts-font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;\n  --ts-bg-canvas: oklch(0.135 0.015 24);\n  --ts-bg-surface: oklch(0.18 0.018 24);\n  --ts-bg-elevated: oklch(0.22 0.02 24);\n  --ts-bg-muted: oklch(0.24 0.014 262);\n  --ts-bg-glass: oklch(0.2 0.018 262 / 0.72);\n  --ts-bg-overlay: oklch(0.08 0.01 262 / 0.74);\n  --ts-ink-primary: oklch(0.96 0.005 255);\n  --ts-ink-secondary: oklch(0.76 0.01 258);\n  --ts-ink-muted: oklch(0.63 0.012 258);\n  --ts-ink-on-accent: oklch(0.13 0.02 24);\n  --ts-border-subtle: oklch(0.28 0.02 24);\n  --ts-border-default: oklch(0.34 0.016 262);\n  --ts-border-strong: oklch(0.46 0.018 262);\n  --ts-border-glass: oklch(0.42 0.018 262 / 0.45);\n  --ts-input-bg: oklch(0.16 0.013 262);\n  --ts-input-border: oklch(0.34 0.016 262);\n  --ts-focus-ring: oklch(0.72 0.19 38);\n  --ts-accent-solid: oklch(0.68 0.19 38);\n  --ts-accent-hover: oklch(0.74 0.19 38);\n  --ts-accent-soft: oklch(0.26 0.065 38);\n  --ts-accent-ink: oklch(0.84 0.15 38);\n  --ts-secondary-solid: oklch(0.58 0.15 215);\n  --ts-secondary-hover: oklch(0.64 0.15 215);\n  --ts-secondary-soft: oklch(0.26 0.05 215);\n  --ts-secondary-ink: oklch(0.8 0.13 215);\n  --ts-danger-solid: oklch(0.56 0.21 24);\n  --ts-danger-soft: oklch(0.27 0.07 24);\n  --ts-danger-ink: oklch(0.8 0.15 24);\n  --ts-success-solid: oklch(0.61 0.17 155);\n  --ts-success-soft: oklch(0.26 0.05 155);\n  --ts-success-ink: oklch(0.78 0.14 155);\n  --ts-warning-solid: oklch(0.76 0.16 75);\n  --ts-warning-soft: oklch(0.28 0.06 75);\n  --ts-warning-ink: oklch(0.84 0.14 75);\n  --ts-info-solid: oklch(0.62 0.15 225);\n  --ts-info-soft: oklch(0.26 0.05 225);\n  --ts-info-ink: oklch(0.8 0.13 225);\n  --ts-chart-1: oklch(0.51 0.2 32);\n  --ts-chart-2: oklch(0.64 0.17 66);\n  --ts-chart-3: oklch(0.5 0.18 332);\n  --ts-chart-4: oklch(0.48 0.16 292);\n  --ts-chart-5: oklch(0.52 0.15 196);\n  --ts-highlight-inset: oklch(1 0 0 / 0.1);\n  --ts-motion-duration-scale: 1.05;\n  --ts-motion-duration-fast: 126ms;\n  --ts-motion-duration-base: 210ms;\n  --ts-motion-duration-slow: 336ms;\n  --ts-motion-duration-deliberate: 504ms;\n}",
+      "sha256": "30e1598a0062d5b0b61eaf3f7cba044d1423d4bc153a7e1e05b557dd77d04bea",
+      "size": 5151,
+      "executable": false
+    },
+    {
+      "path": "themes/sunset/theme.json",
+      "target": "styles/themes/sunset.json",
+      "type": "theme",
+      "content": "{\n  \"id\": \"sunset\",\n  \"version\": \"2.0.0\",\n  \"builtIn\": true,\n  \"label\": \"Sunset\",\n  \"direction\": \"Warm Terracotta & Plum\",\n  \"description\": \"Sun-warmed alabaster surfaces, burnt tangerine-coral focal accents, dusk plum secondary pairing, and expressive cadence.\",\n  \"tags\": [\n    \"warm\",\n    \"coral\",\n    \"expressive\"\n  ],\n  \"defaultColorScheme\": \"light\",\n  \"config\": {\n    \"radiusControl\": \"var(--ts-radius-lg)\",\n    \"radiusSurface\": \"var(--ts-radius-xl)\",\n    \"borderWidth\": \"1px\",\n    \"elevationRaised\": \"var(--ts-shadow-sm)\",\n    \"elevationOverlay\": \"var(--ts-shadow-md)\",\n    \"backdropBlur\": \"0px\",\n    \"fontDisplay\": \"'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"fontSans\": \"'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"density\": \"comfortable\"\n  },\n  \"lightOverrides\": {\n    \"bg-canvas\": \"oklch(0.98 0.008 52)\",\n    \"bg-surface\": \"oklch(0.996 0.004 52)\",\n    \"bg-muted\": \"oklch(0.946 0.012 52)\",\n    \"border-subtle\": \"oklch(0.895 0.014 52)\",\n    \"accent-solid\": \"oklch(0.49 0.2 32)\",\n    \"accent-hover\": \"oklch(0.43 0.2 32)\",\n    \"accent-soft\": \"oklch(0.94 0.04 32)\",\n    \"accent-ink\": \"oklch(0.4 0.19 32)\",\n    \"secondary-solid\": \"oklch(0.46 0.16 318)\",\n    \"secondary-soft\": \"oklch(0.94 0.035 318)\",\n    \"secondary-ink\": \"oklch(0.38 0.15 318)\",\n    \"focus-ring\": \"oklch(0.49 0.2 32)\"\n  },\n  \"darkOverrides\": {\n    \"bg-canvas\": \"oklch(0.135 0.015 24)\",\n    \"bg-surface\": \"oklch(0.18 0.018 24)\",\n    \"bg-elevated\": \"oklch(0.22 0.02 24)\",\n    \"border-subtle\": \"oklch(0.28 0.02 24)\",\n    \"accent-solid\": \"oklch(0.68 0.19 38)\",\n    \"accent-hover\": \"oklch(0.74 0.19 38)\",\n    \"ink-on-accent\": \"oklch(0.13 0.02 24)\",\n    \"accent-soft\": \"oklch(0.26 0.065 38)\",\n    \"accent-ink\": \"oklch(0.84 0.15 38)\",\n    \"focus-ring\": \"oklch(0.72 0.19 38)\"\n  },\n  \"chartPalette\": [\n    \"oklch(0.51 0.2 32)\",\n    \"oklch(0.64 0.17 66)\",\n    \"oklch(0.5 0.18 332)\",\n    \"oklch(0.48 0.16 292)\",\n    \"oklch(0.52 0.15 196)\"\n  ],\n  \"motion\": {\n    \"intensity\": \"expressive\",\n    \"preset\": \"spring\",\n    \"durationScale\": 1.05,\n    \"easing\": \"gentleSpring\"\n  }\n}\n",
+      "sha256": "a835773b0290c75c2b27ab7291edde8c3749cf733222c403f34e76ff9ef9e5c2",
+      "size": 2112,
+      "executable": false
+    },
+    {
+      "path": "themes/sunset/theme.ts",
+      "target": "styles/themes/sunset.ts",
+      "type": "theme",
+      "content": "import type { ThemeDefinition } from '@tessera-ui/themes';\n\nexport const sunsetTheme: ThemeDefinition = {\n  \"id\": \"sunset\",\n  \"version\": \"2.0.0\",\n  \"builtIn\": true,\n  \"label\": \"Sunset\",\n  \"direction\": \"Warm Terracotta & Plum\",\n  \"description\": \"Sun-warmed alabaster surfaces, burnt tangerine-coral focal accents, dusk plum secondary pairing, and expressive cadence.\",\n  \"tags\": [\n    \"warm\",\n    \"coral\",\n    \"expressive\"\n  ],\n  \"defaultColorScheme\": \"light\",\n  \"config\": {\n    \"radiusControl\": \"var(--ts-radius-lg)\",\n    \"radiusSurface\": \"var(--ts-radius-xl)\",\n    \"borderWidth\": \"1px\",\n    \"elevationRaised\": \"var(--ts-shadow-sm)\",\n    \"elevationOverlay\": \"var(--ts-shadow-md)\",\n    \"backdropBlur\": \"0px\",\n    \"fontDisplay\": \"'Bricolage Grotesque', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"fontSans\": \"'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif\",\n    \"density\": \"comfortable\"\n  },\n  \"lightOverrides\": {\n    \"bg-canvas\": \"oklch(0.98 0.008 52)\",\n    \"bg-surface\": \"oklch(0.996 0.004 52)\",\n    \"bg-muted\": \"oklch(0.946 0.012 52)\",\n    \"border-subtle\": \"oklch(0.895 0.014 52)\",\n    \"accent-solid\": \"oklch(0.49 0.2 32)\",\n    \"accent-hover\": \"oklch(0.43 0.2 32)\",\n    \"accent-soft\": \"oklch(0.94 0.04 32)\",\n    \"accent-ink\": \"oklch(0.4 0.19 32)\",\n    \"secondary-solid\": \"oklch(0.46 0.16 318)\",\n    \"secondary-soft\": \"oklch(0.94 0.035 318)\",\n    \"secondary-ink\": \"oklch(0.38 0.15 318)\",\n    \"focus-ring\": \"oklch(0.49 0.2 32)\"\n  },\n  \"darkOverrides\": {\n    \"bg-canvas\": \"oklch(0.135 0.015 24)\",\n    \"bg-surface\": \"oklch(0.18 0.018 24)\",\n    \"bg-elevated\": \"oklch(0.22 0.02 24)\",\n    \"border-subtle\": \"oklch(0.28 0.02 24)\",\n    \"accent-solid\": \"oklch(0.68 0.19 38)\",\n    \"accent-hover\": \"oklch(0.74 0.19 38)\",\n    \"ink-on-accent\": \"oklch(0.13 0.02 24)\",\n    \"accent-soft\": \"oklch(0.26 0.065 38)\",\n    \"accent-ink\": \"oklch(0.84 0.15 38)\",\n    \"focus-ring\": \"oklch(0.72 0.19 38)\"\n  },\n  \"chartPalette\": [\n    \"oklch(0.51 0.2 32)\",\n    \"oklch(0.64 0.17 66)\",\n    \"oklch(0.5 0.18 332)\",\n    \"oklch(0.48 0.16 292)\",\n    \"oklch(0.52 0.15 196)\"\n  ],\n  \"motion\": {\n    \"intensity\": \"expressive\",\n    \"preset\": \"spring\",\n    \"durationScale\": 1.05,\n    \"easing\": \"gentleSpring\"\n  }\n};\n",
+      "sha256": "92b7c78013284990171b313288d7a38b694cfdaac389bd96597271ed868e09d9",
+      "size": 2217,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "tessera-styles"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {},
+  "requiredUtilities": [],
+  "requiredCss": [
+    "styles/themes/sunset.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-canvas",
+    "--ts-accent-solid"
+  ],
+  "requiredThemes": [
+    "sunset"
+  ],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": true,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [
+    {
+      "title": "Activate Theme",
+      "description": "Apply Sunset in HTML or CSS",
+      "code": "<html data-theme=\"sunset\" data-color-scheme=\"light\">",
+      "language": "tsx"
+    }
+  ],
+  "installInstructions": [
+    "npx tessera-ui add theme-sunset",
+    "Set data-theme=\"sunset\" on document.documentElement or TesseraProvider"
+  ],
+  "accessibilityNotes": [
+    "Validated against WCAG AA/AAA foreground-background token pairings."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "69399df3871bc35c4d99a6ff7fbbe0815515da3ef61ba667c2d15cbee57fac6c"
+}

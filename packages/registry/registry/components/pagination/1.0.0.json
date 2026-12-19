@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "pagination",
+  "name": "Pagination",
+  "description": "Windowed page navigation with smart ellipsis truncation.",
+  "category": "navigation",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "navigation",
+    "paging"
+  ],
+  "exports": [
+    "Pagination",
+    "PaginationProps"
+  ],
+  "files": [
+    {
+      "path": "components/pagination/pagination.tsx",
+      "target": "components/ui/pagination.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { useMemo, type HTMLAttributes, type Ref } from 'react';\nimport { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from '@tessera-ui/icons';\nimport { cx } from '@tessera-ui/utils';\n\nexport type PaginationVariant = 'outline' | 'minimal' | 'compact';\nexport type PaginationSize = 'sm' | 'md' | 'lg';\n\nexport interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {\n  page: number;\n  totalPages: number;\n  onPageChange: (page: number) => void;\n  siblingCount?: number;\n  boundaryCount?: number;\n  variant?: PaginationVariant;\n  size?: PaginationSize;\n  showFirstLast?: boolean;\n  disabled?: boolean;\n  ref?: Ref<HTMLElement>;\n}\n\ntype PageToken = number | 'start-ellipsis' | 'end-ellipsis';\n\nfunction range(start: number, end: number): number[] {\n  const length = Math.max(0, end - start + 1);\n  return Array.from({ length }, (_, idx) => start + idx);\n}\n\nfunction buildPageTokens(\n  page: number,\n  totalPages: number,\n  siblingCount: number,\n  boundaryCount: number,\n): PageToken[] {\n  const safeTotal = Math.max(1, totalPages);\n  const startPages = range(1, Math.min(boundaryCount, safeTotal));\n  const endPages = range(Math.max(safeTotal - boundaryCount + 1, boundaryCount + 1), safeTotal);\n\n  const siblingsStart = Math.max(\n    Math.min(page - siblingCount, safeTotal - boundaryCount - siblingCount * 2 - 1),\n    boundaryCount + 2,\n  );\n  const siblingsEnd = Math.min(\n    Math.max(page + siblingCount, boundaryCount + siblingCount * 2 + 2),\n    endPages.length > 0 ? endPages[0]! - 2 : safeTotal - 1,\n  );\n\n  const items: PageToken[] = [...startPages];\n\n  if (siblingsStart > boundaryCount + 2) {\n    items.push('start-ellipsis');\n  } else if (boundaryCount + 1 < safeTotal - boundaryCount) {\n    items.push(boundaryCount + 1);\n  }\n\n  items.push(...range(siblingsStart, siblingsEnd));\n\n  if (siblingsEnd < safeTotal - boundaryCount - 1) {\n    items.push('end-ellipsis');\n  } else if (safeTotal - boundaryCount > boundaryCount) {\n    items.push(safeTotal - boundaryCount);\n  }\n\n  items.push(...endPages);\n\n  const seen = new Set<string>();\n  return items.filter((item) => {\n    const key = String(item);\n    if (seen.has(key)) return false;\n    seen.add(key);\n    return true;\n  });\n}\n\nexport function Pagination({\n  page,\n  totalPages,\n  onPageChange,\n  siblingCount = 1,\n  boundaryCount = 1,\n  variant = 'outline',\n  size = 'md',\n  showFirstLast = false,\n  disabled = false,\n  className,\n  'aria-label': ariaLabel = 'Pagination',\n  ref,\n  ...rest\n}: PaginationProps) {\n  const safeTotal = Math.max(1, totalPages);\n  const currentPage = Math.min(Math.max(1, page), safeTotal);\n\n  const tokens = useMemo(\n    () => buildPageTokens(currentPage, safeTotal, siblingCount, boundaryCount),\n    [currentPage, safeTotal, siblingCount, boundaryCount],\n  );\n\n  const canPrev = !disabled && currentPage > 1;\n  const canNext = !disabled && currentPage < safeTotal;\n\n  if (variant === 'compact') {\n    return (\n      <nav\n        ref={ref}\n        aria-label={ariaLabel}\n        className={cx(\n          'ts-pagination',\n          `ts-pagination--${variant}`,\n          `ts-pagination--${size}`,\n          className,\n        )}\n        {...rest}\n      >\n        <button\n          type=\"button\"\n          className=\"ts-pagination-btn\"\n          aria-label=\"Previous page\"\n          disabled={!canPrev}\n          onClick={() => onPageChange(currentPage - 1)}\n        >\n          <ChevronLeftIcon size={14} />\n        </button>\n        <span className=\"ts-pagination-summary ts-text--numeric\" aria-live=\"polite\">\n          Page {currentPage} of {safeTotal}\n        </span>\n        <button\n          type=\"button\"\n          className=\"ts-pagination-btn\"\n          aria-label=\"Next page\"\n          disabled={!canNext}\n          onClick={() => onPageChange(currentPage + 1)}\n        >\n          <ChevronRightIcon size={14} />\n        </button>\n      </nav>\n    );\n  }\n\n  return (\n    <nav\n      ref={ref}\n      aria-label={ariaLabel}\n      className={cx(\n        'ts-pagination',\n        `ts-pagination--${variant}`,\n        `ts-pagination--${size}`,\n        className,\n      )}\n      {...rest}\n    >\n      <ul className=\"ts-pagination-list\">\n        {showFirstLast && (\n          <li>\n            <button\n              type=\"button\"\n              className=\"ts-pagination-btn\"\n              aria-label=\"First page\"\n              disabled={!canPrev}\n              onClick={() => onPageChange(1)}\n            >\n              First\n            </button>\n          </li>\n        )}\n        <li>\n          <button\n            type=\"button\"\n            className=\"ts-pagination-btn\"\n            aria-label=\"Previous page\"\n            disabled={!canPrev}\n            onClick={() => onPageChange(currentPage - 1)}\n          >\n            <ChevronLeftIcon size={14} />\n            <span className=\"ts-pagination-nav-text\">Prev</span>\n          </button>\n        </li>\n        {tokens.map((token) => {\n          if (typeof token !== 'number') {\n            return (\n              <li key={token} aria-hidden=\"true\" className=\"ts-pagination-ellipsis\">\n                <MoreHorizontalIcon size={14} />\n              </li>\n            );\n          }\n          const active = token === currentPage;\n          return (\n            <li key={token}>\n              <button\n                type=\"button\"\n                className={cx(\n                  'ts-pagination-btn ts-text--numeric',\n                  active && 'ts-pagination-btn--active',\n                )}\n                aria-label={`Page ${token}`}\n                aria-current={active ? 'page' : undefined}\n                disabled={disabled}\n                onClick={() => onPageChange(token)}\n              >\n                {token}\n              </button>\n            </li>\n          );\n        })}\n        <li>\n          <button\n            type=\"button\"\n            className=\"ts-pagination-btn\"\n            aria-label=\"Next page\"\n            disabled={!canNext}\n            onClick={() => onPageChange(currentPage + 1)}\n          >\n            <span className=\"ts-pagination-nav-text\">Next</span>\n            <ChevronRightIcon size={14} />\n          </button>\n        </li>\n        {showFirstLast && (\n          <li>\n            <button\n              type=\"button\"\n              className=\"ts-pagination-btn\"\n              aria-label=\"Last page\"\n              disabled={!canNext}\n              onClick={() => onPageChange(safeTotal)}\n            >\n              Last\n            </button>\n          </li>\n        )}\n      </ul>\n    </nav>\n  );\n}\n",
+      "sha256": "c6bf017736356b58443a0a43bc0c902968cd610a47d7189e4051870a1fb3b490",
+      "size": 6535,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "icons",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [
+    "@tessera-ui/icons"
+  ],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add pagination",
+    "Import from '@/components/ui/pagination'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "7531ee7045d2417f6fdad3a11f6714b444c3fa93a278a2ae282089dc335d8e70"
+}

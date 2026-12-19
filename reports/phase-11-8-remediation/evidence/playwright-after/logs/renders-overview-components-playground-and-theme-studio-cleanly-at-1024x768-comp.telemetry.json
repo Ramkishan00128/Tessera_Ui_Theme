@@ -1,0 +1,9 @@
+{
+  "testTitle": "renders Overview, Components, Playground, and Theme Studio cleanly at 1024x768 (compact-desktop)",
+  "targetOrigin": "http://127.0.0.1:4173",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "networkFailures": [],
+  "externalFontHosts": ["fonts.googleapis.com", "fonts.gstatic.com"],
+  "unexpectedExternalHosts": []
+}

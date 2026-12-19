@@ -1,0 +1,58 @@
+{
+  "name": "@tessera-ui/tokens",
+  "version": "0.1.0",
+  "description": "W3C DTCG design tokens, OKLCH color math, WCAG contrast validation, and CSS/Tailwind generators for Tessera UI.",
+  "license": "Apache-2.0",
+  "author": "Tessera UI Contributors",
+  "homepage": "https://tessera-ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tessera-ui/tessera-ui.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/tessera-ui/tessera-ui/issues"
+  },
+  "keywords": [
+    "tessera-ui",
+    "design-tokens",
+    "oklch",
+    "dtcg",
+    "tailwindcss",
+    "css-variables"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./css": "./dist/tokens.css",
+    "./tailwind": "./dist/tailwind-v4.css",
+    "./dtcg": "./dist/dtcg.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown && tsx scripts/emit-assets.ts",
+    "dev": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src scripts tests",
+    "test": "vitest run",
+    "publint": "publint",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  }
+}

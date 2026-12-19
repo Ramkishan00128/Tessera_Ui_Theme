@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "analytics-bento",
+  "name": "Analytics Bento Block",
+  "description": "Executive KPI summary grid combining MetricCard, Sparkline, and Card.",
+  "category": "blocks",
+  "type": "block",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "block",
+    "composite"
+  ],
+  "exports": [
+    "AnalyticsBento"
+  ],
+  "files": [
+    {
+      "path": "blocks/analytics-bento.tsx",
+      "target": "components/blocks/analytics-bento.tsx",
+      "type": "block",
+      "content": "'use client';\n\nimport { Badge } from '../ui/badge';\nimport { Card, CardContent, CardHeader, CardTitle } from '../ui/card';\nimport { MetricCard } from '../ui/metric-card';\n\nexport function AnalyticsBento() {\n  return (\n    <div className=\"grid gap-4 md:grid-cols-3\">\n      <MetricCard\n        label=\"Registry Installs\"\n        value=\"48,920\"\n        delta=\"+18.4%\"\n        trend=\"up\"\n        sparklineData={[18, 22, 27, 25, 34, 41, 49]}\n      />\n      <MetricCard\n        label=\"Contrast Pass Rate\"\n        value=\"100%\"\n        delta=\"WCAG AAA\"\n        trend=\"up\"\n        sparklineData={[96, 98, 99, 100, 100, 100]}\n      />\n      <Card>\n        <CardHeader>\n          <CardTitle>Channel Status</CardTitle>\n        </CardHeader>\n        <CardContent>\n          <Badge tone=\"accent\">Stable v1.0.0</Badge>\n        </CardContent>\n      </Card>\n    </div>\n  );\n}\n",
+      "sha256": "31829246f6a9315ae91913f7ba3be5920982ef8fff22b31c8cafaf19015cd3a4",
+      "size": 858,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "card",
+    "metric-card",
+    "sparkline",
+    "badge"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add analytics-bento"
+  ],
+  "accessibilityNotes": [
+    "Inherits accessible semantics from underlying core & form components."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "4b863661efcad748244148270e8f58151b9880c124ce10162be885301794145d"
+}

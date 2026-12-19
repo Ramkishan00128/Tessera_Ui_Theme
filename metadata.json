@@ -1,0 +1,6 @@
+{
+  "name": "Tessera UI",
+  "description": "Next-generation React UI component ecosystem with architectural primitives, progressive CSS-first motion, OKLCH tokens, and dual npm/copy-paste distribution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

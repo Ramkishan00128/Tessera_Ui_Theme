@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "textarea",
+  "name": "Textarea",
+  "description": "Multi-line text area supporting autoResize height adjustment and character counter.",
+  "category": "forms",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "form",
+    "multiline"
+  ],
+  "exports": [
+    "Textarea",
+    "TextareaProps"
+  ],
+  "files": [
+    {
+      "path": "components/textarea/textarea.tsx",
+      "target": "components/ui/textarea.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport {\n  useEffect,\n  useRef,\n  useState,\n  type ChangeEvent,\n  type TextareaHTMLAttributes,\n  type Ref,\n} from 'react';\nimport { composeRefs, cx } from '@tessera-ui/utils';\nimport { getFormFieldDescribedBy, useFormFieldContext } from './context.ts';\n\nexport interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {\n  variant?: 'outline' | 'filled' | 'ghost';\n  size?: 'sm' | 'md' | 'lg';\n  invalid?: boolean;\n  autoResize?: boolean;\n  showCount?: boolean;\n  ref?: Ref<HTMLTextAreaElement>;\n}\n\nexport function Textarea({\n  variant = 'outline',\n  size = 'md',\n  invalid,\n  autoResize = false,\n  showCount = false,\n  maxLength,\n  disabled,\n  required,\n  id,\n  value,\n  defaultValue,\n  onChange,\n  className,\n  'aria-describedby': ariaDescribedBy,\n  ref,\n  ...rest\n}: TextareaProps) {\n  const field = useFormFieldContext();\n  const textareaRef = useRef<HTMLTextAreaElement | null>(null);\n  const [uncontrolledLength, setUncontrolledLength] = useState(\n    () => String(defaultValue ?? '').length,\n  );\n\n  const isInvalid = invalid ?? field?.invalid ?? false;\n  const isDisabled = Boolean(disabled ?? field?.disabled ?? false);\n  const isRequired = Boolean(required ?? field?.required ?? false);\n  const resolvedId = id ?? field?.id;\n  const describedBy = getFormFieldDescribedBy(field, ariaDescribedBy);\n\n  const currentLength = value !== undefined ? String(value).length : uncontrolledLength;\n\n  useEffect(() => {\n    const el = textareaRef.current;\n    if (!autoResize || !el) return;\n    el.style.height = 'auto';\n    el.style.height = `${Math.max(76, el.scrollHeight)}px`;\n  }, [autoResize, value, currentLength]);\n\n  const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {\n    setUncontrolledLength(event.target.value.length);\n    if (autoResize) {\n      event.target.style.height = 'auto';\n      event.target.style.height = `${Math.max(76, event.target.scrollHeight)}px`;\n    }\n    onChange?.(event);\n  };\n\n  return (\n    <div className={cx('ts-textarea-wrap', className)}>\n      <textarea\n        ref={composeRefs(ref, textareaRef)}\n        id={resolvedId}\n        disabled={isDisabled}\n        required={isRequired}\n        maxLength={maxLength}\n        value={value}\n        defaultValue={defaultValue}\n        aria-invalid={isInvalid || undefined}\n        aria-describedby={describedBy}\n        data-invalid={isInvalid ? 'true' : undefined}\n        className={cx(\n          'ts-textarea',\n          `ts-textarea--${variant}`,\n          `ts-textarea--${size}`,\n          isInvalid && 'ts-textarea--invalid',\n          autoResize && 'ts-textarea--autoresize',\n        )}\n        onChange={handleChange}\n        {...rest}\n      />\n      {showCount && (\n        <div className=\"ts-textarea-count ts-text--numeric\">\n          {maxLength !== undefined ? `${currentLength} / ${maxLength}` : currentLength}\n        </div>\n      )}\n    </div>\n  );\n}\n",
+      "sha256": "1f3370dc66a8f0fa0c271baf29c41e6a48713b81400a51d09f59f525b0b9f8b1",
+      "size": 2898,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "form-context",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add textarea",
+    "Import from '@/components/ui/textarea'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "cbd99d120f72baaa4507414e17b07b6ccc07fb7486cb4754ed1da341833ec683"
+}

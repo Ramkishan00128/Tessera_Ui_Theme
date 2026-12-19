@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "skeleton",
+  "name": "Skeleton",
+  "description": "Reduced-motion-safe placeholder surfaces for text lines, avatars, and cards.",
+  "category": "core",
+  "type": "ui-component",
+  "version": "1.0.0",
+  "channel": "stable",
+  "aliases": [],
+  "tags": [
+    "loading",
+    "placeholder"
+  ],
+  "exports": [
+    "Skeleton",
+    "SkeletonText",
+    "SkeletonCircle",
+    "SkeletonCard"
+  ],
+  "files": [
+    {
+      "path": "components/skeleton/skeleton.tsx",
+      "target": "components/ui/skeleton.tsx",
+      "type": "component",
+      "content": "'use client';\n\nimport { type CSSProperties, type HTMLAttributes, type Ref } from 'react';\nimport { useMotionConfig } from '@tessera-ui/motion';\nimport { cx } from '@tessera-ui/utils';\n\nexport interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {\n  variant?: 'rect' | 'rounded' | 'circle' | 'text';\n  animation?: 'shimmer' | 'pulse' | 'none';\n  width?: number | string;\n  height?: number | string;\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function Skeleton({\n  variant = 'rounded',\n  animation = 'shimmer',\n  width,\n  height,\n  className,\n  style,\n  ref,\n  ...rest\n}: SkeletonProps) {\n  const { reducedMotion, enabled } = useMotionConfig();\n  const effectiveAnimation = reducedMotion || !enabled ? 'none' : animation;\n\n  const computedStyle: CSSProperties = {\n    width,\n    height,\n    ...style,\n  };\n\n  return (\n    <div\n      ref={ref}\n      aria-hidden=\"true\"\n      data-motion-reduced={reducedMotion || !enabled ? 'true' : undefined}\n      className={cx(\n        'ts-skeleton',\n        `ts-skeleton--${variant}`,\n        effectiveAnimation !== 'none' && `ts-skeleton--${effectiveAnimation}`,\n        className,\n      )}\n      style={computedStyle}\n      {...rest}\n    />\n  );\n}\n\nexport interface SkeletonTextProps extends HTMLAttributes<HTMLDivElement> {\n  lines?: number;\n  animation?: 'shimmer' | 'pulse' | 'none';\n  ref?: Ref<HTMLDivElement>;\n}\n\nexport function SkeletonText({\n  lines = 3,\n  animation = 'shimmer',\n  className,\n  ref,\n  ...rest\n}: SkeletonTextProps) {\n  return (\n    <div ref={ref} aria-hidden=\"true\" className={cx('ts-skeleton-text', className)} {...rest}>\n      {Array.from({ length: Math.max(1, lines) }, (_, idx) => (\n        <Skeleton\n          key={idx}\n          variant=\"text\"\n          animation={animation}\n          width={idx === lines - 1 && lines > 1 ? '68%' : '100%'}\n        />\n      ))}\n    </div>\n  );\n}\n\nexport function SkeletonCircle({\n  size = 40,\n  animation = 'shimmer',\n  ...rest\n}: Omit<SkeletonProps, 'variant' | 'width' | 'height'> & { size?: number | string }) {\n  return <Skeleton variant=\"circle\" width={size} height={size} animation={animation} {...rest} />;\n}\n\nexport function SkeletonCard({\n  lines = 2,\n  className,\n  ...rest\n}: HTMLAttributes<HTMLDivElement> & { lines?: number }) {\n  return (\n    <div aria-hidden=\"true\" className={cx('ts-card ts-skeleton-card', className)} {...rest}>\n      <div className=\"ts-skeleton-card-head\">\n        <SkeletonCircle size={36} />\n        <div className=\"ts-skeleton-card-meta\">\n          <Skeleton variant=\"text\" width=\"48%\" />\n          <Skeleton variant=\"text\" width=\"32%\" height=\"0.65rem\" />\n        </div>\n      </div>\n      <SkeletonText lines={lines} />\n    </div>\n  );\n}\n",
+      "sha256": "7325aec0531b0d4760a1be53ab8478e5471352b4daf6f29bbe67cb618abfd3c3",
+      "size": 2686,
+      "executable": false
+    }
+  ],
+  "dependencies": [
+    "motion",
+    "tessera-styles",
+    "utils"
+  ],
+  "externalDependencies": {},
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "optionalDependencies": {},
+  "requiredUtilities": [
+    "cx"
+  ],
+  "requiredCss": [
+    "styles/tessera-tokens.css",
+    "styles/tessera-components.css"
+  ],
+  "requiredTokens": [
+    "--ts-bg-surface",
+    "--ts-ink-primary",
+    "--ts-accent-solid",
+    "--ts-border-default"
+  ],
+  "requiredThemes": [],
+  "requiredAnimations": [],
+  "requiredIcons": [],
+  "motionTier": "none",
+  "compatibility": {
+    "react": ">=18.0.0",
+    "nextjs": ">=14.0.0",
+    "vite": ">=5.0.0",
+    "rscSafe": false,
+    "typescriptRequired": false,
+    "tailwindModes": [
+      "tailwind-v4",
+      "tailwind-v3",
+      "css-standalone"
+    ]
+  },
+  "props": [],
+  "examples": [],
+  "installInstructions": [
+    "npx tessera-ui add skeleton",
+    "Import from '@/components/ui/skeleton'"
+  ],
+  "accessibilityNotes": [
+    "Follows WAI-ARIA keyboard navigation and high-contrast focus tokens."
+  ],
+  "license": "Apache-2.0",
+  "checksum": "0e6a56e2243d291e12bc54ce348b17f43332746012fe0af8067201c9dbc0ea7f"
+}

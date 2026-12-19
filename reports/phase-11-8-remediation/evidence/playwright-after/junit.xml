@@ -1,0 +1,32 @@
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="47.965066">
+<testsuite name="accessibility.spec.ts" timestamp="2026-12-19T06:55:39.579Z" hostname="chromium" tests="1" failures="0" skipped="0" time="17.839" errors="0">
+<testcase name="Phase 11 Browser Verification — Accessibility &amp; Reduced Motion › passes Playwright axe-core scans, keyboard/focus visibility, dialog behavior, and reduced-motion tokens" classname="accessibility.spec.ts" time="17.839">
+<properties>
+<property name="axe-scanner-csp-preload" value="7 connect-src &apos;self&apos; notices originated inside @axe-core/playwright stylesheet preload during analyze()">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="playground.spec.ts" timestamp="2026-12-19T06:55:39.579Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.317" errors="0">
+<testcase name="Phase 11 Browser Verification — Interactive Playground &amp; Real Sandbox › switches presets, edits props/code, toggles viewports/themes, and blocks unsafe JSX execution" classname="playground.spec.ts" time="3.317">
+</testcase>
+</testsuite>
+<testsuite name="portal.spec.ts" timestamp="2026-12-19T06:55:39.579Z" hostname="chromium" tests="1" failures="0" skipped="0" time="6.02" errors="0">
+<testcase name="Phase 11 Browser Verification — Documentation Portal › loads homepage, navigates all top routes and Ecosystem tabs, searches docs, and inspects component APIs" classname="portal.spec.ts" time="6.02">
+</testcase>
+</testsuite>
+<testsuite name="responsive.spec.ts" timestamp="2026-12-19T06:55:39.579Z" hostname="chromium" tests="4" failures="0" skipped="0" time="12.472" errors="0">
+<testcase name="Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 1440x900 (desktop)" classname="responsive.spec.ts" time="3.494">
+</testcase>
+<testcase name="Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 1024x768 (compact-desktop)" classname="responsive.spec.ts" time="3.225">
+</testcase>
+<testcase name="Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 768x1024 (tablet)" classname="responsive.spec.ts" time="2.907">
+</testcase>
+<testcase name="Phase 11 Browser Verification — Responsive Viewports › renders Overview, Components, Playground, and Theme Studio cleanly at 390x844 (mobile)" classname="responsive.spec.ts" time="2.846">
+</testcase>
+</testsuite>
+<testsuite name="theme-studio.spec.ts" timestamp="2026-12-19T06:55:39.579Z" hostname="chromium" tests="1" failures="0" skipped="0" time="5.521" errors="0">
+<testcase name="Phase 11 Browser Verification — Theme Studio &amp; Persistence › switches built-in themes, customizes colors, tests undo/redo, rejects unsafe imports, exports, and persists across reload" classname="theme-studio.spec.ts" time="5.521">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,48 @@
+[
+  {
+    "file": ".github/workflows/ci.yml",
+    "parser": "yaml",
+    "validYaml": true,
+    "hasTabs": false,
+    "name": "CI",
+    "triggers": ["push", "pull_request"],
+    "permissions": null,
+    "jobs": ["verify"]
+  },
+  {
+    "file": ".github/workflows/phase-11-browser-verification.yml",
+    "parser": "yaml",
+    "validYaml": true,
+    "hasTabs": false,
+    "name": "Phase 11 Browser Verification",
+    "triggers": ["workflow_dispatch", "workflow_call"],
+    "permissions": {
+      "contents": "read",
+      "id-token": "write"
+    },
+    "jobs": ["playwright-staging"]
+  },
+  {
+    "file": ".github/workflows/phase-11-lighthouse.yml",
+    "parser": "yaml",
+    "validYaml": true,
+    "hasTabs": false,
+    "name": "Phase 11 Lighthouse Audit",
+    "triggers": ["workflow_dispatch", "workflow_call"],
+    "permissions": {
+      "contents": "read",
+      "id-token": "write"
+    },
+    "jobs": ["lighthouse-audit"]
+  },
+  {
+    "file": ".github/workflows/release.yml",
+    "parser": "yaml",
+    "validYaml": true,
+    "hasTabs": false,
+    "name": "Release",
+    "triggers": ["push", "workflow_dispatch"],
+    "permissions": null,
+    "jobs": ["release"]
+  }
+]
